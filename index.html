@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제주도키즈펜션 애드리랑 | 구좌읍 하도리 프라이빗 독채 키즈풀빌라</title>
+<meta name="description" content="제주 구좌읍 하도리의 프라이빗 독채 키즈풀빌라, 애드리랑. 1·2·3호점 사계절 실내 온수풀과 실내 키즈 놀이터, 프라이빗 정원을 갖춘 가족 전용 펜션입니다.">
+<meta property="og:title" content="제주도키즈펜션 애드리랑 | 하도리 프라이빗 독채 키즈풀빌라">
+<meta property="og:description" content="사계절 실내 온수풀 · 실내 키즈 놀이터 · 프라이빗 정원. 네이버 플레이스 5.0, 리뷰 365+.">
+<meta property="og:image" content="images/hero.jpg">
+<meta name="theme-color" content="#123F35">
+<link rel="preconnect" href="https://search.pstatic.net">
+<style>
+/* ============ tokens ============ */
+:root{
+  --ivory:#FCF9F3;
+  --sand:#F4EBDF;
+  --sand-2:#EADFCF;
+  --line:#E4D9C9;
+  --mint:#63C7B0;
+  --mint-soft:#E1F4EF;
+  --mint-deep:#3EA894;
+  --deep:#123F35;
+  --deep-2:#1B5546;
+  --ink:#22332D;
+  --muted:#6B7C75;
+  --white:#FFFFFF;
+  --radius:24px;
+  --shadow-s:0 6px 18px rgba(18,63,53,.06);
+  --shadow-m:0 18px 44px rgba(18,63,53,.10);
+  --shadow-l:0 30px 70px rgba(18,63,53,.16);
+  --wrap:1180px;
+  --sans:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',system-ui,-apple-system,sans-serif;
+  --serif:'Noto Serif KR','Noto Serif CJK KR','Nanum Myeongjo','Apple SD Gothic Neo',serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ivory);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.75;
+  letter-spacing:-0.01em;-webkit-font-smoothing:antialiased;
+  word-break:keep-all;overflow-wrap:break-word;
+  padding-bottom:0;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:700;line-height:1.32;letter-spacing:-0.02em}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.wrap{width:min(100% - 48px, var(--wrap));margin-inline:auto}
+.section{padding:104px 0;scroll-margin-top:80px}
+.section--tight{padding:72px 0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.14em;
+  color:var(--mint-deep);text-transform:uppercase;margin-bottom:16px;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--mint-deep);opacity:.6}
+.h2{font-size:clamp(1.62rem,3vw,2.3rem);color:var(--deep)}
+.lead{color:var(--muted);font-size:1.02rem;max-width:680px}
+.section-head{margin-bottom:52px;max-width:760px}
+
+/* ============ buttons ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:15px 26px;border-radius:999px;font-weight:700;font-size:.98rem;
+  border:1.5px solid transparent;transition:transform .18s ease,background .18s ease,color .18s ease,box-shadow .18s ease;
+  white-space:nowrap;cursor:pointer;
+}
+.btn svg{width:18px;height:18px;flex:none}
+.btn--primary{background:var(--deep);color:#fff;box-shadow:0 10px 24px rgba(18,63,53,.22)}
+.btn--primary:hover{background:var(--deep-2);transform:translateY(-2px);box-shadow:0 14px 30px rgba(18,63,53,.26)}
+.btn--ghost{background:rgba(255,255,255,.9);color:var(--deep);border-color:var(--deep)}
+.btn--ghost:hover{background:#fff;transform:translateY(-2px)}
+.btn--mint{background:var(--mint);color:#0d3d33;box-shadow:0 10px 24px rgba(99,199,176,.35)}
+.btn--mint:hover{background:#54bda6;transform:translateY(-2px)}
+.btn--line{background:transparent;color:var(--deep);border-color:var(--line)}
+.btn--line:hover{border-color:var(--deep)}
+.btn--sm{padding:11px 20px;font-size:.9rem}
+
+/* ============ header ============ */
+.site-header{
+  position:fixed;inset:0 0 auto 0;z-index:80;
+  transition:background .25s ease,box-shadow .25s ease,padding .25s ease;
+  padding:14px 0;
+}
+.site-header.is-scrolled{
+  background:rgba(252,249,243,.96);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:0 1px 0 var(--line),0 8px 24px rgba(18,63,53,.05);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;transition:color .25s ease;text-shadow:0 1px 14px rgba(6,26,22,.35)}
+.is-scrolled .brand{text-shadow:none}
+.is-scrolled .brand{color:var(--deep)}
+.brand-mark{
+  width:38px;height:38px;border-radius:12px;flex:none;
+  background:var(--mint);color:#0d3d33;display:grid;place-items:center;
+  font-family:var(--serif);font-weight:700;font-size:18px;
+  box-shadow:0 6px 16px rgba(99,199,176,.35);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.2}
+.brand-name{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.02em}
+.brand-sub{font-size:10.5px;letter-spacing:.16em;opacity:.76;text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:34px}
+.nav a{font-size:.94rem;font-weight:600;color:#fff;opacity:.92;transition:opacity .2s,color .2s;text-shadow:0 1px 12px rgba(6,26,22,.35)}
+.is-scrolled .nav a{text-shadow:none}
+.nav a:hover{opacity:1;color:var(--mint)}
+.is-scrolled .nav a{color:var(--deep);opacity:.78}
+.is-scrolled .nav a:hover{opacity:1;color:var(--mint-deep)}
+.header-actions{display:flex;align-items:center;gap:10px}
+.header-actions .btn{padding:11px 20px;font-size:.9rem}
+.is-scrolled .btn--primary{box-shadow:0 8px 18px rgba(18,63,53,.16)}
+.nav-toggle{
+  display:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.5);
+  background:rgba(255,255,255,.14);cursor:pointer;position:relative;
+}
+.is-scrolled .nav-toggle{border-color:var(--line);background:#fff}
+.nav-toggle span,.nav-toggle span::before,.nav-toggle span::after{
+  position:absolute;left:50%;width:18px;height:1.8px;background:#fff;border-radius:2px;transition:.2s;
+  content:"";transform:translateX(-50%);
+}
+.nav-toggle span{top:50%;margin-top:-1px}
+.nav-toggle span::before{top:-6px}
+.nav-toggle span::after{top:6px}
+.is-scrolled .nav-toggle span,.is-scrolled .nav-toggle span::before,.is-scrolled .nav-toggle span::after{background:var(--deep)}
+
+/* ============ hero ============ */
+.hero{position:relative;padding-top:0}
+.hero-media{
+  position:relative;height:min(88vh,780px);min-height:520px;overflow:hidden;
+  border-radius:0 0 44px 44px;
+}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 46%}
+.hero-media::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,32,27,.58) 0%,rgba(8,32,27,.24) 18%,rgba(10,37,32,.04) 38%,rgba(10,37,32,.16) 74%,rgba(252,249,243,.92) 100%);
+}
+.hero-badge{
+  position:absolute;top:96px;right:max(24px,calc((100vw - var(--wrap))/2));
+  z-index:3;background:rgba(252,249,243,.94);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.7);border-radius:18px;padding:14px 18px;
+  box-shadow:var(--shadow-m);display:flex;align-items:center;gap:12px;
+}
+.hero-badge .stars{color:#E4A83B;font-size:.95rem;letter-spacing:2px;line-height:1}
+.hero-badge .score{font-weight:800;color:var(--deep);font-size:1.05rem}
+.hero-badge small{display:block;color:var(--muted);font-size:11.5px;line-height:1.4;letter-spacing:0}
+.hero-inner{position:relative;z-index:4;margin-top:-168px}
+.hero-card{
+  background:rgba(252,249,243,.97);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.8);border-radius:32px;
+  padding:46px 48px 44px;max-width:740px;box-shadow:var(--shadow-l);
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:9px;background:var(--mint-soft);
+  color:#1c5f51;font-size:12.5px;font-weight:700;letter-spacing:.03em;
+  padding:7px 14px;border-radius:999px;margin-bottom:20px;
+}
+.hero-card h1{font-size:clamp(2rem,4.4vw,3.15rem);color:var(--deep);letter-spacing:-0.035em}
+.hero-card h1 em{font-style:normal;color:var(--mint-deep)}
+.hero-lead{margin-top:16px;color:#4d5f58;font-size:1.03rem;max-width:none}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-facts{
+  display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:30px;padding-top:24px;
+  border-top:1px solid var(--line);
+}
+.hero-facts li{display:flex;align-items:center;gap:8px;font-size:.9rem;color:#3d514a;font-weight:600}
+.hero-facts svg{width:17px;height:17px;color:var(--mint-deep);flex:none}
+
+/* ============ highlights ============ */
+.highlights{background:linear-gradient(180deg,var(--ivory) 0%,#F8F3EA 100%)}
+.point-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.point{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:32px 32px 30px;box-shadow:var(--shadow-s);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+  position:relative;overflow:hidden;
+}
+.point::after{
+  content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;
+  background:radial-gradient(circle,var(--mint-soft),transparent 68%);opacity:.9;
+}
+.point:hover{transform:translateY(-4px);box-shadow:var(--shadow-m);border-color:#D6E9E3}
+.point-icon{
+  width:52px;height:52px;border-radius:16px;background:var(--mint-soft);
+  display:grid;place-items:center;color:var(--deep-2);margin-bottom:20px;
+}
+.point-icon svg{width:25px;height:25px}
+.point h3{font-size:1.17rem;color:var(--deep);margin-bottom:9px}
+.point p{color:var(--muted);font-size:.95rem}
+.point-num{
+  position:absolute;right:28px;top:24px;font-family:var(--serif);font-size:1.5rem;
+  color:#D9C9B2;font-weight:700;line-height:1;letter-spacing:.02em;
+}
+.amenity-strip{
+  margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:20px;
+  padding:24px 30px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;box-shadow:var(--shadow-s);
+}
+.amenity-strip strong{font-size:.93rem;color:var(--deep);margin-right:6px;white-space:nowrap}
+.chip{
+  display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;
+  background:var(--sand);color:#5b5245;font-size:.84rem;font-weight:600;border:1px solid #E9DDCB;
+}
+.chip--mint{background:var(--mint-soft);color:#1c5f51;border-color:#CFEAE3}
+
+/* ============ rooms ============ */
+.rooms{background:var(--ivory)}
+.room-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.room{
+  background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:var(--shadow-s);
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.room:hover{transform:translateY(-5px);box-shadow:var(--shadow-m)}
+.room-media{position:relative;aspect-ratio:4/3;overflow:hidden}
+.room-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.room:hover .room-media img{transform:scale(1.04)}
+.room-price{
+  position:absolute;right:14px;bottom:14px;background:rgba(252,249,243,.95);
+  border-radius:12px;padding:8px 14px;font-weight:800;color:var(--deep);font-size:.95rem;
+  box-shadow:0 6px 16px rgba(18,63,53,.14);letter-spacing:-0.02em;
+}
+.room-price small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:0}
+.room-body{padding:26px 26px 28px;display:flex;flex-direction:column;gap:14px;flex:1}
+.room-tag{font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--mint-deep);text-transform:uppercase}
+.room h3{font-size:1.3rem;color:var(--deep)}
+.room-desc{color:var(--muted);font-size:.93rem;margin-top:-4px}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:2px}
+.spec div{background:#FBF7F0;border-radius:12px;padding:10px 13px}
+.spec dt{font-size:11px;color:var(--muted);letter-spacing:.02em}
+.spec dd{margin:2px 0 0;font-size:.92rem;font-weight:700;color:var(--deep)}
+.room-chips{display:flex;flex-wrap:wrap;gap:7px}
+.room-cta{margin-top:auto;padding-top:6px}
+.room-cta .btn{width:100%}
+.rooms-note{
+  margin-top:26px;display:flex;gap:12px;align-items:flex-start;
+  background:#FBF7F0;border:1px dashed #DFD3C0;border-radius:16px;padding:18px 22px;
+  color:#5b6b64;font-size:.9rem;
+}
+.rooms-note svg{width:18px;height:18px;flex:none;color:var(--mint-deep);margin-top:3px}
+
+/* ============ gallery ============ */
+.gallery{background:linear-gradient(180deg,#F8F3EA 0%,var(--ivory) 100%)}
+.gal-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+}
+.gal{
+  margin:0;position:relative;overflow:hidden;border-radius:18px;background:var(--sand);
+  box-shadow:var(--shadow-s);aspect-ratio:1/1;
+}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.gal:hover img{transform:scale(1.05)}
+.gal figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:38px 16px 14px;
+  background:linear-gradient(180deg,transparent,rgba(9,32,27,.66));
+  color:#fff;font-size:.85rem;font-weight:600;letter-spacing:-0.01em;
+  text-shadow:0 1px 6px rgba(0,0,0,.35);
+}
+
+/* ============ guide ============ */
+.guide{background:var(--ivory)}
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.panel{
+  background:#fff;border:1px solid var(--line);border-radius:26px;padding:34px 34px 30px;
+  box-shadow:var(--shadow-s);
+}
+.panel h3{font-size:1.2rem;color:var(--deep);display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.panel h3 svg{width:22px;height:22px;color:var(--mint-deep)}
+.info-list{display:flex;flex-direction:column}
+.info-list li{
+  display:flex;justify-content:space-between;gap:16px;padding:13px 0;
+  border-bottom:1px solid #F1EADF;font-size:.95rem;
+}
+.info-list li:last-child{border-bottom:0}
+.info-list .k{color:var(--muted)}
+.info-list .v{font-weight:700;color:var(--deep);text-align:right}
+.price-list li{align-items:flex-start}
+.price-list .v{color:var(--deep);white-space:nowrap}
+.price-list .v small{display:block;font-weight:600;color:var(--muted);font-size:11.5px;letter-spacing:0}
+.panel-note{margin-top:18px;font-size:.85rem;color:var(--muted);background:#FBF7F0;border-radius:12px;padding:12px 16px}
+.cancel{
+  margin-top:24px;background:linear-gradient(135deg,#123F35,#1B5546);color:#fff;
+  border-radius:26px;padding:36px 38px;box-shadow:var(--shadow-m);
+  display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;
+}
+.cancel h3{color:#fff;font-size:1.25rem;margin-bottom:8px}
+.cancel p{color:rgba(255,255,255,.72);font-size:.92rem}
+.cancel-steps{display:flex;flex-direction:column;gap:12px}
+.cancel-step{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  border-radius:14px;padding:13px 18px;font-size:.92rem;
+}
+.cancel-step b{font-weight:800;color:var(--mint)}
+.cancel-step span{color:rgba(255,255,255,.86)}
+
+/* ============ location ============ */
+.location{background:linear-gradient(180deg,var(--ivory) 0%,#F8F3EA 100%)}
+.loc-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:start}
+.loc-card{
+  background:#fff;border:1px solid var(--line);border-radius:26px;padding:34px;box-shadow:var(--shadow-s);
+}
+.loc-addr{display:flex;gap:14px;align-items:flex-start;margin-bottom:22px}
+.loc-pin{
+  width:44px;height:44px;border-radius:50%;background:var(--mint-soft);color:var(--deep-2);
+  display:grid;place-items:center;flex:none;
+}
+.loc-pin svg{width:21px;height:21px}
+.loc-addr strong{display:block;font-size:1.02rem;color:var(--deep);font-family:var(--serif);margin-bottom:2px}
+.loc-addr span{font-size:.9rem;color:var(--muted)}
+.loc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.near{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+.near li{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;padding:6px 0}
+.near .k{color:#4d5f58;font-weight:600}
+.near .v{color:var(--mint-deep);font-weight:700;white-space:nowrap}
+.loc-visual{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow-m);min-height:100%}
+.loc-visual img{width:100%;height:100%;object-fit:cover;min-height:380px}
+.loc-visual .cap{
+  position:absolute;left:20px;bottom:20px;background:rgba(252,249,243,.94);
+  border-radius:14px;padding:12px 16px;font-size:.86rem;color:var(--deep);font-weight:600;
+  box-shadow:var(--shadow-s);
+}
+
+/* ============ cta band ============ */
+.cta-band{position:relative;overflow:hidden;border-radius:32px;margin:0 auto;isolation:isolate}
+.cta-band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.cta-band::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(9,40,34,.9),rgba(9,40,34,.55));z-index:-1}
+.cta-inner{padding:64px 56px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
+.cta-inner h2{color:#fff;font-size:clamp(1.5rem,2.6vw,2.1rem)}
+.cta-inner p{color:rgba(255,255,255,.76);margin-top:10px;font-size:.98rem}
+.cta-actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ============ footer ============ */
+.site-footer{background:#0E322B;color:rgba(255,255,255,.72);padding:64px 0 40px;margin-top:104px}
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:36px;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.12)}
+.foot-brand .brand-name{color:#fff;font-size:1.25rem}
+.foot-brand p{margin-top:10px;font-size:.9rem;max-width:34ch;color:rgba(255,255,255,.6)}
+.foot-cols{display:flex;gap:64px;flex-wrap:wrap}
+.foot-col h4{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin-bottom:14px;font-weight:700}
+.foot-col li{margin-bottom:9px;font-size:.9rem}
+.foot-col a:hover{color:#fff}
+.foot-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:26px;font-size:.82rem;color:rgba(255,255,255,.5)}
+.foot-bot a{color:rgba(255,255,255,.62)}
+.foot-bot a:hover{color:#fff}
+
+/* ============ mobile bar ============ */
+.mobile-bar{
+  display:none;position:fixed;left:0;right:0;bottom:0;z-index:90;
+  background:rgba(252,249,243,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  gap:10px;
+}
+.mobile-bar .btn{flex:1;padding:14px 12px;font-size:.94rem}
+
+/* ============ reveal ============ */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ============ responsive ============ */
+@media (max-width:1080px){
+  .nav{gap:24px}
+  .hero-card{padding:38px 36px;max-width:640px}
+  .gal-grid{grid-auto-rows:160px}
+}
+@media (max-width:900px){
+  .nav{display:none}
+  .header-actions .btn--primary{display:none}
+  .nav-toggle{display:block}
+  .nav.is-open{
+    display:flex;flex-direction:column;align-items:flex-start;gap:0;
+    position:absolute;left:16px;right:16px;top:72px;
+    background:rgba(252,249,243,.98);border:1px solid var(--line);border-radius:20px;
+    padding:10px 8px;box-shadow:var(--shadow-m);
+  }
+  .nav.is-open a{color:var(--deep);opacity:1;width:100%;padding:13px 16px;border-radius:12px;font-size:1rem}
+  .nav.is-open a:hover{background:var(--mint-soft)}
+  .point-grid,.room-grid,.guide-grid,.loc-grid{grid-template-columns:1fr}
+  .room-grid{gap:20px}
+  .cancel{grid-template-columns:1fr;padding:30px 26px}
+  .gal-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .gal figcaption{font-size:.78rem;padding:26px 12px 10px}
+  .mobile-bar{display:flex}
+  body{padding-bottom:76px}
+  .site-footer{margin-top:80px}
+  .foot-cols{gap:26px 36px;width:100%}
+  .foot-col{min-width:44%}
+  .foot-top{gap:26px}
+  .section{padding:76px 0}
+  .hero-badge{
+    top:82px;bottom:auto;left:16px;right:auto;padding:10px 14px;gap:10px;border-radius:14px;
+  }
+  .hero-badge .stars{font-size:.8rem;letter-spacing:1px}
+  .hero-badge .score{font-size:.95rem}
+  .hero-badge small{font-size:10.5px}
+  .hero-inner{margin-top:-40px}
+  .hero-media{height:62vh;min-height:400px;border-radius:0 0 28px 28px}
+  .hero-card{margin-top:0;padding:30px 24px 28px;border-radius:24px}
+  .cta-inner{padding:44px 28px}
+  .hero-facts{gap:10px 20px}
+  .hero-facts li{font-size:.85rem}
+  .near{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{width:min(100% - 32px,var(--wrap))}
+  .hero-actions .btn{flex:1}
+  .point{padding:26px 24px}
+  .panel{padding:26px 22px}
+  .spec{grid-template-columns:1fr 1fr}
+  .brand-sub{display:none}
+  .cta-actions .btn{flex:1}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== header ===== -->
+<header class="site-header" id="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="애드리랑 홈으로">
+      <span class="brand-mark">애</span>
+      <span class="brand-text">
+        <span class="brand-name">애드리랑</span>
+        <span class="brand-sub">Jeju Kids Pool Villa</span>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="#about">애드리랑 소개</a>
+      <a href="#rooms">객실 안내</a>
+      <a href="#gallery">갤러리</a>
+      <a href="#guide">이용 안내</a>
+      <a href="#location">오시는 길</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--primary btn--sm" href="https://m.place.naver.com/accommodation/1804123695/home" target="_blank" rel="noopener">네이버 예약</a>
+      <button class="nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== hero ===== -->
+<section class="hero" id="top">
+  <div class="hero-media">
+    <img src="images/hero.jpg" alt="제주 구좌읍 하도리 애드리랑 외관과 야자수, 돌담과 유채꽃" fetchpriority="high">
+    <div class="hero-badge">
+      <span class="stars" aria-hidden="true">★★★★★</span>
+      <span class="score">5.0</span>
+      <small>네이버 플레이스<br>리뷰 365+</small>
+    </div>
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-card">
+      <span class="hero-eyebrow">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+        제주 구좌읍 하도리 · 프라이빗 독채 키즈풀빌라
+      </span>
+      <h1>제주도키즈펜션 <em>애드리랑</em></h1>
+      <p class="hero-lead">아이의 웃음과 엄마 아빠의 여유가 함께 머무는 곳.<br>사계절 실내 온수풀과 프라이빗 정원을 갖춘 1·2·3호점 독채 키즈풀빌라.</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="https://m.place.naver.com/accommodation/1804123695/home" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>
+          네이버 예약 바로가기
+        </a>
+        <a class="btn btn--ghost" href="tel:050714081272">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.2 3.5h3l1.5 4-2 1.4a11.5 11.5 0 0 0 5.4 5.4l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.2 5.7 2 2 0 0 1 6.2 3.5z"/></svg>
+          전화 문의 0507-1408-1272
+        </a>
+      </div>
+      <ul class="hero-facts">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20c0-3.1 2.5-5.5 5.5-5.5s5.5 2.4 5.5 5.5M16 5.4a3 3 0 0 1 0 5.2M17.5 20c0-1.9-.6-3.4-1.6-4.5"/></svg>기준 4인 · 최대 6인</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>체크인 16:00 · 체크아웃 11:00</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 16.5V9a2 2 0 0 1 2-2h9l4 4v5.5"/><path d="M3 16.5h18"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg>전용 무료 주차</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== highlights ===== -->
+<section class="section highlights" id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why Adrirang</span>
+      <h2 class="h2">아이와 함께라서 더 꼼꼼한,<br>애드리랑의 네 가지</h2>
+      <p class="lead" style="margin-top:16px">비 오는 날에도, 겨울에도 아이가 지루할 틈이 없도록. 부모님이 짐을 줄이고 쉴 수 있도록 하나씩 준비해 두었습니다.</p>
+    </div>
+
+    <div class="point-grid">
+      <article class="point reveal">
+        <div class="point-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c1.8 0 1.8 1.6 3.6 1.6S8.4 15 10.2 15s1.8 1.6 3.6 1.6S15.6 15 17.4 15s1.8 1.6 3.6 1.6"/><path d="M3 19.4c1.8 0 1.8 1.6 3.6 1.6S8.4 19.4 10.2 19.4s1.8 1.6 3.6 1.6 1.8-1.6 3.6-1.6 1.8 1.6 3.6 1.6"/><path d="M7 14.5V6.8A2.8 2.8 0 0 1 9.8 4h4.4A2.8 2.8 0 0 1 17 6.8v7.7"/><path d="M10 7.5h4"/></svg>
+        </div>
+        <h3>사계절 실내 온수풀</h3>
+        <p>날씨와 상관없이 언제든 물놀이. 매일 물을 새로 채우고 수영장 튜브와 물놀이 장난감을 준비해 두어, 도착한 날부터 아이가 바로 놀 수 있습니다.</p>
+        <span class="point-num">01</span>
+      </article>
+
+      <article class="point reveal">
+        <div class="point-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9.5L12 4l8 5.5V20"/><path d="M9.5 20v-5.5h5V20"/><path d="M3 20h18"/><path d="M8 9.5h.01M12 9.5h.01M16 9.5h.01"/></svg>
+        </div>
+        <h3>실내 키즈 놀이터 &amp; 안전 설계</h3>
+        <p>정글짐과 미끄럼틀, 아이 눈높이의 놀이 공간을 실내에 두었습니다. 모서리를 둥글게 다듬은 가구와 미끄럼 방지 매트로 안전하게 뛰어놀 수 있어요.</p>
+        <span class="point-num">02</span>
+      </article>
+
+      <article class="point reveal">
+        <div class="point-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-6"/><path d="M12 15c0-3.3 2.2-6 5.5-6.6C18 12 15.6 14.6 12 15z"/><path d="M12 15c0-3.3-2.2-6-5.5-6.6C6 12 8.4 14.6 12 15z"/><path d="M4 21h16"/></svg>
+        </div>
+        <h3>조식 제공 &amp; 프라이빗 정원</h3>
+        <p>제주 돌담으로 둘러싸인 프라이빗 정원과 조식. 아이가 낮잠드는 시간, 부모님은 정원에서 커피 한 잔의 여유를 누리실 수 있습니다.</p>
+        <span class="point-num">03</span>
+      </article>
+
+      <article class="point reveal">
+        <div class="point-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="13" rx="3"/><path d="M4 9h16"/><path d="M8 20v-1.5M16 20v-1.5M6.5 16.5h11"/><path d="M7 6.5h.01"/></svg>
+        </div>
+        <h3>전용 무료 주차</h3>
+        <p>숙소 바로 앞에 차를 세우고 짐을 옮기면 끝. 아이가 노는 공간과 차량 동선을 분리해 두어 마음 놓고 머무를 수 있습니다.</p>
+        <span class="point-num">04</span>
+      </article>
+    </div>
+
+    <div class="amenity-strip reveal">
+      <strong>짐은 가볍게, 유아용품 무료 구비</strong>
+      <span class="chip chip--mint">유아식기</span>
+      <span class="chip chip--mint">아기의자</span>
+      <span class="chip chip--mint">아기욕조</span>
+      <span class="chip chip--mint">변기커버</span>
+      <span class="chip chip--mint">침대가드</span>
+      <span class="chip chip--mint">젖병소독기</span>
+      <span class="chip chip--mint">가습기</span>
+      <span class="chip chip--mint">계단 안전문</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== rooms ===== -->
+<section class="section rooms" id="rooms">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Our Rooms</span>
+      <h2 class="h2">세 채의 독채, 여행에 맞게 고르세요</h2>
+      <p class="lead" style="margin-top:16px">1·2·3호점 모두 우리 가족만 쓰는 독채입니다. 기준 4인·최대 6인으로 같지만, 구조와 매력은 조금씩 다릅니다.</p>
+    </div>
+
+    <div class="room-grid">
+      <!-- 1호점 -->
+      <article class="room reveal">
+        <div class="room-media">
+          <img src="images/room1.jpg" alt="애드리랑 1호점 2층 키즈토이룸" loading="lazy">
+          <div class="room-price">190,000원~<small>최대 450,000원</small></div>
+        </div>
+        <div class="room-body">
+          <span class="room-tag">1호점 · 복층 독채</span>
+          <h3>2층 키즈토이룸과 잔디 마당</h3>
+          <p class="room-desc">아이 방처럼 꾸민 2층 토이룸과 잔디 마당. 여유 있게 2박 이상 머무는 가족 여행에 어울립니다.</p>
+          <dl class="spec">
+            <div><dt>기준 · 최대</dt><dd>4인 · 6인</dd></div>
+            <div><dt>최소 숙박</dt><dd>2박</dd></div>
+            <div><dt>침실 · 침대</dt><dd>3 · 2</dd></div>
+            <div><dt>욕실</dt><dd>2개</dd></div>
+          </dl>
+          <div class="room-chips">
+            <span class="chip">복층 구조</span>
+            <span class="chip">2층 키즈토이룸</span>
+            <span class="chip">잔디 마당</span>
+          </div>
+          <div class="room-cta">
+            <a class="btn btn--line btn--sm" href="https://m.place.naver.com/accommodation/1804123695/home" target="_blank" rel="noopener">1호점 예약하기</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2호점 -->
+      <article class="room reveal">
+        <div class="room-media">
+          <img src="images/room2.jpg" alt="애드리랑 2호점 실내 온수풀" loading="lazy">
+          <div class="room-price">210,000원~<small>최대 390,000원</small></div>
+        </div>
+        <div class="room-body">
+          <span class="room-tag">2호점 · 실내수영장</span>
+          <h3>실내 온수풀과 정글짐</h3>
+          <p class="room-desc">1박으로 짧게 다녀오는 가족 여행에 가장 많이 찾는 호점. 도착하자마자 물놀이를 시작하세요.</p>
+          <dl class="spec">
+            <div><dt>기준 · 최대</dt><dd>4인 · 6인</dd></div>
+            <div><dt>최소 숙박</dt><dd>1박</dd></div>
+            <div><dt>침실 · 침대</dt><dd>1 · 2</dd></div>
+            <div><dt>욕실</dt><dd>1개</dd></div>
+          </dl>
+          <div class="room-chips">
+            <span class="chip">실내 온수풀</span>
+            <span class="chip">2층 다락 놀이방</span>
+            <span class="chip">정글짐</span>
+          </div>
+          <div class="room-cta">
+            <a class="btn btn--line btn--sm" href="https://m.place.naver.com/accommodation/1804123695/home" target="_blank" rel="noopener">2호점 예약하기</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3호점 -->
+      <article class="room reveal">
+        <div class="room-media">
+          <img src="images/attic.jpg" alt="애드리랑 3호점 넓은 다락 놀이방" loading="lazy">
+          <div class="room-price">250,000원~<small>최대 490,000원</small></div>
+        </div>
+        <div class="room-body">
+          <span class="room-tag">3호점 · 넓은 다락방</span>
+          <h3>두 배로 넓은 다락방</h3>
+          <p class="room-desc">2호점보다 두 배 넓은 다락방과 넓은 거실. 아이가 둘 이상이거나 3대가 함께 오는 여행에 특히 인기입니다.</p>
+          <dl class="spec">
+            <div><dt>기준 · 최대</dt><dd>4인 · 6인</dd></div>
+            <div><dt>최소 숙박</dt><dd>1박</dd></div>
+            <div><dt>침실 · 침대</dt><dd>1 · 2</dd></div>
+            <div><dt>욕실</dt><dd>1개</dd></div>
+          </dl>
+          <div class="room-chips">
+            <span class="chip">넓은 다락방</span>
+            <span class="chip">넓은 거실</span>
+            <span class="chip">4인 이상 추천</span>
+          </div>
+          <div class="room-cta">
+            <a class="btn btn--line btn--sm" href="https://m.place.naver.com/accommodation/1804123695/home" target="_blank" rel="noopener">3호점 예약하기</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="rooms-note reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/></svg>
+      <p>요금은 날짜와 인원에 따라 달라집니다. 정확한 요금과 남은 객실은 <strong>네이버 예약</strong>에서 확인하시고, 네이버 플레이스 쿠폰도 함께 챙겨 보세요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== gallery ===== -->
+<section class="section gallery" id="gallery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Gallery</span>
+      <h2 class="h2">사진으로 먼저 만나는 애드리랑</h2>
+    </div>
+    <div class="gal-grid reveal">
+      <figure class="gal">
+        <img src="images/pool2.jpg" alt="애드리랑 실내 온수풀" loading="lazy">
+        <figcaption>사계절 실내 온수풀</figcaption>
+      </figure>
+      <figure class="gal">
+        <img src="images/playroom.jpg" alt="키즈 놀이 공간과 미끄럼틀" loading="lazy">
+        <figcaption>실내 키즈 놀이 공간</figcaption>
+      </figure>
+      <figure class="gal">
+        <img src="images/living.jpg" alt="넓은 거실" loading="lazy">
+        <figcaption>넓은 거실</figcaption>
+      </figure>
+      <figure class="gal">
+        <img src="images/playkitchen.jpg" alt="아이용 놀이 주방" loading="lazy">
+        <figcaption>아이 눈높이의 놀이 주방</figcaption>
+      </figure>
+      <figure class="gal">
+        <img src="images/traintable.jpg" alt="원목 기차놀이 테이블" loading="lazy">
+        <figcaption>기차놀이 테이블</figcaption>
+      </figure>
+      <figure class="gal">
+        <img src="images/garden.jpg" alt="제주 돌담으로 둘러싸인 애드리랑 정원과 외관" loading="lazy">
+        <figcaption>돌담으로 둘러싸인 정원</figcaption>
+      </figure>
+      <figure class="gal">
+        <img src="images/bedroom1.jpg" alt="포근한 침실" loading="lazy">
+        <figcaption>포근한 침실</figcaption>
+      </figure>
+      <figure class="gal">
+        <img src="images/terrace.jpg" alt="제주 바람이 지나는 테라스" loading="lazy">
+        <figcaption>제주 바람이 지나는 테라스</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== guide ===== -->
+<section class="section guide" id="guide">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Guide</span>
+      <h2 class="h2">이용 안내 &amp; 추가 요금</h2>
+      <p class="lead" style="margin-top:16px">즐거운 여행을 위해 꼭 확인해 주세요. 궁금한 점은 네이버 톡톡이나 전화로 편하게 문의하세요.</p>
+    </div>
+
+    <div class="guide-grid">
+      <div class="panel reveal">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></svg>
+          이용 시간 &amp; 기본 안내
+        </h3>
+        <ul class="info-list">
+          <li><span class="k">체크인</span><span class="v">16:00</span></li>
+          <li><span class="k">체크아웃</span><span class="v">11:00</span></li>
+          <li><span class="k">인원</span><span class="v">기준 4인 · 최대 6인</span></li>
+          <li><span class="k">주차</span><span class="v">전용 무료 주차</span></li>
+          <li><span class="k">반려동물</span><span class="v">동반 불가</span></li>
+        </ul>
+        <p class="panel-note">유아식기·아기의자·아기욕조·침대가드·젖병소독기 등 유아용품은 무료로 준비되어 있습니다. 필요한 물품은 미리 말씀해 주세요.</p>
+      </div>
+
+      <div class="panel reveal">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h10"/><circle cx="18.5" cy="16.5" r="2"/></svg>
+          추가 요금
+        </h3>
+        <ul class="info-list price-list">
+          <li><span class="k">인원 추가</span><span class="v">1인 30,000원<small>1박 기준</small></span></li>
+          <li><span class="k">실내 온수풀</span><span class="v">70,000원<small>1박 기준 · 사전 요청</small></span></li>
+          <li><span class="k">웨버 바비큐</span><span class="v">30,000원<small>1회 기준</small></span></li>
+        </ul>
+        <p class="panel-note">실내 온수풀은 체크인 1시간 전에 미리 물을 데워 두어, 도착하자마자 물놀이를 즐기실 수 있습니다. 이용을 원하시면 예약 시 미리 알려 주세요.</p>
+      </div>
+    </div>
+
+    <div class="cancel reveal">
+      <div>
+        <h3>취소 · 환불 안내</h3>
+        <p>예약 취소 시 아래 기준에 따라 환불됩니다. 세부 구간별 기준은 네이버 예약 화면의 취소·환불 규정을 따릅니다.</p>
+      </div>
+      <div class="cancel-steps">
+        <div class="cancel-step"><span>30일 전까지</span><b>100% 환불</b></div>
+        <div class="cancel-step"><span>8일 전 ~ 당일</span><b>환불 불가</b></div>
+        <div class="cancel-step"><span>당일 선박 · 항공 결항</span><b>100% 환불</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== location ===== -->
+<section class="section location" id="location">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Location</span>
+      <h2 class="h2">오시는 길 &amp; 주변 관광</h2>
+      <p class="lead" style="margin-top:16px">제주 동쪽, 조용한 바다 마을 하도리. 걸어서 5~10분이면 별방진과 바다에 닿습니다.</p>
+    </div>
+
+    <div class="loc-grid">
+      <div class="loc-card reveal">
+        <div class="loc-addr">
+          <span class="loc-pin">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+          </span>
+          <div>
+            <strong>제주특별자치도 제주시 구좌읍 문주란로3길 6</strong>
+            <span>하도리 1546-1 · 전용 무료 주차</span>
+          </div>
+        </div>
+        <div class="loc-actions">
+          <a class="btn btn--primary btn--sm" href="https://m.place.naver.com/accommodation/1804123695/map" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m3.5 6.5 5-2 7 2 5-2v13l-5 2-7-2-5 2z"/><path d="M8.5 4.5v13M15.5 6.5v13"/></svg>
+            네이버 지도로 길찾기
+          </a>
+          <a class="btn btn--line btn--sm" href="tel:050714081272">전화 문의</a>
+        </div>
+        <ul class="near">
+          <li><span class="k">별방진</span><span class="v">도보 5~10분</span></li>
+          <li><span class="k">하도해수욕장</span><span class="v">차량 3분</span></li>
+          <li><span class="k">해녀박물관</span><span class="v">차량 5분</span></li>
+          <li><span class="k">세화해수욕장 · 오일장</span><span class="v">차량 10분</span></li>
+          <li><span class="k">비자림</span><span class="v">차량 15분</span></li>
+          <li><span class="k">성산일출봉 · 우도</span><span class="v">차량 20분</span></li>
+        </ul>
+      </div>
+
+      <div class="loc-visual reveal">
+        <img src="images/sign.jpg" alt="잔디 정원에 놓인 애드리랑 안내 표지판" loading="lazy">
+        <div class="cap">돌담 사이, 애드리랑이 보이면 도착입니다.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== cta band ===== -->
+<div class="wrap" style="margin-top:8px">
+  <section class="cta-band reveal">
+    <img src="images/hero.jpg" alt="" aria-hidden="true" loading="lazy" style="object-position:center 62%">
+    <div class="cta-inner">
+      <div>
+        <h2>아이와 함께하는 제주 여행,<br>애드리랑에서 시작하세요</h2>
+        <p>사계절 실내 온수풀 · 실내 키즈 놀이터 · 프라이빗 정원</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn--mint" href="https://m.place.naver.com/accommodation/1804123695/home" target="_blank" rel="noopener">네이버 예약 바로가기</a>
+        <a class="btn btn--ghost" href="tel:050714081272">전화 문의</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== footer ===== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="brand-name">애드리랑</span>
+        <p>제주시 구좌읍 하도리, 사계절 실내 온수풀을 갖춘 프라이빗 독채 키즈풀빌라 1·2·3호점.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>예약 &amp; 문의</h4>
+          <ul>
+            <li><a href="https://m.place.naver.com/accommodation/1804123695/home" target="_blank" rel="noopener">네이버 예약</a></li>
+            <li><a href="tel:050714081272">전화 0507-1408-1272</a></li>
+            <li><a href="https://m.place.naver.com/accommodation/1804123695/map" target="_blank" rel="noopener">오시는 길</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>애드리랑 소식</h4>
+          <ul>
+            <li><a href="https://blog.naver.com/edrirang" target="_blank" rel="noopener">네이버 블로그</a></li>
+            <li><a href="https://www.instagram.com/edrirang" target="_blank" rel="noopener">인스타그램</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>주소</h4>
+          <ul>
+            <li>제주특별자치도 제주시<br>구좌읍 문주란로3길 6</li>
+            <li>하도리 1546-1</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 애드리랑. All rights reserved.</span>
+      <span>제주도키즈펜션 · 프라이빗 독채 키즈풀빌라</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== mobile bar ===== -->
+<div class="mobile-bar">
+  <a class="btn btn--line" href="tel:050714081272">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.2 3.5h3l1.5 4-2 1.4a11.5 11.5 0 0 0 5.4 5.4l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.2 5.7 2 2 0 0 1 6.2 3.5z"/></svg>
+    전화
+  </a>
+  <a class="btn btn--primary" href="https://m.place.naver.com/accommodation/1804123695/home" target="_blank" rel="noopener">네이버 예약</a>
+</div>
+
+<script>
+(function(){
+  var header = document.getElementById('header');
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('nav');
+
+  function onScroll(){
+    if (window.scrollY > 24) header.classList.add('is-scrolled');
+    else header.classList.remove('is-scrolled');
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if (e.target.tagName === 'A') {
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('is-in'); });
+  }
+})();
+</script>
+</body>
+</html>
