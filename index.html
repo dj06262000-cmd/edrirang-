@@ -11,6 +11,11 @@
 <meta property="og:url" content="https://dj06262000-cmd.github.io/edrirang-/">
 <meta property="og:site_name" content="제주도키즈펜션 애드리랑">
 <meta property="og:type" content="website">
+<meta property="og:video" content="https://dj06262000-cmd.github.io/edrirang-/videos/adrirang_promo_15s.mp4">
+<meta property="og:video:secure_url" content="https://dj06262000-cmd.github.io/edrirang-/videos/adrirang_promo_15s.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1080">
+<meta property="og:video:height" content="1920">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://dj06262000-cmd.github.io/edrirang-/">
@@ -544,6 +549,45 @@ ul{margin:0;padding:0;list-style:none}
 }
 .mobile-bar .btn{flex:1;padding:14px 12px;font-size:.94rem}
 
+/* ============ promo video ============ */
+.promo{background:linear-gradient(165deg,var(--sand) 0%,#F1E5D4 58%,#F8F3EA 100%)}
+.promo-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(32px,6vw,84px);align-items:center}
+.promo-copy{max-width:580px}
+.promo-list{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
+.promo-list li{display:flex;gap:11px;align-items:flex-start;color:var(--ink);font-size:.98rem;line-height:1.55}
+.promo-list svg{width:20px;height:20px;flex:none;margin-top:2px;color:var(--mint-deep)}
+.promo-note{margin-top:18px;font-size:.84rem;color:var(--muted);line-height:1.6}
+.promo-actions{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.promo-media{justify-self:center;width:min(340px,100%)}
+.promo-stage{
+  position:relative;aspect-ratio:9 / 16;border-radius:30px;overflow:hidden;background:#0B2A23;
+  box-shadow:0 30px 70px rgba(18,63,53,.24),0 0 0 1px rgba(18,63,53,.08);
+}
+.promo-video{display:block;width:100%;height:100%;object-fit:cover;background:#0B2A23}
+.promo-video::-webkit-media-controls-overlay-play-button{display:none}
+.promo-tag{
+  position:absolute;top:16px;left:16px;z-index:2;padding:7px 12px;border-radius:999px;
+  background:rgba(255,255,255,.92);color:var(--deep);font-size:.74rem;font-weight:700;letter-spacing:.04em;
+  box-shadow:0 6px 16px rgba(0,0,0,.12);pointer-events:none;
+}
+.promo-play{
+  position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:0;border:0;cursor:pointer;font:inherit;color:#fff;
+  background:linear-gradient(180deg,rgba(8,32,26,.08) 0%,rgba(8,32,26,.16) 55%,rgba(8,32,26,.52) 100%);
+  transition:background .3s ease;
+}
+.promo-play:hover{background:linear-gradient(180deg,rgba(8,32,26,.04) 0%,rgba(8,32,26,.22) 55%,rgba(8,32,26,.58) 100%)}
+.promo-play[hidden]{display:none}
+.promo-play .ring{
+  width:72px;height:72px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.95);color:var(--deep);
+  box-shadow:0 12px 30px rgba(4,20,16,.28);transition:transform .25s ease;
+}
+.promo-play:hover .ring{transform:scale(1.06)}
+.promo-play .ring svg{width:26px;height:26px;margin-left:3px}
+.promo-play .lbl{font-size:.9rem;font-weight:600;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.promo-foot{margin-top:14px;text-align:center;font-size:.8rem;color:var(--muted)}
+
 /* ============ reveal ============ */
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
 .reveal.is-in{opacity:1;transform:none}
@@ -570,6 +614,9 @@ ul{margin:0;padding:0;list-style:none}
   }
   .nav.is-open a{color:var(--deep);opacity:1;width:100%;padding:13px 16px;border-radius:12px;font-size:1rem}
   .nav.is-open a:hover{background:var(--mint-soft)}
+  .promo-inner{grid-template-columns:1fr;gap:38px}
+  .promo-copy{max-width:none}
+  .promo-media{width:min(320px,80vw)}
   .point-grid,.room-grid,.guide-grid,.loc-grid{grid-template-columns:1fr}
   .room-grid{gap:20px}
   .cancel{grid-template-columns:1fr;padding:30px 26px}
@@ -605,6 +652,10 @@ ul{margin:0;padding:0;list-style:none}
   .near-card{padding:20px 20px 16px}
   .nearby-head h3{font-size:1.2rem}
   .hero-actions .btn{flex:1}
+  .promo-media{width:min(300px,84vw)}
+  .promo-actions{gap:10px}
+  .promo-actions .btn{flex:1}
+  .promo .h2{font-size:1.5rem}
   .point{padding:26px 24px}
   .panel{padding:26px 22px}
   .spec{grid-template-columns:1fr 1fr}
@@ -672,6 +723,38 @@ ul{margin:0;padding:0;list-style:none}
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>체크인 16:00 · 체크아웃 11:00</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 16.5V9a2 2 0 0 1 2-2h9l4 4v5.5"/><path d="M3 16.5h18"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg>전용 무료 주차</li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== promo video ===== -->
+<section class="section promo" id="video">
+  <div class="wrap promo-inner">
+    <div class="promo-copy reveal">
+      <span class="eyebrow">15-Second Tour</span>
+      <h2 class="h2">15초 영상으로 먼저<br>만나보세요</h2>
+      <p class="lead" style="margin-top:16px">제주 돌담 마을 속, 우리 가족만의 프라이빗 키즈 독채. 직접 받아쓰는 온수풀과 전용 정글짐 놀이 공간을 15초에 담았습니다.</p>
+      <ul class="promo-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.2 2.4 2.4 4.8-5.2"/></svg><span>2·3호점 사계절 실내 온수풀 — 매번 직접 받아쓰는 물</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.2 2.4 2.4 4.8-5.2"/></svg><span>아이들이 시간 가는 줄 모르는 전용 정글짐·미끄럼틀 놀이 공간</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.2 2.4 2.4 4.8-5.2"/></svg><span>제주 돌담으로 둘러싸인 프라이빗 정원 독채</span></li>
+      </ul>
+      <p class="promo-note">1호점에는 실내 온수풀이 없습니다. 온수풀·정글짐은 2·3호점 기준입니다.</p>
+      <div class="promo-actions">
+        <a class="btn btn--primary" href="https://m.place.naver.com/accommodation/1804123695/home" target="_blank" rel="noopener">네이버 예약 바로가기</a>
+        <a class="btn btn--line" href="#rooms">객실 안내 보기</a>
+      </div>
+    </div>
+    <div class="promo-media reveal">
+      <div class="promo-stage" data-promo>
+        <span class="promo-tag">15초 영상</span>
+        <video class="promo-video" src="videos/adrirang_promo_15s.mp4" poster="images/hero.jpg" controls playsinline preload="none" aria-label="애드리랑 15초 홍보영상"></video>
+        <button class="promo-play" type="button" aria-label="애드리랑 15초 홍보영상 재생">
+          <span class="ring"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg></span>
+          <span class="lbl">15초 영상 재생</span>
+        </button>
+      </div>
+      <p class="promo-foot">15초 · 음악이 함께 나옵니다</p>
     </div>
   </div>
 </section>
@@ -1682,6 +1765,27 @@ ul{margin:0;padding:0;list-style:none}
       else if (k === 'End') next = tabs[tabs.length - 1];
       if (next) { e.preventDefault(); select(next, true); }
     });
+  });
+})();
+</script>
+<script>
+(function(){
+  var stage = document.querySelector('[data-promo]');
+  if (!stage) return;
+  var video = stage.querySelector('video');
+  var btn = stage.querySelector('.promo-play');
+  if (!video || !btn) return;
+
+  btn.addEventListener('click', function(){
+    btn.hidden = true;
+    video.controls = true;
+    var p = video.play();
+    if (p && p.catch) p.catch(function(){ btn.hidden = false; });
+  });
+  video.addEventListener('play', function(){ btn.hidden = true; });
+  video.addEventListener('ended', function(){
+    video.currentTime = 0;
+    btn.hidden = false;
   });
 })();
 </script>
