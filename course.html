@@ -798,6 +798,26 @@
     .ps-cell span{font-size:.7rem}
     .ps-cell b{margin-top:1px; font-size:.88rem}
   }
+
+  /* ---------- v9: 제휴·할인 예매 링크 (9선) ---------- */
+  .aff-deals{margin-top:16px; padding:16px 16px 18px; border:1.5px solid var(--teal); border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow); scroll-margin-top:16px}
+  .aff-deals h2{font-family:"Jua",sans-serif; font-weight:400; font-size:1.45rem; margin:0; line-height:1.25; word-break:keep-all}
+  .aff-disclaimer{margin:4px 0 0; font-size:.86rem; font-weight:800; color:var(--warn); line-height:1.5; word-break:keep-all}
+  .aff-deals-sub{margin:6px 0 0; font-size:.85rem; color:var(--muted); line-height:1.55; word-break:keep-all}
+  .aff-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:10px; margin-top:12px}
+  .aff-card{border:1.5px solid var(--line); border-radius:14px; padding:12px 13px; background:var(--surface2); display:flex; flex-direction:column; align-items:flex-start; gap:6px; min-width:0}
+  .aff-card h3{margin:0; font-size:1rem; font-weight:900; line-height:1.35; word-break:keep-all}
+  .aff-card p{margin:0; font-size:.84rem; color:var(--muted); line-height:1.5; word-break:keep-all}
+  .aff-btn{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:9px 16px; border-radius:999px; background:var(--teal); color:#fff; font-weight:900; font-size:.9rem; text-decoration:none; line-height:1.3; text-align:center}
+  .aff-btn:hover{filter:brightness(1.07)}
+  .aff-btn:focus-visible{outline:3px solid var(--sun); outline-offset:2px}
+  .aff-box{margin-top:9px; padding:9px 11px 10px; border:1.5px dashed var(--teal); border-radius:12px; background:var(--teal-soft); max-width:680px}
+  .aff-note{margin:6px 0 0; font-size:.77rem; font-weight:700; color:var(--muted); line-height:1.45; word-break:keep-all}
+  .pass-hub .aff-deals{margin-top:14px; box-shadow:none}
+  @media (max-width:520px){
+    .aff-grid{grid-template-columns:1fr}
+    .aff-deals h2{font-size:1.25rem}
+  }
 </style>
 </head>
 <body>
@@ -937,8 +957,11 @@
     <a class="promo-cta" href="https://booking.naver.com/booking/3/bizes/637559" target="_blank" rel="noopener noreferrer">네이버에서 예약하기</a>
   </section>
 
+  <div class="plan-view" id="deals-plan-wrap"></div>
+
   <nav class="quick-nav plan-view" aria-label="페이지 빠른 이동">
     <a href="#days">일정 보기</a>
+    <a href="#deals-plan">🎟️ 할인 예매 9선</a>
     <a href="#rooms">어느 호점에 묵을까</a>
     <a href="#cafes">주변 추천 카페</a>
     <a href="#pass">투어패스 비교</a>
@@ -1375,6 +1398,7 @@
       <h2>🎫 제주패스로 갈 수 있는 곳</h2>
       <p class="fh-sub">제주투어패스·제주올패스에 실제로 제휴된 여행지·체험·카페를 제주 동쪽 위주로 모았어요. 패스·지역·종류로 골라 보거나 이름으로 찾아보세요. 여기 있는 곳은 <b>일정 짜기</b> 탭의 <b>+ 장소 추가</b>에서도 넣을 수 있어요.</p>
     </div>
+    <div id="deals-pass-wrap"></div>
     <div class="pass-cta">
       <button type="button" class="btn teal pass-cta-btn" id="btn-pass-course">🎫 제주패스 여행 일정으로 바로 짜기</button>
       <p class="pass-cta-hint">패스로 할인되는 25곳으로 <b>1박 2일~14박 15일</b> 일정을 바로 짜 드려요. 누르면 <b>일정 짜기</b> 탭의 <b>🎫 제주패스 여행</b> 모드로 이동해요.</p>
@@ -2077,6 +2101,77 @@
     p.passPrice = pr ? pr.passPrice : null;
     p.discountAmount = pr ? pr.discountAmount : null;
   });
+
+  /* ---------------- v9: 제휴·할인 예매 링크 (ChatGPT 공유 목록 9선, 2026-12-20) ----------------
+     공정위 지침에 따라 제휴 안내 문구를 섹션 제목 바로 아래와 카드 안 링크 바로 아래에 표시해요.
+     URL은 공유 목록 원본 문자열을 한 글자도 바꾸지 않고 그대로 씁니다. */
+  var AFF_DISCLAIMER = "(제휴 링크를 통한 구매 확정 시 수수료를 지급받습니다.)";
+  var AFF_DEALS = [
+    {no:1, title:"🐠 아쿠아플라넷 제주", names:["아쿠아플라넷 제주"],
+     desc:"아이들과 신비로운 바닷속 세상을 만나보세요. ❤️",
+     url:"https://newtip.net/click.php?m=klook&a=A100712471&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F75080-aqua-planet-jeju%2F"},
+    {no:2, title:"🐶 스누피가든", names:["스누피가든"],
+     desc:"귀여운 스누피와 함께 행복한 제주 가족여행을 즐겨 보세요. ❤️",
+     url:"https://newtip.net/click.php?m=klook&a=A100712471&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F49123-jeju-snoopy-garden-e-ticket%2F"},
+    {no:3, title:"🍊 감귤 따기 체험", names:["감귤 따기 체험", "감귤따기체험"],
+     desc:"아이들과 직접 감귤을 따며 특별한 추억을 만들어 보세요. ❤️",
+     url:"https://myrealt.rip/1I3aG59"},
+    {no:4, title:"🌳 메이즈랜드", names:["메이즈랜드"],
+     desc:"가족과 함께 신나는 미로 탐험을 즐겨 보세요. ❤️",
+     url:"https://myrealt.rip/1I3sMf0"},
+    {no:5, title:"🚲 제주 레일바이크", names:["제주 레일바이크", "제주레일바이크"],
+     desc:"아름다운 제주 오름 풍경과 함께 특별한 체험을 즐겨 보세요. ❤️",
+     url:"https://myrealt.rip/1I3tA0d"},
+    {no:6, title:"🐟 우도잠수함", names:["우도잠수함", "우도 잠수함"],
+     desc:"신비로운 제주 바닷속 세상을 가족과 함께 만나보세요. ❤️",
+     url:"https://myrealt.rip/1I3tvb1"},
+    {no:7, title:"🧩 다이나믹메이즈", names:["다이나믹메이즈", "다이나믹 메이즈"],
+     desc:"아이들과 재미있는 미션을 해결하며 신나는 시간을 보내세요. ❤️",
+     url:"https://myrealt.rip/1I3w38b"},
+    {no:8, title:"🎫 제주올패스", names:["제주올패스", "제주 올패스"],
+     desc:"다양한 관광지의 이용 혜택을 확인하고 알뜰한 제주여행을 준비해 보세요. ❤️",
+     url:"https://myrealt.rip/1I3wmc5"},
+    {no:9, title:"🚗 제주투어패스", names:["제주투어패스", "제주 투어패스"],
+     desc:"여러 관광지와 체험시설의 이용 혜택을 확인하고 알뜰한 가족여행을 준비해 보세요. ❤️",
+     url:"https://newtip.net/click.php?m=klook&a=A100712471&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F56079-jejutourpass-48h-jeju%2F"}
+  ];
+  function affNorm(s){ return String(s || "").replace(/\s+/g, ""); }
+  function affDealFor(name){
+    var key = affNorm(name);
+    if(!key) return null;
+    for(var i = 0; i < AFF_DEALS.length; i++){
+      var d = AFF_DEALS[i];
+      for(var j = 0; j < d.names.length; j++){
+        if(affNorm(d.names[j]) === key) return d;
+      }
+    }
+    return null;
+  }
+  /* 카드 안에 붙는 링크 버튼 + 제휴 안내 문구 (링크 바로 아래) */
+  function affBoxHTML(name){
+    var d = affDealFor(name);
+    if(!d) return "";
+    return '<div class="aff-box" data-aff-box="' + d.no + '">' +
+      '<a class="aff-btn" href="' + d.url + '" target="_blank" rel="noopener noreferrer" data-aff-link="' + d.no + '" aria-label="' + esc(d.title) + ' 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a>' +
+      '<p class="aff-note">' + esc(AFF_DISCLAIMER) + '</p>' +
+      '</div>';
+  }
+  /* 9선 한눈에 보기 — 섹션 제목 바로 아래에 제휴 안내 문구를 먼저 둡니다 */
+  function affDealsSectionHTML(sectionId){
+    var cards = AFF_DEALS.map(function(d){
+      return '<article class="aff-card" data-aff-card="' + d.no + '">' +
+        '<h3>' + esc(d.title) + '</h3>' +
+        '<p>' + esc(d.desc) + '</p>' +
+        '<a class="aff-btn" href="' + d.url + '" target="_blank" rel="noopener noreferrer" data-aff-link="' + d.no + '" aria-label="' + esc(d.title) + ' 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a>' +
+        '</article>';
+    }).join("");
+    return '<section class="aff-deals" id="' + sectionId + '" aria-label="제주 인기 체험·패스 할인 예매 9선">' +
+      '<h2>🎟️ 제주 인기 체험·패스 할인 예매 (9선)</h2>' +
+      '<p class="aff-disclaimer">' + esc(AFF_DISCLAIMER) + '</p>' +
+      '<p class="aff-deals-sub">아쿠아플라넷 제주 · 스누피가든 · 감귤 따기 체험 · 메이즈랜드 · 제주 레일바이크 · 우도잠수함 · 다이나믹메이즈 · 제주올패스 · 제주투어패스의 예약·할인 페이지로 바로 이동해요. 버튼을 누르면 새 창에서 열려요.</p>' +
+      '<div class="aff-grid">' + cards + '</div>' +
+      '</section>';
+  }
   function passPriceTexts(name){
     var p = PASS_BY_NAME[name];
     var pr = PASS_PRICES[name];
@@ -3121,7 +3216,7 @@
     var q = encodeURIComponent(MAP_Q[st.name] || mapQuery(st.name));
     return '<div class="map-links">' +
       '<a href="https://map.naver.com/p/search/' + q + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(st.name) + ' 네이버지도에서 보기">네이버지도</a>' +
-      '<a href="https://map.kakao.com/?q=' + q + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(st.name) + ' 카카오맵에서 보기">카카오맵</a></div>';
+      '<a href="https://map.kakao.com/?q=' + q + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(st.name) + ' 카카오맵에서 보기">카카오맵</a></div>' + affBoxHTML(st.name);
   }
 
   function $(id){ return document.getElementById(id); }
@@ -4849,6 +4944,7 @@
       '<p class="fh-pass-price">' + esc(it.price) + '</p>' +
       '<p>' + esc(it.note) + '</p>' +
       '<a class="btn teal" href="' + it.link + '" target="_blank" rel="noopener noreferrer">' + esc(it.linkLabel) + '</a>' +
+      affBoxHTML(it.name) +
       '</article>';
   }
   function renderFoodHub(){
@@ -4948,7 +5044,7 @@
       passSaveBlockHTML(p.name) +
       '<p class="fh-why">' + esc(p.desc) + '</p>' +
       '<p class="fh-kid">🎫 ' + esc(p.tip) + '</p>' +
-      foodMapHTML(p.name) + '</article>';
+      foodMapHTML(p.name) + affBoxHTML(p.name) + '</article>';
   }
   function renderPassHub(){
     if(!$("pass-hub")) return;
@@ -5248,6 +5344,20 @@
         sp.textContent = t ? t.discount : "";
         if(t) td3.appendChild(sp);
       });
+    });
+  })();
+
+  /* v9: 제휴·할인 예매 링크 9선 — 일정 짜기 탭·제주패스 탭 전용 섹션과 투어패스 비교 카드 */
+  (function initAffiliateDeals(){
+    if($("deals-plan-wrap")) $("deals-plan-wrap").innerHTML = affDealsSectionHTML("deals-plan");
+    if($("deals-pass-wrap")) $("deals-pass-wrap").innerHTML = affDealsSectionHTML("deals-pass");
+    document.querySelectorAll("#pass .pass-card").forEach(function(card){
+      var h = card.querySelector("h3"); if(!h) return;
+      var name = String(h.textContent || "").replace(/\s+/g, " ").trim();
+      if(!affDealFor(name)) return;
+      var links = card.querySelector(".pass-links");
+      if(!links || card.querySelector(".aff-box")) return;
+      links.insertAdjacentHTML("afterend", affBoxHTML(name));
     });
   })();
 
