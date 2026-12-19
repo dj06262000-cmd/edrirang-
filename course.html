@@ -787,25 +787,14 @@
     .ps-cell b{margin-top:1px; font-size:.88rem}
   }
 
-  /* ---------- v9: 제휴·할인 예매 링크 (9선) ---------- */
-  .aff-deals{margin-top:16px; padding:16px 16px 18px; border:1.5px solid var(--teal); border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow); scroll-margin-top:16px}
-  .aff-deals h2{font-family:"Jua",sans-serif; font-weight:400; font-size:1.45rem; margin:0; line-height:1.25; word-break:keep-all}
-  .aff-disclaimer{margin:4px 0 0; font-size:.86rem; font-weight:800; color:var(--warn); line-height:1.5; word-break:keep-all}
-  .aff-deals-sub{margin:6px 0 0; font-size:.85rem; color:var(--muted); line-height:1.55; word-break:keep-all}
-  .aff-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:10px; margin-top:12px}
-  .aff-card{border:1.5px solid var(--line); border-radius:14px; padding:12px 13px; background:var(--surface2); display:flex; flex-direction:column; align-items:flex-start; gap:6px; min-width:0}
-  .aff-card h3{margin:0; font-size:1rem; font-weight:900; line-height:1.35; word-break:keep-all}
-  .aff-card p{margin:0; font-size:.84rem; color:var(--muted); line-height:1.5; word-break:keep-all}
+  /* ---------- v9/v13: 제휴 링크 버튼·박스 (여행지 카드·제주패스 카드 안에서만 사용) ---------- */
   .aff-btn{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:9px 16px; border-radius:999px; background:var(--teal); color:#fff; font-weight:900; font-size:.9rem; text-decoration:none; line-height:1.3; text-align:center}
   .aff-btn:hover{filter:brightness(1.07)}
   .aff-btn:focus-visible{outline:3px solid var(--sun); outline-offset:2px}
   .aff-box{margin-top:9px; padding:9px 11px 10px; border:1.5px dashed var(--teal); border-radius:12px; background:var(--teal-soft); max-width:680px}
   .aff-note{margin:6px 0 0; font-size:.77rem; font-weight:700; color:var(--muted); line-height:1.45; word-break:keep-all}
-  .pass-hub .aff-deals{margin-top:14px; box-shadow:none}
-  @media (max-width:520px){
-    .aff-grid{grid-template-columns:1fr}
-    .aff-deals h2{font-size:1.25rem}
-  }
+  .add-chip-col{display:inline-flex; flex-direction:column; align-items:flex-start; gap:6px; min-width:0; max-width:100%}
+  .add-chip-col .aff-box{margin-top:0}
 </style>
 </head>
 <body>
@@ -945,64 +934,8 @@
     <a class="promo-cta" href="https://booking.naver.com/booking/3/bizes/637559" target="_blank" rel="noopener noreferrer">네이버에서 예약하기</a>
   </section>
 
-  <div class="plan-view" id="deals-plan-wrap">
-    <section class="aff-deals" id="deals-plan" aria-label="제주 인기 체험·패스 할인 예매 9선">
-      <h2>🎟️ 제주 인기 체험·패스 할인 예매 (9선)</h2>
-      <p class="aff-disclaimer">(제휴 링크를 통한 구매 확정 시 수수료를 지급받습니다.)</p>
-      <p class="aff-deals-sub">아쿠아플라넷 제주 · 스누피가든 · 감귤 따기 체험 · 메이즈랜드 · 제주 레일바이크 · 우도잠수함 · 다이나믹메이즈 · 제주올패스 · 제주투어패스의 예약·할인 페이지로 바로 이동해요. 버튼을 누르면 새 창에서 열려요.</p>
-      <div class="aff-grid">
-        <article class="aff-card" data-aff-card="1">
-          <h3>🐠 아쿠아플라넷 제주</h3>
-          <p>아이들과 신비로운 바닷속 세상을 만나보세요. ❤️</p>
-          <a class="aff-btn" href="https://newtip.net/click.php?m=klook&a=A100712471&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F75080-aqua-planet-jeju%2F" target="_blank" rel="noopener noreferrer" data-aff-link="1" aria-label="🐠 아쿠아플라넷 제주 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a>
-        </article>
-        <article class="aff-card" data-aff-card="2">
-          <h3>🐶 스누피가든</h3>
-          <p>귀여운 스누피와 함께 행복한 제주 가족여행을 즐겨 보세요. ❤️</p>
-          <a class="aff-btn" href="https://newtip.net/click.php?m=klook&a=A100712471&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F49123-jeju-snoopy-garden-e-ticket%2F" target="_blank" rel="noopener noreferrer" data-aff-link="2" aria-label="🐶 스누피가든 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a>
-        </article>
-        <article class="aff-card" data-aff-card="3">
-          <h3>🍊 감귤 따기 체험</h3>
-          <p>아이들과 직접 감귤을 따며 특별한 추억을 만들어 보세요. ❤️</p>
-          <a class="aff-btn" href="https://myrealt.rip/1I3aG59" target="_blank" rel="noopener noreferrer" data-aff-link="3" aria-label="🍊 감귤 따기 체험 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a>
-        </article>
-        <article class="aff-card" data-aff-card="4">
-          <h3>🌳 메이즈랜드</h3>
-          <p>가족과 함께 신나는 미로 탐험을 즐겨 보세요. ❤️</p>
-          <a class="aff-btn" href="https://myrealt.rip/1I3sMf0" target="_blank" rel="noopener noreferrer" data-aff-link="4" aria-label="🌳 메이즈랜드 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a>
-        </article>
-        <article class="aff-card" data-aff-card="5">
-          <h3>🚲 제주 레일바이크</h3>
-          <p>아름다운 제주 오름 풍경과 함께 특별한 체험을 즐겨 보세요. ❤️</p>
-          <a class="aff-btn" href="https://myrealt.rip/1I3tA0d" target="_blank" rel="noopener noreferrer" data-aff-link="5" aria-label="🚲 제주 레일바이크 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a>
-        </article>
-        <article class="aff-card" data-aff-card="6">
-          <h3>🐟 우도잠수함</h3>
-          <p>신비로운 제주 바닷속 세상을 가족과 함께 만나보세요. ❤️</p>
-          <a class="aff-btn" href="https://myrealt.rip/1I3tvb1" target="_blank" rel="noopener noreferrer" data-aff-link="6" aria-label="🐟 우도잠수함 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a>
-        </article>
-        <article class="aff-card" data-aff-card="7">
-          <h3>🧩 다이나믹메이즈</h3>
-          <p>아이들과 재미있는 미션을 해결하며 신나는 시간을 보내세요. ❤️</p>
-          <a class="aff-btn" href="https://myrealt.rip/1I3w38b" target="_blank" rel="noopener noreferrer" data-aff-link="7" aria-label="🧩 다이나믹메이즈 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a>
-        </article>
-        <article class="aff-card" data-aff-card="8">
-          <h3>🎫 제주올패스</h3>
-          <p>다양한 관광지의 이용 혜택을 확인하고 알뜰한 제주여행을 준비해 보세요. ❤️</p>
-          <a class="aff-btn" href="https://myrealt.rip/1I3wmc5" target="_blank" rel="noopener noreferrer" data-aff-link="8" aria-label="🎫 제주올패스 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a>
-        </article>
-        <article class="aff-card" data-aff-card="9">
-          <h3>🚗 제주투어패스</h3>
-          <p>여러 관광지와 체험시설의 이용 혜택을 확인하고 알뜰한 가족여행을 준비해 보세요. ❤️</p>
-          <a class="aff-btn" href="https://newtip.net/click.php?m=klook&a=A100712471&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F56079-jejutourpass-48h-jeju%2F" target="_blank" rel="noopener noreferrer" data-aff-link="9" aria-label="🚗 제주투어패스 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a>
-        </article>
-      </div>
-    </section>
-  </div>
-
   <nav class="quick-nav plan-view" aria-label="페이지 빠른 이동">
     <a href="#days">일정 보기</a>
-    <a href="#deals-plan">🎟️ 할인 예매 9선</a>
     <a href="#rooms">어느 호점에 묵을까</a>
     <a href="#cafes">주변 추천 카페</a>
     <a href="#pass">투어패스 비교</a>
@@ -1434,60 +1367,6 @@
     <div class="fh-head">
       <h2>🎫 제주패스로 갈 수 있는 곳</h2>
       <p class="fh-sub">제주투어패스·제주올패스에 실제로 제휴된 여행지·체험·카페를 제주 동쪽 위주로 모았어요. 패스·지역·종류로 골라 보거나 이름으로 찾아보세요. 여기 있는 곳은 <b>일정 짜기</b> 탭의 <b>+ 장소 추가</b>에서도 넣을 수 있어요.</p>
-    </div>
-    <div id="deals-pass-wrap">
-    <section class="aff-deals" id="deals-pass" aria-label="제주 인기 체험·패스 할인 예매 9선">
-      <h2>🎟️ 제주 인기 체험·패스 할인 예매 (9선)</h2>
-      <p class="aff-disclaimer">(제휴 링크를 통한 구매 확정 시 수수료를 지급받습니다.)</p>
-      <p class="aff-deals-sub">아쿠아플라넷 제주 · 스누피가든 · 감귤 따기 체험 · 메이즈랜드 · 제주 레일바이크 · 우도잠수함 · 다이나믹메이즈 · 제주올패스 · 제주투어패스의 예약·할인 페이지로 바로 이동해요. 버튼을 누르면 새 창에서 열려요.</p>
-      <div class="aff-grid">
-        <article class="aff-card" data-aff-card="1">
-          <h3>🐠 아쿠아플라넷 제주</h3>
-          <p>아이들과 신비로운 바닷속 세상을 만나보세요. ❤️</p>
-          <a class="aff-btn" href="https://newtip.net/click.php?m=klook&a=A100712471&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F75080-aqua-planet-jeju%2F" target="_blank" rel="noopener noreferrer" data-aff-link="1" aria-label="🐠 아쿠아플라넷 제주 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a>
-        </article>
-        <article class="aff-card" data-aff-card="2">
-          <h3>🐶 스누피가든</h3>
-          <p>귀여운 스누피와 함께 행복한 제주 가족여행을 즐겨 보세요. ❤️</p>
-          <a class="aff-btn" href="https://newtip.net/click.php?m=klook&a=A100712471&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F49123-jeju-snoopy-garden-e-ticket%2F" target="_blank" rel="noopener noreferrer" data-aff-link="2" aria-label="🐶 스누피가든 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a>
-        </article>
-        <article class="aff-card" data-aff-card="3">
-          <h3>🍊 감귤 따기 체험</h3>
-          <p>아이들과 직접 감귤을 따며 특별한 추억을 만들어 보세요. ❤️</p>
-          <a class="aff-btn" href="https://myrealt.rip/1I3aG59" target="_blank" rel="noopener noreferrer" data-aff-link="3" aria-label="🍊 감귤 따기 체험 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a>
-        </article>
-        <article class="aff-card" data-aff-card="4">
-          <h3>🌳 메이즈랜드</h3>
-          <p>가족과 함께 신나는 미로 탐험을 즐겨 보세요. ❤️</p>
-          <a class="aff-btn" href="https://myrealt.rip/1I3sMf0" target="_blank" rel="noopener noreferrer" data-aff-link="4" aria-label="🌳 메이즈랜드 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a>
-        </article>
-        <article class="aff-card" data-aff-card="5">
-          <h3>🚲 제주 레일바이크</h3>
-          <p>아름다운 제주 오름 풍경과 함께 특별한 체험을 즐겨 보세요. ❤️</p>
-          <a class="aff-btn" href="https://myrealt.rip/1I3tA0d" target="_blank" rel="noopener noreferrer" data-aff-link="5" aria-label="🚲 제주 레일바이크 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a>
-        </article>
-        <article class="aff-card" data-aff-card="6">
-          <h3>🐟 우도잠수함</h3>
-          <p>신비로운 제주 바닷속 세상을 가족과 함께 만나보세요. ❤️</p>
-          <a class="aff-btn" href="https://myrealt.rip/1I3tvb1" target="_blank" rel="noopener noreferrer" data-aff-link="6" aria-label="🐟 우도잠수함 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a>
-        </article>
-        <article class="aff-card" data-aff-card="7">
-          <h3>🧩 다이나믹메이즈</h3>
-          <p>아이들과 재미있는 미션을 해결하며 신나는 시간을 보내세요. ❤️</p>
-          <a class="aff-btn" href="https://myrealt.rip/1I3w38b" target="_blank" rel="noopener noreferrer" data-aff-link="7" aria-label="🧩 다이나믹메이즈 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a>
-        </article>
-        <article class="aff-card" data-aff-card="8">
-          <h3>🎫 제주올패스</h3>
-          <p>다양한 관광지의 이용 혜택을 확인하고 알뜰한 제주여행을 준비해 보세요. ❤️</p>
-          <a class="aff-btn" href="https://myrealt.rip/1I3wmc5" target="_blank" rel="noopener noreferrer" data-aff-link="8" aria-label="🎫 제주올패스 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a>
-        </article>
-        <article class="aff-card" data-aff-card="9">
-          <h3>🚗 제주투어패스</h3>
-          <p>여러 관광지와 체험시설의 이용 혜택을 확인하고 알뜰한 가족여행을 준비해 보세요. ❤️</p>
-          <a class="aff-btn" href="https://newtip.net/click.php?m=klook&a=A100712471&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F56079-jejutourpass-48h-jeju%2F" target="_blank" rel="noopener noreferrer" data-aff-link="9" aria-label="🚗 제주투어패스 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a>
-        </article>
-      </div>
-    </section>
     </div>
     <div class="pass-cta">
       <button type="button" class="btn teal pass-cta-btn" id="btn-pass-course">🎫 제주패스 여행 일정으로 바로 짜기</button>
@@ -2033,7 +1912,11 @@
     {name:"성산포유람선", area:"성산항", type:"체험", airport:70, desc:"성산일출봉과 우도를 바다에서 보는 유람선이에요. 약 50분 운항하고 우도에 내리지는 않아요.", tip:"영업 중이에요(2026-12-16 확인). 연중 운항하지만 기상 악화 시 휴항해요. 제주올패스면 성인 정가 24,000원이 현장 7,500원이고, 전화 예약(064-782-0012)이 먼저예요. 신분증을 챙기세요."},
     {name:"김녕깡통열차", area:"구좌 김녕리", type:"체험", airport:35, desc:"김녕해수욕장 둘레를 깡통열차 타고 도는 짧은 체험이에요.", tip:"제주올패스 사용처예요(현장 추가금은 티켓에서 확인). 전화 예약이 먼저예요."},
     {name:"제주라프 짚라인", area:"조천 선흘리", type:"체험", airport:35, desc:"녹차밭 위를 짚라인으로 날아가는 체험. 큰 아이가 좋아해요.", tip:"제주올패스면 정가 35,000원이 현장 15,000원이에요. 전화 예약과 몸무게 기준을 먼저 확인하세요."},
-    {name:"제주동화마을", area:"송당", type:"카페·정원", airport:50, desc:"정원 산책과 카페, 상점이 모인 마을. 도토리숲·코리코카페가 있어요.", tip:"정원 한 바퀴 돌고 송당에서 점심을 먹으면 동선이 딱 맞아요."}
+    {name:"제주동화마을", area:"송당", type:"카페·정원", airport:50, desc:"정원 산책과 카페, 상점이 모인 마을. 도토리숲·코리코카페가 있어요.", tip:"정원 한 바퀴 돌고 송당에서 점심을 먹으면 동선이 딱 맞아요."},
+    /* v13: 제휴 링크 29선 중 앱 여행지 목록에 없던 체험 3곳 (+ 장소 추가 풀에만 넣음) */
+    {name:"감귤 따기 체험", area:"제주 (농장별 위치 확인)", type:"체험", airport:0, desc:"농장에서 직접 감귤을 따는 계절 체험. 예약 상품마다 농장이 달라요.", tip:"예약한 상품의 농장 위치와 운영 기간을 먼저 확인하세요."},
+    {name:"우도잠수함", area:"성산항", type:"체험", airport:70, desc:"성산포항에서 배로 나가 우도 앞바다 잠수함으로 보는 바닷속 풍경이에요.", tip:"우도 여객선과는 별개예요. 성산포항 여객터미널 잠수함 매표소에서 발권하고 출항 20분 전까지 도착하세요. 신분증을 챙기세요."},
+    {name:"다이나믹메이즈", area:"표선 성읍", type:"실내", airport:60, desc:"미로를 빠져나오며 여러 미션을 푸는 실내 체험이에요.", tip:"실내라 비 오는 날에도 좋아요. 09:00~18:00 운영, 입장 마감은 17:00이에요."}
   ];
 
 
@@ -2192,38 +2075,69 @@
     p.discountAmount = pr ? pr.discountAmount : null;
   });
 
-  /* ---------------- v9: 제휴·할인 예매 링크 (ChatGPT 공유 목록 9선, 2026-12-20) ----------------
-     공정위 지침에 따라 제휴 안내 문구를 섹션 제목 바로 아래와 카드 안 링크 바로 아래에 표시해요.
+  /* ---------------- v9/v13: 제휴·할인 예매 링크 29곳 (ChatGPT 공유 9선 + 추가 20곳, 2026-12-20) ----------------
+     v13: 전용 9선 섹션은 없애고, 여행지·패스 카드가 보일 때 그 카드 안에 링크 버튼과 바로 아래 공정위 문구를 붙여요(affBoxHTML).
      URL은 공유 목록 원본 문자열을 한 글자도 바꾸지 않고 그대로 씁니다. */
   var AFF_DISCLAIMER = "(제휴 링크를 통한 구매 확정 시 수수료를 지급받습니다.)";
   var AFF_DEALS = [
     {no:1, title:"🐠 아쿠아플라넷 제주", names:["아쿠아플라넷 제주"],
-     desc:"아이들과 신비로운 바닷속 세상을 만나보세요. ❤️",
      url:"https://newtip.net/click.php?m=klook&a=A100712471&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F75080-aqua-planet-jeju%2F"},
     {no:2, title:"🐶 스누피가든", names:["스누피가든"],
-     desc:"귀여운 스누피와 함께 행복한 제주 가족여행을 즐겨 보세요. ❤️",
      url:"https://newtip.net/click.php?m=klook&a=A100712471&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F49123-jeju-snoopy-garden-e-ticket%2F"},
     {no:3, title:"🍊 감귤 따기 체험", names:["감귤 따기 체험", "감귤따기체험"],
-     desc:"아이들과 직접 감귤을 따며 특별한 추억을 만들어 보세요. ❤️",
      url:"https://myrealt.rip/1I3aG59"},
     {no:4, title:"🌳 메이즈랜드", names:["메이즈랜드"],
-     desc:"가족과 함께 신나는 미로 탐험을 즐겨 보세요. ❤️",
      url:"https://myrealt.rip/1I3sMf0"},
     {no:5, title:"🚲 제주 레일바이크", names:["제주 레일바이크", "제주레일바이크"],
-     desc:"아름다운 제주 오름 풍경과 함께 특별한 체험을 즐겨 보세요. ❤️",
      url:"https://myrealt.rip/1I3tA0d"},
     {no:6, title:"🐟 우도잠수함", names:["우도잠수함", "우도 잠수함"],
-     desc:"신비로운 제주 바닷속 세상을 가족과 함께 만나보세요. ❤️",
      url:"https://myrealt.rip/1I3tvb1"},
     {no:7, title:"🧩 다이나믹메이즈", names:["다이나믹메이즈", "다이나믹 메이즈"],
-     desc:"아이들과 재미있는 미션을 해결하며 신나는 시간을 보내세요. ❤️",
      url:"https://myrealt.rip/1I3w38b"},
     {no:8, title:"🎫 제주올패스", names:["제주올패스", "제주 올패스"],
-     desc:"다양한 관광지의 이용 혜택을 확인하고 알뜰한 제주여행을 준비해 보세요. ❤️",
      url:"https://myrealt.rip/1I3wmc5"},
     {no:9, title:"🚗 제주투어패스", names:["제주투어패스", "제주 투어패스"],
-     desc:"여러 관광지와 체험시설의 이용 혜택을 확인하고 알뜰한 가족여행을 준비해 보세요. ❤️",
-     url:"https://newtip.net/click.php?m=klook&a=A100712471&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F56079-jejutourpass-48h-jeju%2F"}
+     url:"https://newtip.net/click.php?m=klook&a=A100712471&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F56079-jejutourpass-48h-jeju%2F"},
+    {no:10, title:"🎨 아르떼뮤지엄 제주", names:["아르떼뮤지엄 제주", "아르떼뮤지엄"],
+     url:"https://myrealt.rip/1IJ4v78"},
+    {no:11, title:"🚂 에코랜드", names:["에코랜드 테마파크", "에코랜드"],
+     url:"https://myrealt.rip/1IJ4J28"},
+    {no:12, title:"🌠 빛의 벙커", names:["빛의 벙커", "빛의벙커"],
+     url:"https://newtip.net/click.php?m=klook&a=A100712471&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F172376-bunker-of-lights%2F"},
+    {no:13, title:"🎪 스카이워터쇼", names:["스카이워터쇼"],
+     url:"https://myrealt.rip/1IJ4aec"},
+    {no:14, title:"🏡 선녀와나무꾼", names:["선녀와나무꾼"],
+     url:"https://myrealt.rip/1IJ4ifa"},
+    {no:15, title:"🐻 하리보 해피월드", names:["하리보 해피월드", "하리보해피월드"],
+     url:"https://myrealt.rip/1IJ4ca6"},
+    {no:16, title:"🌈 노형수퍼마켙", names:["노형수퍼마켙"],
+     url:"https://myrealt.rip/1IJ4w64"},
+    {no:17, title:"🌷 아이바가든", names:["아이바가든"],
+     url:"https://myrealt.rip/1IJ4e67"},
+    {no:18, title:"🦖 서프라이즈테마파크", names:["서프라이즈테마파크", "서프라이즈 테마파크"],
+     url:"https://myrealt.rip/1IJ4d9c"},
+    {no:19, title:"🪨 제주돌문화공원", names:["제주돌문화공원"],
+     url:"https://myrealt.rip/1IJ50ef"},
+    {no:20, title:"🌿 일출랜드", names:["일출랜드"],
+     url:"https://myrealt.rip/1IJ4g84"},
+    {no:21, title:"🌻 고흐의 정원", names:["고흐의 정원", "고흐의정원"],
+     url:"https://myrealt.rip/1IJ4h0d"},
+    {no:22, title:"🏘️ 제주민속촌", names:["제주민속촌"],
+     url:"https://myrealt.rip/1IJ4b0c"},
+    {no:23, title:"⛰️ 산굼부리", names:["산굼부리"],
+     url:"https://myrealt.rip/1IJ4fb7"},
+    {no:24, title:"🚃 김녕깡통열차", names:["김녕깡통열차", "김녕 깡통열차"],
+     url:"https://myrealt.rip/1IJ4ye4"},
+    {no:25, title:"🧗 제주라프 짚라인", names:["제주라프 짚라인", "제주라프짚라인"],
+     url:"https://myrealt.rip/1IJ4x41"},
+    {no:26, title:"❄️ 수목원테마파크", names:["수목원테마파크", "수목원 테마파크"],
+     url:"https://newtip.net/click.php?m=klook&a=A100712471&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F59958-theme-park-arboretum-ticket-jeju%2F"},
+    {no:27, title:"🏎️ 9.81파크", names:["9.81파크", "9.81 파크"],
+     url:"https://myrealt.rip/1IJ5R4d"},
+    {no:28, title:"🐴 송당승마장 (승마+ATV)", names:["송당승마장", "송당승마장 (승마+ATV)", "송당 승마장"],
+     url:"https://myrealt.rip/1IJ5Sbe"},
+    {no:29, title:"⛴️ 우도 자유투어 (왕복 선박료 포함)", names:["우도 자유투어", "우도자유투어", "우도"],
+     url:"https://myrealt.rip/1IJ5T6e"}
   ];
   function affNorm(s){ return String(s || "").replace(/\s+/g, ""); }
   function affDealFor(name){
@@ -2422,6 +2336,7 @@
     "아이바가든":[33.447,126.345],"일출랜드":[33.415,126.886],"스카이워터쇼":[33.478,126.808],
     "산굼부리":[33.422,126.687],"성산포유람선":[33.474,126.935],"김녕깡통열차":[33.558,126.760],
     "빛의 벙커":[33.440,126.902],
+    "우도잠수함":[33.4721,126.9332],"다이나믹메이즈":[33.399,126.785],
     "제주라프 짚라인":[33.495,126.720]
   };
   var HOME_GEO = [33.510,126.896];   /* 하도리 애드리랑 */
@@ -2442,8 +2357,8 @@
     "성산일출봉 무료 산책로":[17,10.0],"광치기해변":[17,10.0],"아쿠아플라넷 제주":[20,12.0],
     "섭지코지":[20,11.8],"빛의벙커":[18,11.0],"빛의 벙커":[18,11.0],"서귀피안 베이커리":[20,11.8],
     "고흐의 정원":[25,16.0],"김영갑갤러리 두모악":[25,16.0],"혼인지":[20,13.0],"일출랜드":[20,12.0],
-    "성산포유람선":[18,10.0],"목장카페 밭디":[35,25.0],"보롬왓":[35,25.0],
-    "표선해수욕장":[40,28.0],"제주민속촌":[40,28.0],
+    "성산포유람선":[18,10.0],"우도잠수함":[18,10.0],"목장카페 밭디":[35,25.0],"보롬왓":[35,25.0],
+    "표선해수욕장":[40,28.0],"제주민속촌":[40,28.0],"다이나믹메이즈":[40,28.0],
     /* 조천 */
     "동백동산":[30,22.0],"선녀와나무꾼":[32,22.0],"서프라이즈테마파크":[32,22.0],"제주라프 짚라인":[32,22.0],
     "제주돌문화공원":[40,28.0],"산굼부리":[35,25.0],"에코랜드 테마파크":[32,23.0],"함덕해수욕장":[29,20.0],
@@ -4323,13 +4238,15 @@
           : ' <small>'+esc(c.area)+'</small>';
         if(PASS_BY_NAME[c.name]) extra += ' <em class="pass-tag">🎫 제주패스</em>';
         var hrs = HOURS[c.name];
-        return '<span class="add-chip">' +
+        var chip = '<span class="add-chip">' +
           '<button type="button" class="place-name add-chip-name"' +
           tipAttrs(c.name, c.area + " · " + c.type,
             c.desc + "\n팁 · " + c.tip + (hrs ? "\n관람시간 · " + hrs.text : "")) +
           ' aria-label="' + esc(c.name) + ' 요약 보기">' + esc(c.name) + extra + '</button>' +
           '<button type="button" class="add-chip-btn" data-action="add-stop" data-day="' + dayIdx +
           '" data-name="' + esc(c.name) + '" aria-label="' + esc(c.name) + ' 일정에 넣기">+ 넣기</button></span>';
+        var affChip = affBoxHTML(c.name);  /* v13: 장소가 보일 때 칩 아래에 제휴 링크 + 공정위 문구 */
+        return affChip ? '<div class="add-chip-col">' + chip + affChip + '</div>' : chip;
       }).join("");
       return chips ? '<div class="add-group"><h5>'+t+'</h5><div class="add-chips">'+chips+'</div></div>' : "";
     }).join("");
@@ -5418,7 +5335,7 @@
     });
   })();
 
-  /* v11: 제휴 9선 섹션(#deals-plan·#deals-pass)과 #pass 비교 카드의 제휴 링크는 HTML 본문에 정적 <a href>로 직접 둡니다(JS 주입 없음). */
+  /* v11/v13: #pass 비교 카드 2장의 패스 제휴 링크는 HTML 본문에 정적 <a href>로 두고, 여행지·패스 카드의 링크는 affBoxHTML()로 붙입니다. */
   render();
   setView("plan");
 })();
