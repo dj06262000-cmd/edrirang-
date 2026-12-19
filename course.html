@@ -388,18 +388,6 @@
     background:var(--sun-soft); border:1px solid var(--sun); font-size:.94rem;
   }
   .pass-verdict b{color:var(--warn)}
-  .pass-links{display:flex; flex-wrap:wrap; gap:9px; margin-top:16px}
-  .pass-link{
-    flex:1 1 170px; max-width:100%; min-height:52px; padding:10px 14px; border-radius:13px;
-    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
-    text-align:center; text-decoration:none; font-weight:900; font-size:.97rem; line-height:1.3;
-    overflow-wrap:break-word; word-break:keep-all;
-    background:var(--surface); color:var(--teal-dark); border:1.5px solid var(--teal);
-  }
-  .pass-link.primary{background:var(--teal); color:#fff}
-  .pass-link small{font-size:.78rem; font-weight:700; opacity:.88}
-  .pass-link:hover{filter:brightness(1.06)}
-  .pass-link:focus-visible{outline:3px solid var(--sun); outline-offset:2px}
   .pass-how{margin:11px 0 0; font-size:.87rem; color:var(--muted); line-height:1.65}
   .pass-how b{color:var(--teal-dark)}
   .pass-use{margin-top:16px}
@@ -1158,9 +1146,6 @@
             </tbody>
           </table>
         </div>
-        <div class="pass-links">
-          <a class="pass-link primary" href="https://www.tourpassmall.com/product/100191" target="_blank" rel="noopener noreferrer">구매하기<small>투어패스몰 공식 상품 페이지</small></a>
-        </div>
         <p class="pass-how"><b>구매 방법</b> — 시간권(일반·타임제로)과 성인·청소년·소인 인원을 골라 결제하면 카카오톡·문자로 모바일 티켓이 와요. 제휴처와 현장 추가금은 바뀔 수 있어, 사기 전에 위 표와 티켓 안내를 한 번 더 확인하세요.</p>
       </article>
       <article class="pass-card">
@@ -1200,9 +1185,6 @@
               <tr><td>목장카페 밭디<small>표선 · 아메리카노/아이스티 택1</small></td><td>6,000원</td><td class="free">음료 1잔 무료</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="pass-links">
-          <a class="pass-link primary" href="https://jejuallpass.com/www/tour/search_view.html?pno=9928" target="_blank" rel="noopener noreferrer">구매하기<small>브이패스 공식 상품 페이지</small></a>
         </div>
         <p class="pass-how"><b>구매 방법</b> — 시간권과 인원을 골라 결제하면 하나의 바코드로 구매한 인원수만큼 이용할 수 있어요(인원 나눠 이용 불가). 제휴처와 현장 추가금은 바뀔 수 있어, 사기 전에 위 표와 바코드 안내를 한 번 더 확인하세요.</p>
       </article>
@@ -2163,6 +2145,7 @@
         '<h3>' + esc(d.title) + '</h3>' +
         '<p>' + esc(d.desc) + '</p>' +
         '<a class="aff-btn" href="' + d.url + '" target="_blank" rel="noopener noreferrer" data-aff-link="' + d.no + '" aria-label="' + esc(d.title) + ' 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a>' +
+        '<p class="aff-note">' + esc(AFF_DISCLAIMER) + '</p>' +
         '</article>';
     }).join("");
     return '<section class="aff-deals" id="' + sectionId + '" aria-label="제주 인기 체험·패스 할인 예매 9선">' +
@@ -4822,12 +4805,10 @@
   var PASS_DATA = [
     {name:"제주투어패스", sub:"제휴 약 100곳(관광지·체험·카페) · 1인 1티켓 · 구매 후 60일 안에 사용",
       price:"24시간 17,900원 · 48시간 25,900원 · 72시간 35,900원 · 120시간 54,900원",
-      note:"일반권은 시설 이용 후 1시간 간격을 두고 다음 시설 이용(타임제로는 간격 없음). 성인·청소년·소인 가격이 같아 일행 수만큼 구매해요. 동쪽·시내 무료 입장: 선녀와나무꾼·제주민속촌·제주돌문화공원·고흐의 정원, 서귀피안 베이커리 드립커피 등.",
-      link:"https://www.tourpassmall.com/product/100191", linkLabel:"투어패스몰에서 보기"},
+      note:"일반권은 시설 이용 후 1시간 간격을 두고 다음 시설 이용(타임제로는 간격 없음). 성인·청소년·소인 가격이 같아 일행 수만큼 구매해요. 동쪽·시내 무료 입장: 선녀와나무꾼·제주민속촌·제주돌문화공원·고흐의 정원, 서귀피안 베이커리 드립커피 등."}, 
     {name:"제주올패스", sub:"약 100곳 · 첫 체크인 후 시간 계산 · 24·48시간권은 +2시간 추가 혜택",
       price:"24+2시간 12,500원 · 48+2시간 18,500원 · 72시간 32,500원 · 120시간 50,500원",
-      note:"자가운전·렌터카 직접 운전 조건이 안내돼 있어요. 에코랜드 21,000원→8,000원, 스카이워터쇼 27,000원→5,000원, 일출랜드·아이바가든 무료 입장 등 할인 폭이 커요.",
-      link:"https://jejuallpass.com/www/tour/search_view.html?pno=9928", linkLabel:"브이패스에서 보기"}
+      note:"자가운전·렌터카 직접 운전 조건이 안내돼 있어요. 에코랜드 21,000원→8,000원, 스카이워터쇼 27,000원→5,000원, 일출랜드·아이바가든 무료 입장 등 할인 폭이 커요."}
   ];
   var CAFE_EXTRA = [
     {name:"오른 (orrrn)", region:"east", where:"서귀포시 성산읍 해맞이해안로 2714 (오조리) · 0507-1401-1559", time:"10:30~20:00 · 라스트오더 19:30 · 연중무휴", menu:"소금빵 3,800 · 오른라떼 8,500 · 아메리카노 6,000 · 곰돌이우유(키즈) 7,000",
@@ -4943,7 +4924,6 @@
       '<p class="fh-loc">' + esc(it.sub) + '</p>' +
       '<p class="fh-pass-price">' + esc(it.price) + '</p>' +
       '<p>' + esc(it.note) + '</p>' +
-      '<a class="btn teal" href="' + it.link + '" target="_blank" rel="noopener noreferrer">' + esc(it.linkLabel) + '</a>' +
       affBoxHTML(it.name) +
       '</article>';
   }
@@ -5348,6 +5328,7 @@
   })();
 
   /* v9: 제휴·할인 예매 링크 9선 — 일정 짜기 탭·제주패스 탭 전용 섹션과 투어패스 비교 카드 */
+  /* v10: 투어패스·올패스 비교 카드에 남아 있던 공식몰 구매 버튼을 없애고, 구매 버튼은 제휴 링크 하나로만 둡니다. */
   (function initAffiliateDeals(){
     if($("deals-plan-wrap")) $("deals-plan-wrap").innerHTML = affDealsSectionHTML("deals-plan");
     if($("deals-pass-wrap")) $("deals-pass-wrap").innerHTML = affDealsSectionHTML("deals-pass");
@@ -5355,9 +5336,10 @@
       var h = card.querySelector("h3"); if(!h) return;
       var name = String(h.textContent || "").replace(/\s+/g, " ").trim();
       if(!affDealFor(name)) return;
-      var links = card.querySelector(".pass-links");
-      if(!links || card.querySelector(".aff-box")) return;
-      links.insertAdjacentHTML("afterend", affBoxHTML(name));
+      if(card.querySelector(".aff-box")) return;
+      var how = card.querySelector(".pass-how");
+      if(how) how.insertAdjacentHTML("beforebegin", affBoxHTML(name));
+      else card.insertAdjacentHTML("beforeend", affBoxHTML(name));
     });
   })();
 
