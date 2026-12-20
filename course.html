@@ -340,6 +340,17 @@
   .room-card ul{margin:10px 0 0; padding:0; list-style:none; display:grid; gap:5px; font-size:.92rem}
   .room-card li{padding-left:16px; position:relative}
   .room-card li::before{content:""; position:absolute; left:2px; top:.55em; width:6px; height:6px; border-radius:50%; background:var(--tang)}
+  .room-card.hot .room-pool{font-size:1.08rem; line-height:1.35}
+  .room-card.hot ul{margin-top:12px; gap:8px; font-size:.95rem}
+  .room-card.hot li{font-weight:800; line-height:1.5; word-break:keep-all}
+  .room-card.hot li b{font-weight:900}
+  .room-kw{
+    display:inline-block; font-weight:900; font-size:.86em; line-height:1.5;
+    padding:0 7px; border-radius:7px; margin-right:4px; white-space:nowrap;
+    background:var(--teal-soft); color:var(--teal-dark);
+  }
+  .room-kw.warn{background:var(--warn-soft); color:var(--warn)}
+  .room-free{font-weight:800; font-size:.86em; color:var(--teal-dark); white-space:nowrap}
   .room-price{margin:16px 0 0; font-weight:900; font-size:1.22rem}
   .room-price small{display:block; font-weight:600; color:var(--muted); font-size:.8rem; margin-top:2px}
   .stay-facts{
@@ -360,7 +371,7 @@
   .cafe-where{margin:3px 0 0; font-size:.87rem; font-weight:800; color:var(--teal-dark)}
   .deal-badge{
     display:inline-block; margin-top:10px; background:var(--berry); color:#fff; font-weight:900;
-    font-size:.85rem; border-radius:999px; padding:5px 13px;
+    font-size:.85rem; border-radius:999px; padding:5px 13px; line-height:1.4; word-break:keep-all;
   }
   .chip-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
   .chip-row span{background:var(--surface2); border:1px solid var(--line); border-radius:999px; padding:3px 11px; font-size:.8rem; font-weight:700; color:var(--muted)}
@@ -978,7 +989,7 @@
       <span class="sec-num" aria-hidden="true">1</span>
       <div>
         <h2>어느 호점에 묵을까?</h2>
-        <p>하도리 애드리랑은 한 팀만 사용하는 독채 3채예요. 2·3호점은 둘 다 사계절 실내 온수풀과 정글짐이 있고, 온수풀은 기간 제한 없이 상시 무료예요. 아이가 어리면 온수풀 있는 2·3호점이 편해요.</p>
+        <p>하도리 애드리랑은 한 팀만 사용하는 독채 3채예요. 2·3호점은 사계절 실내 온수풀·정글짐·다락방을 갖춘 프라이빗 독채이고, 온수풀은 기간 제한 없이 상시 무료예요. 새 물을 직접 받아 아이에 맞게 수온·수심을 조절하고, 락스 대신 친환경 세제로 주인장이 직접 청소해요. 아이가 어리면 온수풀 있는 2·3호점이 편해요.</p>
       </div>
     </div>
     <div class="rooms">
@@ -997,22 +1008,24 @@
       <article class="room-card hot">
         <span class="room-badge">실내 온수풀·정글짐 · 상시 무료</span>
         <h3>2호점</h3>
-        <p class="room-pool">사계절 실내 온수풀<small>250 × 210 × 90cm</small></p>
-        <ul>
-          <li>다락 공간과 정글짐이 있어요</li>
-          <li>온수풀 기간 제한 없이 상시 무료</li>
-          <li>최소 1박</li>
+        <p class="room-pool">사계절 실내 온수풀 · 프라이빗 독채<small>250 × 210 × 90cm</small></p>
+        <ul class="room-appeal">
+          <li><span class="room-kw">새 물 직접 받아</span> <b>우리 아이 맞춤 수온·수심 조절</b> <span class="room-free">(상시 무료)</span></li>
+          <li><span class="room-kw warn">락스 NO</span> <b>친환경 세제로 주인장이 직접 청소</b></li>
+          <li><b>실내 온수풀·정글짐·다락방, 한 팀만 쓰는 독채</b></li>
+          <li><b>최소 1박</b></li>
         </ul>
         <p class="room-price">290,000~320,000원<small>평일·주말 · 2026-12-12 기준</small></p>
       </article>
       <article class="room-card hot">
         <span class="room-badge">실내 온수풀·정글짐 · 상시 무료</span>
         <h3>3호점</h3>
-        <p class="room-pool">사계절 실내 온수풀<small>250 × 190 × 90cm</small></p>
-        <ul>
-          <li>다락 공간과 정글짐이 있어요</li>
-          <li>온수풀 기간 제한 없이 상시 무료</li>
-          <li>최소 1박</li>
+        <p class="room-pool">사계절 실내 온수풀 · 프라이빗 독채<small>250 × 190 × 90cm</small></p>
+        <ul class="room-appeal">
+          <li><span class="room-kw">새 물 직접 받아</span> <b>우리 아이 맞춤 수온·수심 조절</b> <span class="room-free">(상시 무료)</span></li>
+          <li><span class="room-kw warn">락스 NO</span> <b>친환경 세제로 주인장이 직접 청소</b></li>
+          <li><b>실내 온수풀·정글짐·다락방, 한 팀만 쓰는 독채</b></li>
+          <li><b>최소 1박</b></li>
         </ul>
         <p class="room-price">320,000~350,000원<small>평일·주말 · 2026-12-12 기준</small></p>
       </article>
@@ -1028,7 +1041,7 @@
         <li>제주특별자치도 제주시 구좌읍 문주란로3길 6</li>
       </ul>
     </div>
-    <p class="sec-note">요금은 2026-12-12 기준 평일·주말 요금이며, 공휴일·연휴 앞뒤 날은 별도입니다. 전화 예약 시 5% 할인(카드 가능). 실내 온수풀과 정글짐은 2·3호점에 모두 있습니다(1호점 없음) — 온수풀은 기간 제한 없이 상시 무료입니다.</p>
+    <p class="sec-note">요금은 2026-12-12 기준 평일·주말 요금이며, 공휴일·연휴 앞뒤 날은 별도입니다. 전화 예약 시 5% 할인(카드 가능). 실내 온수풀·정글짐·다락방은 2·3호점에 모두 있습니다(1호점 없음) — 온수풀은 기간 제한 없이 상시 무료이고, 새 물을 직접 받아 아이에 맞게 수온·수심을 조절하며, 락스 대신 친환경 세제로 주인장이 직접 청소합니다.</p>
   </section>
 
   <section class="sec plan-view" id="cafes" aria-label="애드리랑 주변 추천 카페">
@@ -1043,7 +1056,7 @@
       <article class="cafe-card deal">
         <h3>카페이아</h3>
         <p class="cafe-where">하도리 마을 안 · 애드리랑에서 차로 약 2분(0.8km) · 도보 12분</p>
-        <span class="deal-badge">애드리랑을 말하면 모든 메뉴 10% 할인</span>
+        <span class="deal-badge">애드리랑 숙박고객이라고 말하면 모든 메뉴 10% 할인</span>
         <div class="chip-row"><span>09:30~16:00</span><span>휴무 일·월</span><span>유아의자</span><span>주차</span><span>정원</span></div>
         <p class="cafe-menu">이아 브런치 16,900 · 당근레페베이글 8,900 · 이아 베이글 7,900 · 하도 당근주스 7,900</p>
         <p class="cafe-desc">구좌 당근으로 만드는 브런치 카페. 마당 정원이 있어 아이가 잠깐 뛰어놀기 좋고, 아침 겸 브런치로 많이 갑니다.</p>
@@ -1071,7 +1084,7 @@
       <article class="cafe-card deal">
         <h3>종달리 보름창고</h3>
         <p class="cafe-where">종달항 바닷가 앞 · 애드리랑에서 차로 약 11분(5.0km)</p>
-        <span class="deal-badge">애드리랑을 말하면 아메리카노 20% 할인</span>
+        <span class="deal-badge">애드리랑 숙박고객이라고 말하면 아메리카노 20% 할인</span>
         <div class="chip-row"><span>매일 08:00~20:00</span><span>휴무 없음</span><span>바다 앞</span></div>
         <p class="cafe-menu">아메리카노 6,000 · 프렌치토스트 · 수제 디저트</p>
         <p class="cafe-desc">종달항 바다를 바로 앞에 둔 창고 카페. 저녁 늦게까지 열어 숙소로 돌아오는 길에 들르기 좋아요.</p>
@@ -1105,7 +1118,7 @@
         <a class="cafe-tel" href="tel:050713388378">0507-1338-8378</a>
       </article>
     </div>
-    <p class="sec-note">영업시간·휴무·메뉴 가격은 2026-12-16 지도·매장 공개 정보 기준이고, 시즌·재료 소진에 따라 달라질 수 있어요. 제휴 할인은 주문할 때 애드리랑에서 왔다고 말씀해 주세요.</p>
+    <p class="sec-note">영업시간·휴무·메뉴 가격은 2026-12-16 지도·매장 공개 정보 기준이고, 시즌·재료 소진에 따라 달라질 수 있어요. 제휴 할인은 주문할 때 애드리랑 숙박고객이라고 말씀해 주세요.</p>
   </section>
 
   <section class="sec plan-view" id="pass" aria-label="제주 투어패스 비교">
@@ -1333,7 +1346,7 @@
   <section class="promo-card plan-view" aria-label="애드리랑 예약 안내">
     <p class="promo-sub" style="margin-bottom:6px">오늘 본 코스 그대로, 애드리랑에서 묵으면</p>
     <h2>여행 내내 돌아와 쉴 <span class="hl">온수풀</span>이 있으니<br />동선이 가벼워집니다</h2>
-    <p class="promo-sub">2·3호점 실내 온수풀은 기간 제한 없이 항상 무료예요. 비가 와도, 바람이 세도 숙소 안에서 물놀이가 됩니다.</p>
+    <p class="promo-sub">2·3호점 실내 온수풀은 기간 제한 없이 항상 무료예요. 새 물을 직접 받아 아이에 맞게 수온·수심을 조절하고, 락스 대신 친환경 세제로 주인장이 직접 청소해요. 비가 와도, 바람이 세도 숙소 안에서 물놀이가 됩니다.</p>
     <div class="final-ctas">
       <a class="promo-cta" href="https://booking.naver.com/booking/3/bizes/637559" rel="noopener noreferrer">네이버 예약 바로가기</a>
       <a class="promo-cta call" href="tel:050714081272"><span>전화 예약 0507-1408-1272</span><small>5% 할인 · 카드 가능</small></a>
@@ -4501,9 +4514,9 @@
       '<span class="checkin-chip">체크인 16:00</span><span class="checkin-chip">체크아웃 11:00</span></div>' +
       '<h3><button type="button" class="place-name"' +
       tipAttrs("애드리랑", "하도리 독채 키즈펜션 · 입실 16:00 · 퇴실 11:00",
-        "한 팀만 사용하는 독채 3채예요. 2·3호점은 실내 온수풀과 정글짐이 상시 무료이고, 1호점은 2층 장난감방과 잔디 공간이 있어요(온수풀·정글짐 없음).") +
+        "한 팀만 사용하는 독채 3채예요. 2·3호점은 실내 온수풀·정글짐·다락방을 갖춘 프라이빗 독채로 온수풀이 상시 무료이고, 새 물을 직접 받아 수온·수심을 조절해요. 1호점은 2층 장난감방과 잔디 공간이 있어요(온수풀·정글짐 없음).") +
       ' aria-label="애드리랑 요약 보기">애드리랑 체크인 — 온수풀 &amp; 키즈룸</button></h3>' +
-      '<p>2·3호점은 사계절 실내 온수풀과 정글짐이 상시 무료예요. 1호점은 2층 키즈토이룸이 있어요(온수풀·정글짐 없음). 체크아웃은 11:00예요.</p>' +
+      '<p>2·3호점은 사계절 실내 온수풀·정글짐·다락방을 갖춘 프라이빗 독채로 온수풀이 상시 무료예요. 1호점은 2층 키즈토이룸이 있어요(온수풀·정글짐 없음). 체크아웃은 11:00예요.</p>' +
       '<p>16:00 입실 후 온수풀·키즈룸에서 쉬어 가세요. 저녁은 애드리랑 근처에서 먹고 돌아와 하루를 마무리합니다(복귀 후 다시 나가지 않아요).</p>' +
       '<div class="map-links">' +
       '<a href="https://map.naver.com/p/search/' + q + '" rel="noopener noreferrer" aria-label="애드리랑 네이버지도에서 보기">애드리랑 네이버지도</a>' +
@@ -4748,7 +4761,7 @@
       if(d === 0){
         lines.push("[16:00 애드리랑 체크인 — 온수풀 & 키즈룸]");
         lines.push("체크인 16:00 · 체크아웃 11:00");
-        lines.push("2·3호점은 사계절 실내 온수풀과 정글짐이 상시 무료, 1호점은 2층 키즈토이룸(온수풀·정글짐 없음).");
+        lines.push("2·3호점은 사계절 실내 온수풀·정글짐·다락방 프라이빗 독채(상시 무료) — 새 물 직접 받아 수온·수심 조절, 락스 대신 친환경 세제로 주인장 직접 청소. 1호점은 2층 키즈토이룸(온수풀·정글짐 없음).");
         lines.push("입실 후 온수풀·키즈룸에서 쉬고, 저녁은 애드리랑 근처에서 먹고 돌아와 하루를 마무리해요.");
         lines.push("숙소 지도 " + shortMapURL("제주도키즈펜션 애드리랑 구좌읍 문주란로3길 6"));
         lines.push("");
@@ -4764,13 +4777,13 @@
     lines.push("· 2호점 290,000~320,000원");
     lines.push("· 3호점 320,000~350,000원");
     lines.push("(평일·주말, 2026-12-12 기준)");
-    lines.push("2·3호점 실내 온수풀·정글짐 모두 있고 온수풀 항상 무료, 1호점은 실내 온수풀·정글짐이 없어요.");
+    lines.push("2·3호점 실내 온수풀·정글짐·다락방 프라이빗 독채, 온수풀 상시 무료 · 새 물 직접 받아 수온·수심 조절 · 락스 NO 친환경 세제로 주인장 직접 청소. 1호점은 실내 온수풀·정글짐이 없어요.");
     lines.push("전화 예약 0507-1408-1272 (5% 할인·카드 가능)");
     lines.push("네이버 예약 https://booking.naver.com/booking/3/bizes/637559");
     lines.push("");
     lines.push("[주변 카페 제휴]");
-    lines.push("· 카페이아(차 2분) 애드리랑 말하면 모든 메뉴 10% 할인");
-    lines.push("· 종달리 보름창고(차 11분) 아메리카노 20% 할인");
+    lines.push("· 카페이아(차 2분) 애드리랑 숙박고객이라고 말하면 모든 메뉴 10% 할인");
+    lines.push("· 종달리 보름창고(차 11분) 애드리랑 숙박고객이라고 말하면 아메리카노 20% 할인");
     lines.push("");
     if(isPassCourse()){
       lines.push("[투어패스]");
@@ -4837,7 +4850,7 @@
     lines.push(DIV);
     lines.push("🏠 숙소 | 하도리 애드리랑");
     lines.push("독채 3채 · 기준 4인·최대 6인 · 입실 16:00·퇴실 11:00");
-    lines.push("2·3호점 실내 온수풀·정글짐 있고 온수풀 항상 무료 (1호점은 없음)");
+    lines.push("2·3호점 실내 온수풀·정글짐·다락방 프라이빗 독채, 온수풀 상시 무료 · 새 물 직접 받아 수온·수심 조절 · 락스 NO 친환경 세제 청소 (1호점은 없음)");
     lines.push("📞 전화 0507-1408-1272 (5% 할인·카드 가능)");
     lines.push("네이버 예약 https://booking.naver.com/booking/3/bizes/637559");
     lines.push("");
@@ -5030,8 +5043,11 @@
       if(!h) return;
       var items = [];
       card.querySelectorAll("li").forEach(function(li){ items.push(textOf(li)); });
-      var body = [textOf(card.querySelector(".room-pool")), items.join(" · "),
-                  textOf(card.querySelector(".room-price"))].filter(Boolean).join("\n");
+      var poolEl = card.querySelector(".room-pool");
+      var poolLine = poolEl ? clean(Array.prototype.map.call(poolEl.childNodes, function(n){ return n.textContent; }).join(" ")) : "";
+      var priceEl = card.querySelector(".room-price");
+      var priceLine = priceEl ? clean(Array.prototype.map.call(priceEl.childNodes, function(n){ return n.textContent; }).join(" ")) : "";
+      var body = [poolLine, items.join(" · "), priceLine].filter(Boolean).join("\n");
       wrapTip(h, "애드리랑 " + textOf(h), textOf(card.querySelector(".room-badge")), body);
     });
     document.querySelectorAll(".pass-use tbody tr").forEach(function(row){
