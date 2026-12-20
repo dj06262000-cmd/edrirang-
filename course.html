@@ -820,6 +820,12 @@
   .pass-shop-btns .aff-btn{flex:1 1 140px; min-width:0; padding:10px 12px}
   .pass-shop .aff-note{margin:0}
   .route-save.plain{background:var(--teal-soft); border-color:var(--teal); color:var(--teal-dark)}
+  /* ---------- v22: 첫 화면 공정위 제휴 수수료 안내 (히어로 아래 · 탭 위) ---------- */
+  .aff-notice-wrap{max-width:1020px; margin:10px auto 0; padding:0 16px}
+  .aff-notice{margin:0; padding:8px 14px; border:1px solid var(--line); border-radius:12px; background:var(--surface2); color:var(--muted); font-size:.82rem; font-weight:600; line-height:1.5; text-align:center; word-break:keep-all; overflow-wrap:anywhere}
+  @media (max-width:520px){
+    .aff-notice{padding:7px 11px; font-size:.78rem; text-align:left}
+  }
 </style>
 </head>
 <body>
@@ -849,6 +855,10 @@
     </div>
   </div>
 </header>
+
+<div class="aff-notice-wrap">
+  <p class="aff-notice" id="aff-notice">ℹ️ 일부 체험·패스 예약 링크는 제휴 링크로, 구매 확정 시 수수료를 지급받습니다.</p>
+</div>
 
 <div class="view-tabs-wrap">
   <nav class="view-tabs" id="view-tabs" aria-label="일정구분">
@@ -4727,9 +4737,30 @@
     return "https://map.naver.com/p/search/" +
       String(query).replace(/[·]/g, " ").trim().replace(/\s+/g, "+");
   }
+  /* v22: 복사·저장 텍스트에 제휴 예약 링크·수수료 안내·일정짜기 홈페이지 주소 반영
+     - 일반 추천 코스: 제휴 링크가 있는 장소의 지도 줄 아래에 "예약·할인 혜택: URL"
+     - 🎫 제주패스 여행: 개별 장소 제휴 링크는 넣지 않고(v15), 패스 구매 링크만 안내
+     - 모든 텍스트 하단에 일정 짜기 홈페이지 주소 1줄 */
+  var COURSE_SITE_URL = "https://dj06262000-cmd.github.io/edrirang-/course.html";
+  var COURSE_SITE_LINE = "🗺️ 일정 짜기 홈페이지: " + COURSE_SITE_URL;
+  function affReserveLine(name, withIcon){
+    var d = affDealFor(name);
+    if(!d) return "";
+    return (withIcon ? "🎟️ " : "") + "예약·할인 혜택: " + d.url;
+  }
+  function affPassBuyLines(){
+    var tourDeal = affDealFor("제주투어패스");
+    var allDeal = affDealFor("제주올패스");
+    var out = ["[제주패스 제휴 구매 링크]"];
+    if(tourDeal) out.push("· 제주투어패스: " + tourDeal.url);
+    if(allDeal) out.push("· 제주올패스: " + allDeal.url);
+    out.push(AFF_DISCLAIMER);
+    return out;
+  }
   function planText(){
     var DIV = "━━━━━━━━━━━━━━";
     var saveInfo0 = passSavingSummary(currentDays());
+    var affUsed0 = false;   /* v22: 일반 추천 코스에 제휴 링크가 1개 이상 들어갔는지 */
     var lines = [
       "[" + (isFamily() ? "부모님과 아이(3대 가족) 제주 동쪽 여행" : "아이와 제주 동쪽 여행") + (isPassCourse() ? " · 🎫 제주패스 여행" : " · 일정 짜기") + "] " + currentPlanLabel(),
       state.season + " · " + AGE_LABEL[state.age] + " · " + WEATHER_LABEL[state.weather] + " 맞춤 · " + (isFamily() ? "3대 가족 맞춤 · 렌터카 하루 5곳 코스" : "렌터카 하루 5곳 코스") + (isPassCourse() ? " · 제주패스 사용처 일정" : ""),
@@ -4763,6 +4794,10 @@
         var pass = PASS_INFO[st.name];
         if(pass && isPassCourse()) lines.push("패스 사용처 · " + pass.replace(/<[^>]+>/g, ""));
         lines.push("지도 " + shortMapURL(MAP_Q[st.name] || mapQuery(st.name)));
+        if(!isPassCourse()){
+          var affStopLine = affReserveLine(st.name, false);   /* v22: 일반 추천 코스만 */
+          if(affStopLine){ lines.push(affStopLine); affUsed0 = true; }
+        }
         lines.push("다음 이동: " + moveText(day, i));
         lines.push("");
       });
@@ -4822,7 +4857,15 @@
       lines.push("· 제주투어패스 24시간 17,900원부터");
       lines.push("· 제주올패스 24+2시간 12,500원부터");
       lines.push("(2026년 12월 기준, 특가 변동)");
+      lines.push("");
+      lines.push.apply(lines, affPassBuyLines());   /* v22: 패스 제휴 구매 링크 + 수수료 안내 */
+    } else if(affUsed0){
+      lines.push("");
+      lines.push("[제휴 링크 안내]");
+      lines.push(AFF_DISCLAIMER);   /* v22: 일반 추천 코스 — 제휴 링크가 1개 이상일 때 한 번 */
     }
+    lines.push("");
+    lines.push(COURSE_SITE_LINE);   /* v22: 일정 짜기 홈페이지 주소 */
     return lines.join("\n").replace(/\n{3,}/g, "\n\n");
   }
   function downloadPlan(){
@@ -4846,6 +4889,7 @@
       currentPlanLabel() + " · " + state.season + " · " + AGE_LABEL[state.age] + " · " + WEATHER_LABEL[state.weather] + " 맞춤" + (isFamily() ? " · 3대 가족" : "") + (isPassCourse() ? " · 🎫 제주패스 여행" : ""),
       "렌터카 하루 5곳 · 한 방향 동선" + (isPassCourse() ? " · 제주패스 사용처 일정" : "")
     ];
+    var affUsedP = false;   /* v22: 일반 추천 코스에 제휴 링크가 1개 이상 들어갔는지 */
     if(isPassCourse() && saveInfoP.count) lines.push(passSavingText(saveInfoP, false));
     currentDays().forEach(function(day, d){
       lines.push("");
@@ -4861,6 +4905,10 @@
         var hrs = HOURS[st.name];
         if(hrs) lines.push("⏰ 관람시간 " + hrs.text);
         lines.push("📍 지도 " + shortMapURL(MAP_Q[st.name] || mapQuery(st.name)));
+        if(!isPassCourse()){
+          var affStopP = affReserveLine(st.name, true);   /* v22: 일반 추천 코스만 */
+          if(affStopP){ lines.push(affStopP); affUsedP = true; }
+        }
       });
       if(day.lunch && day.lunch.list.length){
         lines.push("");
@@ -4887,6 +4935,16 @@
     lines.push("네이버 예약 https://booking.naver.com/booking/3/bizes/637559");
     lines.push("");
     lines.push("식당 휴무일·브레이크타임과 운영시간은 방문 전에 확인해 주세요.");
+    if(isPassCourse()){
+      lines.push("");
+      lines.push.apply(lines, affPassBuyLines());   /* v22: 패스 제휴 구매 링크 + 수수료 안내 */
+    } else if(affUsedP){
+      lines.push("");
+      lines.push("[제휴 링크 안내]");
+      lines.push(AFF_DISCLAIMER);   /* v22: 일반 추천 코스 — 제휴 링크가 1개 이상일 때 한 번 */
+    }
+    lines.push("");
+    lines.push(COURSE_SITE_LINE);   /* v22: 일정 짜기 홈페이지 주소 */
     return lines.join("\n");
   }
   /* 장소 이름만 간결하게 보여 주는 일정 요약 — 복사 버튼과 요약 탭에서 써요.
@@ -4899,6 +4957,7 @@
     });
     var saveInfoS = passSavingSummary(currentDays());
     if(isPassCourse() && saveInfoS.count) lines.push(passSavingText(saveInfoS, false));
+    lines.push(COURSE_SITE_LINE);   /* v22: 요약 끝에도 일정 짜기 홈페이지 주소 1줄 */
     return lines.join("\n");
   }
   function updateCopyModeUI(){
