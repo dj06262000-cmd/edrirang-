@@ -5055,7 +5055,9 @@
       passSaveBlockHTML(p.name) +
       '<p class="fh-why">' + esc(p.desc) + '</p>' +
       '<p class="fh-kid">🎫 ' + esc(p.tip) + '</p>' +
-      foodMapHTML(p.name) + affBoxHTML(p.name) + '</article>';
+      foodMapHTML(p.name) + '</article>';
+      /* v16: 제주패스 탭의 개별 장소 카드에는 제휴 링크 박스(affBoxHTML)를 붙이지 않아요.
+         패스 구매 링크는 아래 '패스 가격과 구매'(#pass-summary) 카드에만 둡니다. */
   }
   function renderPassHub(){
     if(!$("pass-hub")) return;
@@ -5358,7 +5360,7 @@
     });
   })();
 
-  /* v11/v13: #pass 비교 카드 2장의 패스 제휴 링크는 HTML 본문에 정적 <a href>로 두고, 여행지·패스 카드의 링크는 affBoxHTML()로 붙입니다. */
+  /* v11/v13/v16: #pass 비교 카드 2장의 패스 제휴 링크는 HTML 본문에 정적 <a href>로 두고, 패스 가격·구매 카드(#pass-summary)의 링크는 affBoxHTML()로 붙입니다. 제주패스 탭의 개별 장소 카드(#pass-list)에는 제휴 링크를 붙이지 않아요. */
   render();
   setView("plan");
 })();
