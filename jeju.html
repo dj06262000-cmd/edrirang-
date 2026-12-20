@@ -1383,18 +1383,7 @@ details.emergency{margin-top:12px}
       <p class="save-hint">제주 지도 일러스트와 일정 요약, QR코드가 한 장에 담긴 이미지를 만들어 폰 갤러리(다운로드)에 저장해요. 가족·일행에게 카톡으로 보내거나 인쇄해도 좋아요.</p>
     </div>
 
-    <div class="copy-modes" aria-label="복사 방식 선택">
-      <span class="clbl">복사 방식</span>
-      <div class="seg compact copy-mode-tabs" role="group" aria-label="복사 방식">
-        <button type="button" id="copy-mode-detail" data-act="copymode" data-val="detail" aria-pressed="true">전체 상세 복사</button>
-        <button type="button" id="copy-mode-summary" data-act="copymode" data-val="summary" aria-pressed="false">일정 요약 복사</button>
-      </div>
-      <p class="copy-mode-hint" id="copy-mode-hint">설명·지도 링크까지 자세하게 복사해요.</p>
-    </div>
-    <div class="toolbar-actions" aria-label="일정 내보내기">
-      <button type="button" class="btn kakao" id="btn-kakao" data-act="copy-kakao">카카오톡에 붙여넣기용 복사</button>
-      <button type="button" class="btn sms" id="btn-sms" data-act="copy-sms">문자에 붙여넣기용 복사</button>
-      <button type="button" class="btn" id="btn-download" data-act="copy-download">텍스트 파일 저장</button>
+    <div class="toolbar-actions" aria-label="일정 초기화" style="grid-template-columns:1fr">
       <button type="button" class="btn" id="btn-reset" data-act="reset">처음 코스로 되돌리기</button>
     </div>
     <div class="reset-confirm" id="reset-confirm" role="alert" hidden>
@@ -1404,21 +1393,10 @@ details.emergency{margin-top:12px}
         <button type="button" class="btn" id="btn-reset-cancel" data-act="reset-cancel">취소</button>
       </div>
     </div>
-    <div class="copy-box" id="copy-box" role="status" hidden>
-      <p id="copy-box-msg"></p>
-      <div class="copy-selectable" id="copy-box-text" tabindex="0" aria-label="복사할 일정 미리보기"></div>
-      <div class="copy-box-actions">
-        <button type="button" class="btn" id="btn-select-all" data-act="copy-select-all">전체 선택</button>
-        <button type="button" class="btn primary teal" id="btn-copy-again" data-act="copy-again">복사하기</button>
-      </div>
-    </div>
     <div class="export-guide">
       <h3>가족·일행에게 일정 보내는 방법</h3>
       <ol>
         <li><b>조건 고르기</b> — 숙소·기간·계절을 바꾸면 일정이 바로 바뀌어요. 장소는 넣고 뺄 수 있어요.</li>
-        <li><b>복사 방식 선택</b> — 전체 상세 복사(설명·지도 링크) 또는 일정 요약 복사(장소 이름만) 중 고르세요.</li>
-        <li><b>복사·붙여넣기</b> — 카톡·문자 복사 버튼을 누른 뒤 대화방에 길게 눌러 붙여넣으세요. 자동 복사가 막히면 아래에 뜬 글자를 길게 눌러 복사하세요.</li>
-        <li><b>파일 저장</b> — 텍스트 파일로 저장해 카톡·메일로 보낼 수 있어요.</li>
         <li><b>이미지 저장</b> — 💾 일정 저장하기(지도+QR) 버튼을 누르면 지도와 일정 요약, QR코드가 들어간 이미지를 만들어 폰에 저장해요. QR을 찍으면 지금 일정과 똑같은 화면이 열려요.</li>
       </ol>
     </div>
