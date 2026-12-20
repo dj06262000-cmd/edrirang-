@@ -818,6 +818,20 @@
   .pass-shop-btns .aff-btn{flex:1 1 140px; min-width:0; padding:10px 12px}
   .pass-shop .aff-note{margin:0}
   .route-save.plain{background:var(--teal-soft); border-color:var(--teal); color:var(--teal-dark)}
+  /* ---------- v24: 최상단 제주 공항 렌터카 제휴 안내 ---------- */
+  .rentcar-top-wrap{max-width:1020px; margin:10px auto 0; padding:0 16px}
+  .rentcar-top-box{padding:12px 14px 13px; border:1.5px solid var(--teal); border-radius:16px; background:var(--teal-soft); display:flex; flex-direction:column; gap:10px}
+  .rentcar-top-head{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px}
+  .rentcar-top-title{margin:0; font-size:.96rem; font-weight:900; color:var(--teal-dark); line-height:1.35}
+  .rentcar-grid{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px}
+  .rentcar-card{background:var(--surface, #fff); border:1px solid var(--line); border-radius:12px; padding:11px 12px; display:flex; flex-direction:column; justify-content:space-between; gap:8px}
+  .rentcar-name{margin:0; font-size:.94rem; font-weight:900; color:var(--ink, #1c242b)}
+  .rentcar-desc{margin:4px 0 0; font-size:.82rem; font-weight:600; color:var(--muted); line-height:1.45; word-break:keep-all}
+  .rentcar-card .aff-btn{width:100%; box-sizing:border-box; padding:9px 12px; font-size:.86rem}
+  @media (max-width:640px){
+    .rentcar-grid{grid-template-columns:1fr}
+  }
+
   /* ---------- v22: 첫 화면 공정위 제휴 수수료 안내 (히어로 아래 · 탭 위) ---------- */
   .aff-notice-wrap{max-width:1020px; margin:10px auto 0; padding:0 16px}
   .aff-notice{margin:0; padding:8px 14px; border:1px solid var(--line); border-radius:12px; background:var(--surface2); color:var(--muted); font-size:.82rem; font-weight:600; line-height:1.5; text-align:center; word-break:keep-all; overflow-wrap:anywhere}
@@ -855,8 +869,33 @@
 </header>
 
 <div class="aff-notice-wrap">
-  <p class="aff-notice" id="aff-notice">ℹ️ 일부 체험·패스 예약 링크는 제휴 링크로, 구매 확정 시 수수료를 지급받습니다.</p>
+  <p class="aff-notice" id="aff-notice">ℹ️ 일부 체험·패스·렌터카 예약 링크는 제휴 링크로, 구매 확정 시 수수료를 지급받습니다.</p>
 </div>
+
+<section class="rentcar-top-wrap" aria-label="제주 공항 렌터카 추천">
+  <div class="rentcar-top-box">
+    <div class="rentcar-top-head">
+      <p class="rentcar-top-title">🚗 제주 여행 렌터카 할인·예약</p>
+    </div>
+    <div class="rentcar-grid">
+      <article class="rentcar-card">
+        <div>
+          <h2 class="rentcar-name">🚗 제주렌트카</h2>
+          <p class="rentcar-desc">제주공항에서 도보 약 5분! 편리한 공항 접근성과 다양한 차종으로 가족여행에 추천해요.</p>
+        </div>
+        <a class="aff-btn" href="https://newtip.net/click.php?m=klook&a=A100712471&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.klook.com%2Fko%2Fcar-rentals%2Fsupplier%2F1216-jeju-rent-a-car-car-rentals%2F" rel="noopener noreferrer">👉 실시간 가격 및 할인 혜택 확인</a>
+      </article>
+      <article class="rentcar-card">
+        <div>
+          <h2 class="rentcar-name">🚙 더세이프렌터카</h2>
+          <p class="rentcar-desc">제주공항에서 셔틀 약 5분! 높은 고객 만족도와 빠른 차량 인수·반납이 장점이에요.</p>
+        </div>
+        <a class="aff-btn" href="https://newtip.net/click.php?m=klook&a=A100712471&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.klook.com%2Fko%2Fcar-rentals%2Fcity%2F18-jeju-special-self-governing-province-car-rentals%2F" rel="noopener noreferrer">👉 렌터카 가격 비교 및 예약</a>
+      </article>
+    </div>
+    <p class="aff-note">(제휴 링크를 통한 구매 확정 시 수수료를 지급받습니다.)</p>
+  </div>
+</section>
 
 <div class="view-tabs-wrap">
   <nav class="view-tabs" id="view-tabs" aria-label="일정구분">
