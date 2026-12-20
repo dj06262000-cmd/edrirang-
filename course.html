@@ -4714,8 +4714,11 @@
                 '<div class="stop-name">'+(i+1)+'. '+stopTipBtn(st)+
                 '<span class="area">'+esc(st.area)+'</span><span class="type">'+esc(st.type)+'</span>'+passBadgeHTML(st.name)+'</div>' +
                 '<p class="stop-desc">'+esc(st.desc)+'</p>' +
-                stopTipHTML(st) + hoursHTML(st) + fitHTML(st) + passHTML(st) + homeBadgeHTML(st.name) +
-                '<p class="stop-drive">다음 이동 · '+esc(moveText(day, i))+'</p>' + mapHTML(st) + '</div>' +
+                stopTipHTML(st) +
+                '<details class="rest-more"><summary>자세히 보기</summary><div class="rest-more-body">' +
+                hoursHTML(st) + fitHTML(st) + passHTML(st) + homeBadgeHTML(st.name) +
+                '<p class="stop-drive">다음 이동 · '+esc(moveText(day, i))+'</p>' + mapHTML(st) +
+                '</div></details></div>' +
                 '<div class="plain-side"><span class="dist-badge">'+esc(airportBadge(st))+'</span>' +
                 '<button type="button" class="mini-btn" data-action="del-stop" data-day="0" data-idx="'+idx+'" aria-label="'+esc(st.name)+' 빼기">빼기</button></div></li>';
             }).join("") + '</ol>'
@@ -4731,7 +4734,10 @@
                 '<div class="stop-name">'+stopTipBtn(st)+
                 '<span class="area">'+esc(st.area)+'</span><span class="type">'+esc(st.type)+'</span>'+passBadgeHTML(st.name)+'</div>' +
                 '<p class="stop-desc">'+esc(st.desc)+'</p>' +
-                stopTipHTML(st) + hoursHTML(st) + fitHTML(st) + passHTML(st) + homeBadgeHTML(st.name) + mapHTML(st) + '</div>' +
+                stopTipHTML(st) +
+                '<details class="rest-more"><summary>자세히 보기</summary><div class="rest-more-body">' +
+                hoursHTML(st) + fitHTML(st) + passHTML(st) + homeBadgeHTML(st.name) + mapHTML(st) +
+                '</div></details></div>' +
                 (showDrive ? '<div class="drive"><span>다음 이동 · '+esc(moveText(day, i))+'</span></div>' : "") +
                 '</li>';
             }).join("") + '</ol>'
