@@ -3687,9 +3687,11 @@ function buildScheduleImage(plan, qr, url){
   /* ----- QR 카드 ----- */
   y = cardBottom + 28;
   var qrTop = y;
-  var qrCardH = 356;
+  var qrBoxSize = 300, qrBoxX = cardX + 30, qrBoxY = qrTop + 28;
+  var qrGuideLines = wrapLines('네이버 렌즈(📷) 클릭 → 렌즈 열면 좌측 아래(🖼️) → 갤러리 제주도 여행일정 그림 클릭', 700, 22, cardW - 60);
+  var qrGuideH = 34 + qrGuideLines.length * 32;
+  var qrCardH = 28 + qrBoxSize + 24 + 16 + qrGuideH + 26;
   var qrStartIdx = cmds.length;
-  var qrBoxSize = 300, qrBoxX = cardX + 30, qrBoxY = qrTop + (qrCardH - qrBoxSize) / 2;
   cmds.push({ t:'rrect', x:qrBoxX, y:qrBoxY, w:qrBoxSize, h:qrBoxSize, r:18, fill:C.white, stroke:C.border, lw:2 });
   var qTotal = qr.size + 8;
   var qScale = Math.max(1, Math.floor((qrBoxSize - 24) / qTotal));
@@ -3705,11 +3707,15 @@ function buildScheduleImage(plan, qr, url){
   var qTextH = 0;
   qLabels.forEach(function(qb){ qTextH += qb.lines.length * qb.lh; });
   qTextH += 10 + 8;
-  var qy = qrTop + Math.max(24, Math.round((qrCardH - qTextH) / 2));
+  var qy = qrBoxY + Math.max(10, Math.round((qrBoxSize - qTextH) / 2));
   qLabels.forEach(function(qb, qi){
     cmds.push({ t:'text', x:qTextX, y:qy, lines:qb.lines, font:qb.font, color:qb.color, lineH:qb.lh });
     qy += qb.lines.length * qb.lh + (qi === 0 ? 10 : qi === 1 ? 8 : 0);
   });
+  var guideTop = qrBoxY + qrBoxSize + 24;
+  cmds.push({ t:'line', x1:cardX + 30, y1:guideTop, x2:cardX + cardW - 30, y2:guideTop, color:C.border, lw:2 });
+  cmds.push({ t:'text', x:cardX + 30, y:guideTop + 18, lines:['QR 확인 방법'], font:fnt(900, 23), color:C.tealDark, lineH:32 });
+  cmds.push({ t:'text', x:cardX + 30, y:guideTop + 52, lines:qrGuideLines, font:fnt(700, 22), color:C.ink, lineH:32 });
   cmds.splice(qrStartIdx, 0, { t:'rrect', x:cardX, y:qrTop, w:cardW, h:qrCardH, r:26, fill:C.card, stroke:C.border, lw:2, shadow:true });
   y = qrTop + qrCardH + PAD;
 
