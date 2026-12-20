@@ -2241,9 +2241,35 @@
     return hasT && hasA ? "투어패스·올패스" : (hasT ? "제주투어패스" : "제주올패스");
   }
   function passBadgeHTML(name){
+    /* v18: 일반 추천 코스의 장소 카드에는 🎫 제주패스 배지를 표시하지 않아요(🎫 제주패스 여행에서만). */
+    if(!isPassCourse()) return "";
     var p = PASS_BY_NAME[name];
     if(!p) return "";
     return '<span class="type pass" title="' + esc(passLabelOf(p)) + '">🎫 제주패스</span>';
+  }
+  /* v18: 일반 추천 코스에서는 장소 팁에 섞인 제주패스(투어패스·올패스) 안내 문장을 빼고 보여 줘요.
+     쉼표 절 단위로 패스가 언급된 절만 빼서 나머지 안내(예약·운영·연령 안내)는 남깁니다.
+     🎫 제주패스 여행 모드에서는 팁을 그대로 둡니다. */
+  function normalTip(text){
+    var s = String(text == null ? "" : text);
+    if(isPassCourse()) return s;
+    var PASS_RE = /제주패스|제주투어패스|제주올패스|투어패스|올패스/;
+    if(!PASS_RE.test(s)) return s;
+    return s.split("\n").map(function(line){
+      var out = [];
+      (line.match(/[^.!?]+[.!?]*\s*/g) || [line]).forEach(function(sen){
+        if(!PASS_RE.test(sen)){ out.push(sen.trim()); return; }
+        var kept = sen.split(/,\s+/).map(function(cl){ return cl.trim(); })
+          .filter(function(cl){ return cl && !PASS_RE.test(cl); });
+        if(!kept.length) return;
+        out.push(kept.join(", "));
+      });
+      return out.join(" ");
+    }).join("\n").replace(/[ \t]{2,}/g, " ").trim();
+  }
+  function stopTipHTML(st){
+    var tip = normalTip(st.tip);
+    return tip ? '<p class="stop-tip">' + esc(tip) + '</p>' : "";
   }
 
   function clone(o){ return JSON.parse(JSON.stringify(o)); }
@@ -3487,8 +3513,9 @@
   }
   function stopTipBtn(st){
     var hrs = HOURS[st.name];
+    var tip = normalTip(st.tip);
     return placeNameBtn(st.name, st.area + " · " + st.type,
-      st.desc + "\n팁 · " + st.tip + (hrs ? "\n관람시간 · " + hrs.text : ""));
+      st.desc + (tip ? "\n팁 · " + tip : "") + (hrs ? "\n관람시간 · " + hrs.text : ""));
   }
   var placeTip = document.getElementById("place-tooltip");
   var tipTarget = null, tipPinned = false;
@@ -4499,12 +4526,13 @@
         var extra = dayIdx === 0 && c.airport
           ? ' <small>공항 약 '+c.airport+'분</small>'
           : ' <small>'+esc(c.area)+'</small>';
-        if(PASS_BY_NAME[c.name]) extra += ' <em class="pass-tag">🎫 제주패스</em>';
+        if(isPassCourse() && PASS_BY_NAME[c.name]) extra += ' <em class="pass-tag">🎫 제주패스</em>';
         var hrs = HOURS[c.name];
+        var ctip = normalTip(c.tip);
         var chip = '<span class="add-chip">' +
           '<button type="button" class="place-name add-chip-name"' +
           tipAttrs(c.name, c.area + " · " + c.type,
-            c.desc + "\n팁 · " + c.tip + (hrs ? "\n관람시간 · " + hrs.text : "")) +
+            c.desc + (ctip ? "\n팁 · " + ctip : "") + (hrs ? "\n관람시간 · " + hrs.text : "")) +
           ' aria-label="' + esc(c.name) + ' 요약 보기">' + esc(c.name) + extra + '</button>' +
           '<button type="button" class="add-chip-btn" data-action="add-stop" data-day="' + dayIdx +
           '" data-name="' + esc(c.name) + '" aria-label="' + esc(c.name) + ' 일정에 넣기">+ 넣기</button></span>';
@@ -4554,7 +4582,7 @@
       "<br /><b>지금 일정 총 " + totalStops + "곳</b> · " + partyBadgeHTML() + " · " + transBadgeHTML() + " · <b>" + state.season + " · " + AGE_LABEL[state.age] + " · " + WEATHER_LABEL[state.weather] + " 맞춤</b> · " +
       (isFamily() ? FAM_SEASON_SUMMARY[state.season] + " " + FAM_AGE_SUMMARY[state.age] : SEASON_SUMMARY[state.season] + " " + AGE_SUMMARY[state.age]) +
       (WEATHER_SUMMARY[state.weather] ? " " + WEATHER_SUMMARY[state.weather] : "") +
-      (saveInfo.count ? '<br /><span class="route-save' + (isPassCourse() ? "" : " plain") + '">' + esc(passSavingText(saveInfo, !isPassCourse())) + '</span>' : "");
+      (isPassCourse() && saveInfo.count ? '<br /><span class="route-save">' + esc(passSavingText(saveInfo, false)) + '</span>' : "");
     $("day-tabs").innerHTML = days.map(function(day, d){
       return '<a href="#day-' + (d+1) + '"><b>' + (d+1) + '일차</b><span>' + esc(day.area) + '</span></a>';
     }).join("");
@@ -4583,7 +4611,7 @@
                 '<div class="stop-name">'+(i+1)+'. '+stopTipBtn(st)+
                 '<span class="area">'+esc(st.area)+'</span><span class="type">'+esc(st.type)+'</span>'+passBadgeHTML(st.name)+'</div>' +
                 '<p class="stop-desc">'+esc(st.desc)+'</p>' +
-                '<p class="stop-tip">'+esc(st.tip)+'</p>' + hoursHTML(st) + fitHTML(st) + passHTML(st) + homeBadgeHTML(st.name) +
+                stopTipHTML(st) + hoursHTML(st) + fitHTML(st) + passHTML(st) + homeBadgeHTML(st.name) +
                 '<p class="stop-drive">다음 이동 · '+esc(moveText(day, i))+'</p>' + mapHTML(st) + '</div>' +
                 '<div class="plain-side"><span class="dist-badge">'+esc(airportBadge(st))+'</span>' +
                 '<button type="button" class="mini-btn" data-action="del-stop" data-day="0" data-idx="'+idx+'" aria-label="'+esc(st.name)+' 빼기">빼기</button></div></li>';
@@ -4600,7 +4628,7 @@
                 '<div class="stop-name">'+stopTipBtn(st)+
                 '<span class="area">'+esc(st.area)+'</span><span class="type">'+esc(st.type)+'</span>'+passBadgeHTML(st.name)+'</div>' +
                 '<p class="stop-desc">'+esc(st.desc)+'</p>' +
-                '<p class="stop-tip">'+esc(st.tip)+'</p>' + hoursHTML(st) + fitHTML(st) + passHTML(st) + homeBadgeHTML(st.name) + mapHTML(st) + '</div>' +
+                stopTipHTML(st) + hoursHTML(st) + fitHTML(st) + passHTML(st) + homeBadgeHTML(st.name) + mapHTML(st) + '</div>' +
                 (showDrive ? '<div class="drive"><span>다음 이동 · '+esc(moveText(day, i))+'</span></div>' : "") +
                 '</li>';
             }).join("") + '</ol>'
@@ -4661,7 +4689,7 @@
       state.season + " · " + AGE_LABEL[state.age] + " · " + WEATHER_LABEL[state.weather] + " 맞춤 · " + (isFamily() ? "3대 가족 맞춤 · 렌터카 하루 5곳 코스" : "렌터카 하루 5곳 코스") + (isPassCourse() ? " · 제주패스 사용처 일정" : ""),
       "하도리 애드리랑 기준, 모든 날짜가 한 방향 동선이에요. 시간·거리·공항 거리는 대략적인 기준이에요."
     ];
-    if(saveInfo0.count) lines.push(passSavingText(saveInfo0, !isPassCourse()));
+    if(isPassCourse() && saveInfo0.count) lines.push(passSavingText(saveInfo0, false));
     lines.push("");
     currentDays().forEach(function(day, d){
       lines.push(DIV);
@@ -4743,10 +4771,12 @@
     lines.push("· 카페이아(차 2분) 숙소 이름 말하면 모든 메뉴 10% 할인");
     lines.push("· 종달리 보름창고(차 11분) 아메리카노 20% 할인");
     lines.push("");
-    lines.push("[투어패스]");
-    lines.push("· 제주투어패스 24시간 17,900원부터");
-    lines.push("· 제주올패스 24+2시간 12,500원부터");
-    lines.push("(2026년 12월 기준, 특가 변동)");
+    if(isPassCourse()){
+      lines.push("[투어패스]");
+      lines.push("· 제주투어패스 24시간 17,900원부터");
+      lines.push("· 제주올패스 24+2시간 12,500원부터");
+      lines.push("(2026년 12월 기준, 특가 변동)");
+    }
     return lines.join("\n").replace(/\n{3,}/g, "\n\n");
   }
   function downloadPlan(){
@@ -4770,7 +4800,7 @@
       currentPlanLabel() + " · " + state.season + " · " + AGE_LABEL[state.age] + " · " + WEATHER_LABEL[state.weather] + " 맞춤" + (isFamily() ? " · 3대 가족" : "") + (isPassCourse() ? " · 🎫 제주패스 여행" : ""),
       "렌터카 하루 5곳 · 한 방향 동선" + (isPassCourse() ? " · 제주패스 사용처 일정" : "")
     ];
-    if(saveInfoP.count) lines.push(passSavingText(saveInfoP, !isPassCourse()));
+    if(isPassCourse() && saveInfoP.count) lines.push(passSavingText(saveInfoP, false));
     currentDays().forEach(function(day, d){
       lines.push("");
       lines.push(DIV);
@@ -4822,7 +4852,7 @@
       lines.push((d+1) + "일차: " + (names.length ? names.join(" → ") : "(장소 없음)"));
     });
     var saveInfoS = passSavingSummary(currentDays());
-    if(saveInfoS.count) lines.push(passSavingText(saveInfoS, !isPassCourse()));
+    if(isPassCourse() && saveInfoS.count) lines.push(passSavingText(saveInfoS, false));
     return lines.join("\n");
   }
   function updateCopyModeUI(){
