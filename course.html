@@ -291,6 +291,7 @@
   .add-chips{display:flex; flex-wrap:wrap; gap:7px}
   .add-chip{display:inline-flex; align-items:center; gap:8px; border:1.5px solid var(--line); background:var(--surface); border-radius:999px; padding:4px 4px 4px 14px; font-size:.88rem; min-height:38px}
   .add-chip small{color:var(--muted); font-weight:600}
+  .add-chip small.add-dist{color:var(--teal-dark); font-weight:800; white-space:nowrap}
   .add-chip:hover{border-color:var(--teal)}
   .add-chip-name{font-weight:700}
   .add-chip-btn{border:0; background:var(--teal-soft); color:var(--teal-dark); border-radius:999px; padding:6px 13px; font-weight:900; font-size:.84rem; min-height:32px; white-space:nowrap}
@@ -637,6 +638,7 @@
   .meal-add-info{min-width:0}
   .meal-add-info b{display:block; font-size:.92rem; font-weight:900}
   .meal-add-info span{display:block; font-size:.8rem; color:var(--muted); font-weight:600; line-height:1.45; margin-top:2px}
+  .meal-add-info span.meal-add-dist{color:var(--teal-dark); font-weight:800}
   .meal-add-btn{flex:none; border:0; background:var(--teal); color:#fff; border-radius:999px; padding:6px 13px; font-weight:900; font-size:.84rem; min-height:34px; white-space:nowrap}
   .meal-add-btn:hover{filter:brightness(1.07)}
   @media (max-width:520px){
@@ -691,6 +693,11 @@
   .fh-search{width:100%; box-sizing:border-box; border:1.5px solid var(--line); border-radius:14px; padding:13px 16px; font:inherit; font-size:.95rem; font-weight:700; background:var(--surface2); color:var(--ink)}
   .fh-search:focus{outline:3px solid var(--sun); outline-offset:1px; background:var(--surface)}
   .fh-count{margin:12px 0 0; font-size:.86rem; font-weight:800; color:var(--teal-dark)}
+  /* v21: 거리순 정렬 표시 */
+  .fh-sortbar{display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-top:10px}
+  .fh-sortpill{display:inline-flex; align-items:center; gap:4px; border:1.5px solid var(--teal); background:var(--teal-soft); color:var(--teal-dark); border-radius:999px; padding:5px 12px; font-weight:900; font-size:.82rem; line-height:1.3; word-break:keep-all}
+  .fh-sortbar small{color:var(--muted); font-size:.78rem; font-weight:700; line-height:1.4; word-break:keep-all}
+  .fh-home + .fh-boxes{margin-top:8px}
   .fh-list{display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:12px; margin-top:10px}
   .fh-card{border:1.5px solid var(--line); border-radius:15px; padding:14px 15px; background:var(--surface)}
   .fh-card.yangsim{border-color:var(--berry)}
@@ -1363,9 +1370,10 @@
   <section class="food-hub" id="food-hub" aria-label="맛집·카페">
     <div class="fh-head">
       <h2>🍚 맛집·카페</h2>
-      <p class="fh-sub">제주양심식당 추천 맛집과 애드리랑 추천 맛집·카페를 한곳에 모았어요. 제주 동쪽·제주시·애월·서귀포 지역과 음식 종류로 골라 보거나 이름으로 찾아보세요. 카페 탭에는 숙소 주변 7곳과 제주 동쪽(구좌·성산·조천·표선) 카페 11곳이 더 들어 있어요.</p>
+      <p class="fh-sub">제주양심식당 추천 맛집과 애드리랑 추천 맛집·카페를 한곳에 모았어요. 제주 동쪽·제주시·애월·서귀포 지역과 음식 종류로 골라 보거나 이름으로 찾아보세요. 카페 탭에는 숙소 주변 7곳과 제주 동쪽(구좌·성산·조천·표선) 카페 11곳이 더 들어 있어요. 맛집·카페 목록은 모두 애드리랑에서 가까운 순으로 정렬돼 있어요.</p>
     </div>
     <div class="fh-tabs" id="fh-tabs" role="group" aria-label="맛집·카페 구분"></div>
+    <div class="fh-sortbar" id="fh-sortbar"><span class="fh-sortpill">📍 애드리랑에서 가까운 순</span><small>거리(km)가 가까운 곳부터 위에 나와요. 🏠 표시는 애드리랑에서 차로 가는 대략의 시간·거리예요.</small></div>
     <div class="fh-regions" id="fh-regions" role="group" aria-label="지역 선택"></div>
     <div class="fh-search-wrap">
       <input type="search" id="fh-search" class="fh-search" placeholder="식당 이름·동네·종류로 찾기 (예: 흑돼지, 세화, 국수)" aria-label="식당 이름·동네·종류로 찾기" autocomplete="off" />
@@ -2467,6 +2475,27 @@
       ? "애드리랑까지 성산항 차로 약 18분 + 배로 약 15분 (성산항 10.0km)"
       : "애드리랑까지 차로 약 " + d.mins + "분 · " + d.km;
     return '<p class="fh-home">🏠 ' + esc(t) + '</p>';
+  }
+  /* v21: '+ 장소 추가' 패널 정렬용 거리(km·분) — HOME_DRIVE 표, 없으면 GEO 좌표 계산 */
+  function homeDriveMetric(name){
+    if(!name) return null;
+    if(HOME_FERRY_NAMES[name]) return {mins:33, km:11.5, ferry:true};
+    var d = homeDriveData(name);
+    if(!d || d.ferry) return null;
+    var km = parseFloat(d.km);
+    if(isNaN(km)) return null;
+    return {mins:d.mins, km:km, ferry:false};
+  }
+  function homeDriveChipHTML(name){
+    var d = homeDriveMetric(name);
+    if(!d) return "";
+    return ' <small class="add-dist">🏠 애드리랑 ' + (d.ferry ? '성산항 18분+배 15분' : d.mins + '분') + '(' + d.km.toFixed(1) + 'km)</small>';
+  }
+  function homeByDist(a, b){
+    var da = homeDriveMetric(a && a.name), db = homeDriveMetric(b && b.name);
+    var ka = da ? da.km : 1e9, kb = db ? db.km : 1e9;
+    if(ka !== kb) return ka - kb;
+    return (da ? da.mins : 1e9) - (db ? db.mins : 1e9);
   }
 
   /* ---------------- 그 외 일정: 5박 6일부터 14박 15일까지 늘릴 때
@@ -4486,17 +4515,19 @@
     var inList = {};
     meal.list.forEach(function(r){ inList[r.name] = 1; });
     var addable = pool.filter(function(r){ return !inList[r.name]; });
+    addable.sort(foodByDist);   /* v21: + 맛집 추가도 애드리랑에서 가까운 순 */
     var openAdd = state.openMealAdd === mk;
     var addPanel = "";
     if(openAdd){
       var rows = addable.map(function(r){
         var tip = (r.cat || "맛집") + (r.loc ? " · " + r.loc : "");
         return '<div class="meal-add-item"><div class="meal-add-info"><b>'+esc(r.name)+' <span class="cat">'+esc(r.cat || "")+'</span></b>' +
+          '<span class="meal-add-dist">📍 '+esc(foodDistText(r) || "애드리랑 기준 거리 정보 없음")+'</span>' +
           '<span>'+esc(r.loc || "")+'</span><span>'+esc(r.time || "")+'</span></div>' +
           '<button type="button" class="meal-add-btn" data-action="add-meal" data-day="'+dayIdx+'" data-meal="'+kind+'" data-name="'+esc(r.name)+'" aria-label="'+esc(r.name)+' 다시 넣기">+ 넣기</button></div>';
       }).join("");
       addPanel = '<div class="meal-add-panel"><h4>'+esc(title)+' 맛집 다시 넣기</h4>' +
-        '<p class="hint">뺀 맛집과 이 주변 추가 후보예요. + 넣기를 누르면 목록에 다시 들어가요.</p>' +
+        '<p class="hint">뺀 맛집과 이 주변 추가 후보를 <b>📍 애드리랑에서 가까운 순</b>으로 보여 줘요. + 넣기를 누르면 목록에 다시 들어가요.</p>' +
         (rows || '<p class="hint">더 넣을 수 있는 곳이 없어요.</p>') + '</div>';
     }
     return '<div class="meal '+kind+'"><div class="meal-head">' +
@@ -4536,11 +4567,12 @@
         /* 첫날은 제주시내·애월 부근만 제시 */
         if(dayIdx === 0 && !/^(제주시|애월)/.test(c.area)) return false;
         return c.type === t && !inDay[c.name];
-      }).map(function(c){
+      }).sort(homeByDist).map(function(c){   /* v21: 애드리랑에서 가까운 순 */
         var extra = dayIdx === 0 && c.airport
           ? ' <small>공항 약 '+c.airport+'분</small>'
           : ' <small>'+esc(c.area)+'</small>';
         if(isPassCourse() && PASS_BY_NAME[c.name]) extra += ' <em class="pass-tag">🎫 제주패스</em>';
+        extra += homeDriveChipHTML(c.name);
         var hrs = HOURS[c.name];
         var ctip = normalTip(c.tip);
         var chip = '<span class="add-chip">' +
@@ -4556,7 +4588,7 @@
       return chips ? '<div class="add-group"><h5>'+t+'</h5><div class="add-chips">'+chips+'</div></div>' : "";
     }).join("");
     return '<div class="add-panel"><h4>장소 추가</h4>' +
-      '<p class="hint">종류별로 정리했어요. 장소 이름을 누르면 요약이 뜨고, + 넣기를 누르면 동선 순서에 맞는 자리에 자동으로 들어가요.<br />' +
+      '<p class="hint">종류별로 정리했고, 각 종류 안에서 <b>📍 애드리랑에서 가까운 순</b>으로 보여 줘요. 장소 이름을 누르면 요약이 뜨고, + 넣기를 누르면 동선 순서에 맞는 자리에 자동으로 들어가요.<br />' +
       '<b>이 날 권역 · ' + esc(day.area) + '</b>' +
       (dayIdx === 0 ? ' · 첫날은 제주시내·애월 부근만 보여줘요.' : ' · 다른 권역 장소는 이동이 길어질 수 있어요.') + '</p>' +
       '<div class="filter-row">'+filters+'</div>' +
@@ -5158,6 +5190,331 @@
     {name:"다니쉬", region:"east", where:"제주시 조천읍 함덕16길 56 · 0507-1333-1377", time:"10:00~17:30 · 화·수 휴무 (재료 소진 시 조기 마감)", menu:"브리오슈 식빵 · 포카치아 · 감자빵 (가격은 매장 확인)",
      desc:"함덕의 빨간 벽돌집 베이커리 카페. 브리오슈 식빵과 포카치아가 대표이고, 피크닉 세트를 빌려 함덕 바다에서 먹을 수 있어요.", tip:"가게 앞 주차 4대 · 감자빵은 오후 3시 전후 매진 · 화·수 휴무", badge:"제주 동쪽 추천 카페"}
   ];
+  /* v21: 맛집·카페 — 애드리랑 기준 거리표 [도로 km, 차로 분] (이름 기준, 289곳 = 맛집 271 + 카페 18)
+     · "애드리랑에서 차로 약 N분(Mkm)" 문구가 있는 곳은 그 값을 그대로 써요(foodDist가 loc/where에서 먼저 읽음).
+     · 문구가 없는 곳은 좌표(제주양심식당 지도 좌표, 주소로 찾은 좌표)에서 애드리랑(33.51902, 126.88538)까지
+       직선거리 × 1.2(도로 보정)를 도로 km로, 분은 2 + km×1.4 반올림으로 계산했어요.
+     · [km, 분, "ferry"]는 우도(애드리랑→성산항 차로 약 18분 + 배로 약 15분, 성산항 10.0km)예요. */
+  var FOOD_DIST = {
+    "카페이아":[0.8,2],
+    "일미도":[1.2,3],
+    "속솜":[1.8,4],
+    "카페한라산":[2.6,6],
+    "다시버시":[2.8,6],
+    "얌얌돈까스":[2.9,6],
+    "호자":[3,6],
+    "하도댁흑돼지두루치기":[3,7],
+    "항아리조림":[3,7],
+    "세화그때그집":[3.2,7],
+    "재연식당":[3.3,7],
+    "세화숯불갈비":[3.6,7],
+    "평대모루":[3.8,8],
+    "평대 명리동식당":[4.6,9],
+    "종달리 보름창고":[5,11],
+    "탐라는오리닭":[5.4,10],
+    "종달리수다뜰":[5.5,11],
+    "오른 (orrrn)":[7.1,12],
+    "이어돈 성산 흑돼지":[8.6,14],
+    "지은이네밥상":[8.6,15],
+    "돈사돈 성산점":[8.9,14],
+    "올위켄드":[9,15],
+    "제주본연 흑돼지 성산본점":[9.1,15],
+    "동이트는집":[9.4,15],
+    "육삼식당제주성산점":[9.8,16],
+    "갈치왕 성산점":[9.9,17],
+    "일출제주흑돼지":[10,16],
+    "해일리 카페":[10,17],
+    "어니스트밀크 본점":[10.1,16],
+    "프릳츠 제주성산점":[10.3,17],
+    "항도식당":[11,18],
+    "만당":[11.5,33],
+    "우도섬소나이":[11.5,33],
+    "풍원":[11.5,33],
+    "제주흑돼지품":[11.6,18],
+    "오늘도화창":[11.7,18],
+    "서귀피안 베이커리":[11.8,20],
+    "제주로운청해원 성산일출봉점":[12,20],
+    "평대앓이":[13.5,20],
+    "마마카레":[14,23],
+    "순덕이네해산물장터":[14.3,22],
+    "원산지송당":[14.5,22],
+    "섭섭이네":[15,24],
+    "환영키친":[15,24],
+    "풍화로":[15.3,23],
+    "으뜸원마늘갈비":[15.6,24],
+    "김녕대패":[15.9,24],
+    "제주오름밥상":[16,25],
+    "알프스제주":[18.4,28],
+    "테우리정육가든":[19.9,30],
+    "순풍해장국 함덕점":[20,29],
+    "담백 함덕점":[21,30],
+    "숙성도 함덕점":[21,30],
+    "노바운더리 제주":[21,31],
+    "말벗카페":[21.4,32],
+    "북촌자연산횟집":[21.5,32],
+    "산지해장국 함덕점":[24.1,36],
+    "다니쉬":[24.3,36],
+    "이어돈 함덕 그 첫번째이야기":[24.4,36],
+    "함덕 칠돈가":[24.5,36],
+    "함덕 흑돼지 연탄구이":[24.5,36],
+    "흑돈사":[24.7,37],
+    "공작흑돼지":[25.4,38],
+    "춘하추돈":[25.6,38],
+    "강해일횟집":[26.2,39],
+    "표선칼국수":[26.3,39],
+    "글로시 말차":[27,40],
+    "조천만세한식뷔페":[27.3,40],
+    "조천돈미가":[27.4,40],
+    "아이빈":[28,41],
+    "오드랑 베이커리앤카페 신촌점":[29,43],
+    "신촌올레숯불갈비":[29.4,43],
+    "표선흑돼지 핑크돼지":[29.4,43],
+    "광육":[33,48],
+    "제주왓썸":[33.5,49],
+    "황금손가락 삼화점":[34,50],
+    "칠일금돈":[34.8,51],
+    "삼다향":[34.9,51],
+    "월계":[35.2,51],
+    "회심":[36.1,53],
+    "제주돈 본점":[37.6,55],
+    "제주돈 2호점":[37.8,55],
+    "궁한스샤브제주일도점":[37.9,55],
+    "대패소":[37.9,55],
+    "라우나":[38,55],
+    "삼남매식당":[38.1,55],
+    "제주돈갈매기":[38.1,55],
+    "초대창 일도직영점":[38.1,55],
+    "오늘은국수":[38.2,55],
+    "이재모피자 제주점":[38.3,56],
+    "독불장군":[38.4,56],
+    "아라옥":[38.4,56],
+    "삼도횟집 제주점":[38.5,56],
+    "아라주는분식24시":[38.5,56],
+    "아란어가":[38.5,56],
+    "청년다방 제주이도점":[38.6,56],
+    "아란삼계":[38.7,56],
+    "제주소드래":[38.8,56],
+    "파란와사비 구남점":[38.8,56],
+    "억소리갈비":[38.9,56],
+    "코리아정육식당":[38.9,56],
+    "누룽도원":[39.1,57],
+    "중식당 제주법원점":[39.2,57],
+    "가다오다":[39.3,57],
+    "단밤구남점":[39.3,57],
+    "형제들감자탕":[39.4,57],
+    "잇마이피자":[39.5,57],
+    "옥된장 제주시청점":[39.6,57],
+    "고집돌우럭 제주공항점":[39.7,58],
+    "금복식당":[39.7,58],
+    "디트":[39.7,58],
+    "리틀핑거":[39.7,58],
+    "스시도모다찌":[39.7,58],
+    "야끼니꾸와사비":[39.7,58],
+    "육담월":[39.7,58],
+    "푸주옥 도남점":[39.7,58],
+    "돈날개":[39.8,58],
+    "로당":[39.8,58],
+    "영복갈비 도남점":[39.8,58],
+    "와이엘 횟집":[39.8,58],
+    "왕대박 왕소금구이":[39.8,58],
+    "태후":[39.8,58],
+    "고깃리88번지 제주도남점":[39.9,58],
+    "미태리 제주보성시장점":[39.9,58],
+    "유신횟집":[39.9,58],
+    "양씨네 제주전복칼국수 본점":[40,58],
+    "착한집 제주공항본점":[40,58],
+    "기회횟집":[40.1,58],
+    "택이네조개전골제주본점":[40.1,58],
+    "오리나무":[40.3,58],
+    "우도근고기 운산식당":[40.4,59],
+    "심야식당 부엉이집":[40.5,59],
+    "돈미식가":[40.7,59],
+    "우진해장국":[40.7,59],
+    "서흘포가든 서사라점":[40.8,59],
+    "돈주고서사라점":[40.9,59],
+    "서뚜껑":[40.9,59],
+    "제주서문수산":[40.9,59],
+    "명물":[41,59],
+    "보물선":[41.1,60],
+    "일송회수산":[41.2,60],
+    "함덕골목 오라점":[41.3,60],
+    "다윤이네":[41.4,60],
+    "야끼니꾸엔 순옥상회":[41.5,60],
+    "미소식당":[41.6,60],
+    "섬곳간":[42.1,61],
+    "돈해야 제주공항점":[42.2,61],
+    "청해야 제주공항점":[42.2,61],
+    "제주오라성":[42.3,61],
+    "남경어곰탕 제주공항본점":[42.7,62],
+    "어우늘":[42.7,62],
+    "일품순두부 연북로점":[42.7,62],
+    "은희네해장국 2호점":[43.1,62],
+    "추자본섬횟집 연동점":[43.3,63],
+    "지지지 제주흑돼지":[43.5,63],
+    "불향옥 뼈구이":[43.6,63],
+    "황금어장":[43.6,63],
+    "황소곱창":[43.6,63],
+    "돗담":[43.7,63],
+    "애월미나리":[43.7,63],
+    "돌격한우":[43.8,63],
+    "락도날드":[43.8,63],
+    "배두리광장":[43.8,63],
+    "쭈꾸쭈꾸":[43.8,63],
+    "콘타이 나인몰점":[43.8,63],
+    "계륵":[43.9,63],
+    "산우정":[43.9,63],
+    "어신횟집":[43.9,63],
+    "오월수산장어집":[43.9,63],
+    "제주도깨비무한리필 연동점":[43.9,63],
+    "행복회세꼬시":[43.9,63],
+    "마라양꼬치":[44,64],
+    "연동면가":[44,64],
+    "제주곱":[44,64],
+    "연동 신도시식당":[44.1,64],
+    "팔미육":[44.1,64],
+    "꾸이집 - 생선숯불구이":[44.2,64],
+    "돼지삼춘생구이":[44.2,64],
+    "모니카옛날통닭":[44.2,64],
+    "석화한우암소생구이":[44.2,64],
+    "전라도식당":[44.2,64],
+    "제원칼집별관":[44.2,64],
+    "호반장족발":[44.2,64],
+    "거부":[44.3,64],
+    "금돈상회 제원점":[44.3,64],
+    "삼백참치":[44.4,64],
+    "성심돈":[44.4,64],
+    "제주흑돼지맛집 핑크돼지":[44.4,64],
+    "채선당한가득 신제주점":[44.4,64],
+    "콘타이 메종글래드점":[44.4,64],
+    "고깃집돈누리":[44.5,64],
+    "삼대장":[44.5,64],
+    "아랑국수":[44.5,64],
+    "포도원흑돼지":[44.5,64],
+    "연동한우소머리국밥":[44.6,64],
+    "제주노포갈비":[44.6,64],
+    "텍사스두마리치킨 연동점":[44.6,64],
+    "이찌방스시빠":[44.7,65],
+    "징기스":[44.8,65],
+    "하라미":[44.8,65],
+    "몬난이네장어구이":[44.9,65],
+    "고맙소":[45,65],
+    "김서방재첩해장국":[45,65],
+    "돼지촌 제주본점":[45,65],
+    "바다풍경정육식당":[45,65],
+    "제철별미횟집":[45,65],
+    "주민상회 신제주점":[45,65],
+    "강리향":[45.1,65],
+    "이게밥도둑진":[45.1,65],
+    "주선황칠삼계탕":[45.1,65],
+    "코코찬빠":[45.1,65],
+    "다다익고 정육식당 제주사수점":[45.2,65],
+    "도두반점 제주사수점":[45.2,65],
+    "신선로훠궈":[45.2,65],
+    "차이락":[45.4,66],
+    "하루나":[45.4,66],
+    "바로족발보쌈":[45.5,66],
+    "바로족발보쌈별관":[45.5,66],
+    "우돈숯불":[45.5,66],
+    "제주돔베고기집":[45.5,66],
+    "칠돈가 본점":[45.5,66],
+    "고기는 한우다":[45.6,66],
+    "본가장수촌":[45.6,66],
+    "지중해참치":[45.6,66],
+    "혼섬갈비":[45.6,66],
+    "베테랑회센터":[45.7,66],
+    "탐라우돈":[45.7,66],
+    "삼다반점":[46,66],
+    "송이축산정육식당 2호점, 송이축산정육판매장":[46,66],
+    "영복갈비 본점":[46,66],
+    "품육 신제주점":[46,66],
+    "권구성순대국밥 제주점":[46.4,67],
+    "제주갈비":[46.5,67],
+    "봉자네한우 정육식당":[46.6,67],
+    "제주 태백산 본점":[46.6,67],
+    "쭈꾸당":[46.6,67],
+    "R고기 in Jeju":[46.8,68],
+    "삼미횟집":[46.9,68],
+    "명호돗갈비 공항점":[47,68],
+    "오늘이호":[47.9,69],
+    "정원":[49.1,71],
+    "스시쿄다이":[49.2,71],
+    "봉자막창 제주서귀동흥점":[49.7,72],
+    "광령치킨":[50.4,73],
+    "제주초연갈비":[50.5,73],
+    "주식회사 바다어멍":[50.7,73],
+    "형제들감자탕 외도점":[50.7,73],
+    "호맥외도점":[50.7,73],
+    "양고집양꼬치":[51,73],
+    "제주야회":[51.3,74],
+    "섬사랑":[51.7,74],
+    "할로마이":[52.1,75],
+    "제주횟집 애월밤바다":[52.3,75],
+    "화돗":[52.9,76],
+    "더 시에나 프리모 까 보스코 레스토랑":[56,80],
+    "제주돈 애월점":[58.3,84],
+    "보름숲":[59.2,85],
+    "부처스캠프":[60.7,87],
+    "고기장 중문":[61.5,88],
+    "욜다 서귀포 중문점":[62,89],
+    "돈육오":[62.4,89],
+    "명호마농점 / 명호마농갈비 중문점":[62.5,90],
+    "제주돈삼겹 중문점":[62.7,90],
+    "중문손칼국수":[62.8,90],
+    "삼미흑돼지 중문점":[63,90],
+    "중문칠돈가":[63,90],
+    "운치":[63.1,90],
+    "애월항포구횟집":[63.2,90],
+    "형제돈":[63.2,90],
+    "돈이랑":[63.5,91],
+    "곽돈":[65.2,93],
+    "아니따(Anitta)":[69,99],
+    "명호돗갈비":[69.3,99],
+    "금동이네":[70.7,101],
+    "명월반점":[71,101],
+    "블랙씨걸":[71.3,102],
+    "어박사 한림본점":[71.4,102],
+    "릇":[73.7,105],
+    "일공공샤브&편백찜":[73.9,105],
+    "뚱보아저씨":[74.5,106],
+    "호돌이식당2호점":[74.5,106],
+    "제주도 고급식당 남경미락":[74.9,107],
+    "백두산양꼬치":[76,108],
+    "구락":[80,114],
+    "사쿠 모슬포본점":[81.1,116],
+    "돈장군":[81.3,116],
+    "해리네 횟집":[81.3,116],
+    "수눌음":[81.4,116],
+    "아라왕갈비탕 본점":[81.5,116]
+  };
+  var FOOD_DIST_RE = /애드리랑에서\s*차로\s*약\s*(\d+)(?:\s*[~\-]\s*(\d+))?\s*분\s*\(?\s*([\d.]+)\s*km/;
+  function foodDist(it){
+    if(!it) return null;
+    var txt = String(it.loc || it.where || "");
+    var m = txt.match(FOOD_DIST_RE);
+    if(m) return {km:parseFloat(m[3]), mins:parseInt(m[1], 10), explicit:true};
+    var d = FOOD_DIST[it.name];
+    if(!d) return null;
+    return {km:d[0], mins:d[1], explicit:false, ferry:(d.length > 2 && d[2] === "ferry")};
+  }
+  function foodDistText(it){
+    var d = foodDist(it);
+    if(!d) return "";
+    if(d.ferry) return "애드리랑에서 성산항 차로 약 18분 + 배로 약 15분 (성산항 10.0km)";
+    return "애드리랑에서 차로 약 " + d.mins + "분 (" + d.km.toFixed(1) + "km)";
+  }
+  function foodDistBadgeHTML(it){
+    var d = foodDist(it);
+    if(!d || d.explicit) return "";   /* loc·where에 이미 거리 문구가 있으면 중복으로 붙이지 않아요 */
+    return '<p class="fh-home">🏠 ' + esc(foodDistText(it)) + '</p>';
+  }
+  function foodByDist(a, b){
+    var da = foodDist(a), db = foodDist(b);
+    var ka = da ? da.km : 1e9, kb = db ? db.km : 1e9;
+    if(ka !== kb) return ka - kb;
+    var ma = da ? da.mins : 1e9, mb = db ? db.mins : 1e9;
+    if(ma !== mb) return ma - mb;
+    return 0;
+  }
   var foodCache = null;
   function foodEats(){
     if(foodCache) return foodCache;
@@ -5220,6 +5577,7 @@
       '<span class="fh-badge ' + (isY ? 'yangsim' : 'adri') + '">' + (isY ? '✅ 제주양심식당 추천' : '🍊 애드리랑 추천') + '</span></div>' +
       '<p class="fh-cat">' + esc((it.cat ? it.cat : "맛집") + " · " + foodRegionLabel(it.region)) + '</p>' +
       (it.loc ? '<p class="fh-loc">' + esc(it.loc) + '</p>' : '') +
+      foodDistBadgeHTML(it) +
       '<div class="fh-boxes">' +
         (it.time ? '<div class="fh-box"><b>영업시간</b> ' + esc(it.time) + '</div>' : '') +
         (it.closed ? '<div class="fh-box">' + esc(it.closed) + '</div>' : '') +
@@ -5234,6 +5592,7 @@
       '<div class="fh-card-top"><h4>' + esc(it.name) + '</h4><span class="fh-badge cafe">☕ 카페</span></div>' +
       '<p class="fh-cat">' + esc(foodRegionLabel(it.region) + " · " + (it.badge || "")) + '</p>' +
       (it.where ? '<p class="fh-loc">' + esc(it.where) + '</p>' : '') +
+      foodDistBadgeHTML(it) +
       '<div class="fh-boxes">' +
         (it.time ? '<div class="fh-box">' + esc(it.time) + '</div>' : '') +
         (it.menu ? '<div class="fh-box"><b>대표 메뉴</b> ' + esc(it.menu) + '</div>' : '') +
@@ -5288,7 +5647,8 @@
         if(state.foodType !== "all" && it.ft !== state.foodType) return false;
         return foodMatch(it, q);
       });
-      $("fh-count").textContent = "맛집·먹거리 " + list.length + "곳" + (state.foodRegion !== "all" ? " · " + foodRegionLabel(state.foodRegion) : "") +
+      list.sort(foodByDist);   /* v21: 애드리랑에서 가까운 순(거리 오름차순) */
+      $("fh-count").textContent = "맛집·먹거리 " + list.length + "곳 · 📍 애드리랑에서 가까운 순" + (state.foodRegion !== "all" ? " · " + foodRegionLabel(state.foodRegion) : "") +
         (state.foodType !== "all" ? " · " + (FOOD_TYPES.filter(function(t){ return t.key === state.foodType; })[0] || {}).label : "") +
         (q ? " · '" + state.foodQuery.trim() + "' 검색 결과" : "");
       $("fh-list").innerHTML = list.length ? list.map(foodEatCardHTML).join("") :
@@ -5298,12 +5658,13 @@
         if(state.foodRegion !== "all" && it.region !== state.foodRegion) return false;
         return foodMatch(it, q);
       });
+      cl.sort(foodByDist);   /* v21: 애드리랑에서 가까운 순(거리 오름차순) */
       var cb = cafes.filter(function(it){ return foodMatch(it, q); });
       $("fh-regions").innerHTML = FOOD_REGIONS.map(function(r){
         var n = r.key === "all" ? cb.length : cb.filter(function(it){ return it.region === r.key; }).length;
         return '<button type="button" data-fregion="' + r.key + '" aria-pressed="' + (state.foodRegion === r.key) + '">' + esc(r.label) + (r.sub ? '(' + esc(r.sub) + ')' : '') + ' ' + n + '</button>';
       }).join("");
-      $("fh-count").textContent = "카페 " + cl.length + "곳" + (q ? " · '" + state.foodQuery.trim() + "' 검색 결과" : "");
+      $("fh-count").textContent = "카페 " + cl.length + "곳 · 📍 애드리랑에서 가까운 순" + (q ? " · '" + state.foodQuery.trim() + "' 검색 결과" : "");
       $("fh-list").innerHTML = cl.length ? cl.map(foodCafeCardHTML).join("") :
         '<p class="fh-empty">조건에 맞는 카페가 없어요.</p>';
     } else {
