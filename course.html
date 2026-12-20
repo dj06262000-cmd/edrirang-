@@ -818,6 +818,27 @@
   .pass-shop-btns .aff-btn{flex:1 1 140px; min-width:0; padding:10px 12px}
   .pass-shop .aff-note{margin:0}
   .route-save.plain{background:var(--teal-soft); border-color:var(--teal); color:var(--teal-dark)}
+  /* ---------- v29: 음식점 카드 '자세히 보기' 접이식 숨김 ---------- */
+  .rest-more{margin-top:8px}
+  .rest-more summary{display:inline-flex; align-items:center; gap:5px; cursor:pointer; list-style:none; padding:5px 11px; border-radius:999px; border:1px solid var(--line); background:var(--surface2, #f5f9f8); color:var(--teal-dark); font-size:.8rem; font-weight:800}
+  .rest-more summary::-webkit-details-marker{display:none}
+  .rest-more summary::after{content:"▾"; font-size:.85rem; color:var(--teal)}
+  .rest-more[open] summary::after{content:"▴"}
+  .rest-more-body{margin-top:8px}
+
+  /* ---------- v28: 패스 구매하기 아래 제주투어패스·제주올패스 접이식 박스 2개 ---------- */
+  .pass-accordions{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-top:2px}
+  .pass-acc{border:1px solid var(--line); border-radius:12px; background:var(--surface, #fff); overflow:hidden}
+  .pass-acc[open]{grid-column:1 / -1; border-color:var(--teal)}
+  .pass-acc summary{list-style:none; cursor:pointer; padding:10px 12px; font-size:.85rem; font-weight:800; color:var(--teal-dark); display:flex; align-items:center; justify-content:space-between; gap:6px; background:var(--surface2, #f5f9f8)}
+  .pass-acc summary::-webkit-details-marker{display:none}
+  .pass-acc summary::after{content:"▾"; font-size:.9rem; color:var(--teal); transition:transform .15s}
+  .pass-acc[open] summary::after{transform:rotate(180deg)}
+  .pass-acc .pass-card{border:none; border-radius:0; box-shadow:none; margin:0; padding:12px}
+  @media (max-width:640px){
+    .pass-accordions{grid-template-columns:1fr}
+  }
+
   /* ---------- v24: 최상단 제주 공항 렌터카 제휴 안내 ---------- */
   .rentcar-top-wrap{max-width:1020px; margin:10px auto 0; padding:0 16px}
   .rentcar-top-box{padding:12px 14px 13px; border:1.5px solid var(--teal); border-radius:16px; background:var(--teal-soft); display:flex; flex-direction:column; gap:10px}
@@ -936,6 +957,97 @@
         </div>
         <p class="aff-note">(제휴 링크를 통한 구매 확정 시 수수료를 지급받습니다.)</p>
       </div>
+      <div class="pass-accordions" id="pass-details" aria-label="패스별 상세 요금 및 사용처">
+        <details class="pass-acc">
+          <summary>🚗 제주투어패스 요금·사용처</summary>
+          <article class="pass-card">
+        <h3>제주투어패스</h3>
+        <p class="pass-sub">제휴 약 100곳(관광지·체험·카페) · 1인 1티켓 · 구매 후 60일 안에 사용</p>
+        <table class="pass-table">
+          <thead><tr><th>시간권</th><th>일반권</th><th>타임제로</th></tr></thead>
+          <tbody>
+            <tr><td>24시간</td><td><b>17,900원</b></td><td>23,900원</td></tr>
+            <tr><td>48시간</td><td><b>25,900원</b></td><td>30,900원</td></tr>
+            <tr><td>72시간</td><td><b>35,900원</b></td><td>40,900원</td></tr>
+            <tr><td>120시간</td><td><b>54,900원</b></td><td>59,900원</td></tr>
+          </tbody>
+        </table>
+        <ul>
+          <li>일반권은 한 시설 이용 후 <b>1시간 간격</b>을 두고 다음 시설 이용. 타임제로는 간격 제한 없음(+5,000~6,000원).</li>
+          <li>성인·청소년·소인 가격 동일 — 일행 수만큼 1인 1티켓 구매(36개월 미만은 시설별 무료 기준).</li>
+          <li>같은 시설 중복 이용 불가 · 한 곳이라도 쓰면 전체 환불 불가(미사용은 100% 환불).</li>
+          <li>제휴처는 수시로 바뀌어요 — 구매 후 모바일 티켓의 ‘이용 가능 여행지’에서 최종 확인하세요.</li>
+          <li>시즌 한정 특가(예: 타임런 24시간 9,900원 등)가 열리기도 해요.</li>
+        </ul>
+        <div class="pass-use">
+          <h4>동쪽·시내 인기 사용처 — 정가와 패스 가격</h4>
+          <table class="pass-table">
+            <thead><tr><th>사용처</th><th>성인 정가</th><th>패스로는</th></tr></thead>
+            <tbody>
+              <tr><td>노형수퍼마켙<small>제주시내 · 첫날 장소 추가 가능</small></td><td>15,000원</td><td class="free">무료 입장</td></tr>
+              <tr><td>하리보 해피월드<small>제주시내 아라동 · 첫날 장소 추가 가능</small></td><td>18,000원</td><td class="deal">현장 12,000원</td></tr>
+              <tr><td>아르떼뮤지엄 제주<small>애월 · 1일차 코스</small></td><td>18,000원</td><td class="deal">현장 13,000원</td></tr>
+              <tr><td>오드씽<small>제주시내 대형 카페 · 첫날 장소 추가 가능</small></td><td>아메리카노/아이스티 1잔</td><td class="free">음료 1잔 무료</td></tr>
+              <tr><td>제주돌문화공원<small>조천 교래리 · 장소 추가에 있어요</small></td><td>5,000원</td><td class="free">무료 입장</td></tr>
+              <tr><td>선녀와나무꾼<small>조천 선흘리 · 장소 추가에 있어요</small></td><td>13,000원</td><td class="free">무료 입장</td></tr>
+              <tr><td>서프라이즈테마파크<small>조천 와흘리 · 장소 추가에 있어요</small></td><td>12,000원</td><td class="free">무료 입장</td></tr>
+              <tr><td>스누피가든<small>송당 · 3일차 코스</small></td><td>19,000원</td><td class="deal">현장 추가금 (금액은 티켓에서 확인)</td></tr>
+              <tr><td>아쿠아플라넷 제주<small>성산 · 2일차 코스</small></td><td>45,500원</td><td class="deal">현장 추가금 약 34,400원</td></tr>
+              <tr><td>고흐의 정원<small>성산 삼달리 · 장소 추가에 있어요</small></td><td>12,000원</td><td class="free">무료 입장</td></tr>
+              <tr><td>제주민속촌<small>표선 · 장소 추가에 있어요</small></td><td>15,000원</td><td class="free">무료 입장</td></tr>
+              <tr><td>서귀피안 베이커리<small>성산 카페 · 드립커피</small></td><td>6,800원</td><td class="free">드립커피 무료</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="aff-box" data-aff-box="9"><a class="aff-btn" href="https://newtip.net/click.php?m=klook&a=A100712471&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F56079-jejutourpass-48h-jeju%2F" rel="noopener noreferrer" data-aff-link="9" aria-label="🚗 제주투어패스 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a><p class="aff-note">(제휴 링크를 통한 구매 확정 시 수수료를 지급받습니다.)</p></div>
+        <p class="pass-how"><b>구매 방법</b> — 시간권·인원을 골라 결제하면 카톡·문자로 모바일 티켓이 와요. (제휴처·추가금은 구매 전 확인)</p>
+      </article>
+        </details>
+        <details class="pass-acc">
+          <summary>🎫 제주올패스 요금·사용처</summary>
+          <article class="pass-card">
+        <h3>제주올패스</h3>
+        <p class="pass-sub">약 100곳 · 첫 체크인 후 시간 계산 · 24·48시간권은 +2시간 추가 혜택</p>
+        <table class="pass-table">
+          <thead><tr><th>시간권</th><th>가격</th></tr></thead>
+          <tbody>
+            <tr><td>24시간 + 2시간</td><td><b>12,500원</b></td></tr>
+            <tr><td>48시간 + 2시간</td><td><b>18,500원</b></td></tr>
+            <tr><td>72시간</td><td><b>32,500원</b></td></tr>
+            <tr><td>120시간</td><td><b>50,500원</b></td></tr>
+          </tbody>
+        </table>
+        <ul>
+          <li>한 시설 이용 후 <b>1시간 간격</b>을 두고 다음 시설 인증, 같은 곳 재이용 불가.</li>
+          <li>구매 후 사용 기한이 투어패스보다 짧으니(30일 안내) 미리 사둘 때 확인하세요.</li>
+          <li>자가운전·렌터카 직접 운전 조건이 안내돼 있어요 — 택시·단체 이동이면 구매 전에 확인하세요.</li>
+          <li>성인·청소년·소인 가격 동일, 일행 수만큼 구매하세요.</li>
+        </ul>
+        <div class="pass-use">
+          <h4>동쪽·시내 인기 사용처 — 정가와 패스 가격</h4>
+          <table class="pass-table">
+            <thead><tr><th>사용처</th><th>성인 정가</th><th>패스로는</th></tr></thead>
+            <tbody>
+              <tr><td>아이바가든<small>애월 고성리 · 첫날 장소 추가 가능</small></td><td>15,000원</td><td class="free">무료 입장</td></tr>
+              <tr><td>에코랜드 테마파크<small>조천 · 마지막 날 코스</small></td><td>21,000원</td><td class="deal">현장 8,000원</td></tr>
+              <tr><td>제주라프 짚라인<small>조천 선흘리 · 전화 예약 먼저</small></td><td>35,000원</td><td class="deal">현장 15,000원</td></tr>
+              <tr><td>산굼부리<small>조천 · 장소 추가에 있어요</small></td><td>7,000원</td><td class="deal">현장 5,000원</td></tr>
+              <tr><td>스카이워터쇼<small>구좌 · 장소 추가에 있어요</small></td><td>27,000원</td><td class="deal">현장 5,000원</td></tr>
+              <tr><td>김녕깡통열차<small>구좌 김녕리 · 전화 예약 먼저</small></td><td>7,000원</td><td class="deal">현장 추가금 (금액은 티켓에서 확인)</td></tr>
+              <tr><td>메이즈랜드<small>구좌 평대 · 장소 추가에 있어요</small></td><td>16,000원</td><td class="deal">현장 12,000원</td></tr>
+              <tr><td>빛의벙커<small>성산 · 장소 추가에 있어요</small></td><td>19,000원</td><td class="deal">현장 9,900원</td></tr>
+              <tr><td>일출랜드<small>성산 미천굴·정원 · 장소 추가에 있어요</small></td><td>12,000원</td><td class="free">무료 입장</td></tr>
+              <tr><td>성산포유람선<small>성산항 · 영업 중 확인(2026-12-16) · 연중 운항, 기상 악화 시 휴항 · 전화 예약 먼저(064-782-0012)</small></td><td>24,000원</td><td class="deal">현장 7,500원</td></tr>
+              <tr><td>아쿠아플라넷 제주<small>성산 · 2일차 코스</small></td><td>45,500원</td><td class="deal">현장 추가금 (금액은 티켓에서 확인)</td></tr>
+              <tr><td>목장카페 밭디<small>표선 · 아메리카노/아이스티 택1</small></td><td>6,000원</td><td class="free">음료 1잔 무료</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="aff-box" data-aff-box="8"><a class="aff-btn" href="https://myrealt.rip/1I3wmc5" rel="noopener noreferrer" data-aff-link="8" aria-label="🎫 제주올패스 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a><p class="aff-note">(제휴 링크를 통한 구매 확정 시 수수료를 지급받습니다.)</p></div>
+        <p class="pass-how"><b>구매 방법</b> — 시간권·인원 결제 후 바코드 1개로 함께 이용해요(분할 불가). 제휴처·추가금은 구매 전 확인하세요.</p>
+      </article>
+        </details>
+      </div>
       <p class="control-hint" id="course-hint">🎫 패스 할인처 25곳만 모아 짠 일정이에요. (1박 2일~14박 15일)</p>
       <div class="control">
         <span class="clbl">여행 기간</span>
@@ -1024,7 +1136,7 @@
     <a href="#days">일정 보기</a>
     <a href="#rooms">어느 호점에 묵을까</a>
     <a href="#cafes">주변 추천 카페</a>
-    <a href="#pass">투어패스 비교</a>
+    <a href="#pass-shop">투어패스 비교</a>
     <a href="#emergency">비상시 병원·약국</a>
   </nav>
 
@@ -1173,102 +1285,7 @@
     <p class="sec-note">영업시간·휴무·메뉴 가격은 2026-12-16 지도·매장 공개 정보 기준이고, 시즌·재료 소진에 따라 달라질 수 있어요. 제휴 할인은 주문할 때 애드리랑 숙박고객이라고 말씀해 주세요.</p>
   </section>
 
-  <section class="sec plan-view" id="pass" aria-label="제주 투어패스 비교">
-    <div class="sec-head">
-      <span class="sec-num" aria-hidden="true">3</span>
-      <div>
-        <h2>투어패스, 살까 말까?</h2>
-        <p>제주 동쪽 일정에 유료 시설이 몇 곳 들어가는지 보고 고르세요. 두 패스 모두 첫 사용(바코드 인증) 시각부터 시간이 흘러요.</p>
-      </div>
-    </div>
-    <div class="pass-grid">
-      <article class="pass-card">
-        <h3>제주투어패스</h3>
-        <p class="pass-sub">제휴 약 100곳(관광지·체험·카페) · 1인 1티켓 · 구매 후 60일 안에 사용</p>
-        <table class="pass-table">
-          <thead><tr><th>시간권</th><th>일반권</th><th>타임제로</th></tr></thead>
-          <tbody>
-            <tr><td>24시간</td><td><b>17,900원</b></td><td>23,900원</td></tr>
-            <tr><td>48시간</td><td><b>25,900원</b></td><td>30,900원</td></tr>
-            <tr><td>72시간</td><td><b>35,900원</b></td><td>40,900원</td></tr>
-            <tr><td>120시간</td><td><b>54,900원</b></td><td>59,900원</td></tr>
-          </tbody>
-        </table>
-        <ul>
-          <li>일반권은 한 시설 이용 후 <b>1시간 간격</b>을 두고 다음 시설 이용. 타임제로는 간격 제한 없음(+5,000~6,000원).</li>
-          <li>성인·청소년·소인 가격 동일 — 일행 수만큼 1인 1티켓 구매(36개월 미만은 시설별 무료 기준).</li>
-          <li>같은 시설 중복 이용 불가 · 한 곳이라도 쓰면 전체 환불 불가(미사용은 100% 환불).</li>
-          <li>제휴처는 수시로 바뀌어요 — 구매 후 모바일 티켓의 ‘이용 가능 여행지’에서 최종 확인하세요.</li>
-          <li>시즌 한정 특가(예: 타임런 24시간 9,900원 등)가 열리기도 해요.</li>
-        </ul>
-        <div class="pass-use">
-          <h4>동쪽·시내 인기 사용처 — 정가와 패스 가격</h4>
-          <table class="pass-table">
-            <thead><tr><th>사용처</th><th>성인 정가</th><th>패스로는</th></tr></thead>
-            <tbody>
-              <tr><td>노형수퍼마켙<small>제주시내 · 첫날 장소 추가 가능</small></td><td>15,000원</td><td class="free">무료 입장</td></tr>
-              <tr><td>하리보 해피월드<small>제주시내 아라동 · 첫날 장소 추가 가능</small></td><td>18,000원</td><td class="deal">현장 12,000원</td></tr>
-              <tr><td>아르떼뮤지엄 제주<small>애월 · 1일차 코스</small></td><td>18,000원</td><td class="deal">현장 13,000원</td></tr>
-              <tr><td>오드씽<small>제주시내 대형 카페 · 첫날 장소 추가 가능</small></td><td>아메리카노/아이스티 1잔</td><td class="free">음료 1잔 무료</td></tr>
-              <tr><td>제주돌문화공원<small>조천 교래리 · 장소 추가에 있어요</small></td><td>5,000원</td><td class="free">무료 입장</td></tr>
-              <tr><td>선녀와나무꾼<small>조천 선흘리 · 장소 추가에 있어요</small></td><td>13,000원</td><td class="free">무료 입장</td></tr>
-              <tr><td>서프라이즈테마파크<small>조천 와흘리 · 장소 추가에 있어요</small></td><td>12,000원</td><td class="free">무료 입장</td></tr>
-              <tr><td>스누피가든<small>송당 · 3일차 코스</small></td><td>19,000원</td><td class="deal">현장 추가금 (금액은 티켓에서 확인)</td></tr>
-              <tr><td>아쿠아플라넷 제주<small>성산 · 2일차 코스</small></td><td>45,500원</td><td class="deal">현장 추가금 약 34,400원</td></tr>
-              <tr><td>고흐의 정원<small>성산 삼달리 · 장소 추가에 있어요</small></td><td>12,000원</td><td class="free">무료 입장</td></tr>
-              <tr><td>제주민속촌<small>표선 · 장소 추가에 있어요</small></td><td>15,000원</td><td class="free">무료 입장</td></tr>
-              <tr><td>서귀피안 베이커리<small>성산 카페 · 드립커피</small></td><td>6,800원</td><td class="free">드립커피 무료</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="aff-box" data-aff-box="9"><a class="aff-btn" href="https://newtip.net/click.php?m=klook&a=A100712471&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F56079-jejutourpass-48h-jeju%2F" rel="noopener noreferrer" data-aff-link="9" aria-label="🚗 제주투어패스 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a><p class="aff-note">(제휴 링크를 통한 구매 확정 시 수수료를 지급받습니다.)</p></div>
-        <p class="pass-how"><b>구매 방법</b> — 시간권(일반·타임제로)과 성인·청소년·소인 인원을 골라 결제하면 카카오톡·문자로 모바일 티켓이 와요. 제휴처와 현장 추가금은 바뀔 수 있어, 사기 전에 위 표와 티켓 안내를 한 번 더 확인하세요.</p>
-      </article>
-      <article class="pass-card">
-        <h3>제주올패스</h3>
-        <p class="pass-sub">약 100곳 · 첫 체크인 후 시간 계산 · 24·48시간권은 +2시간 추가 혜택</p>
-        <table class="pass-table">
-          <thead><tr><th>시간권</th><th>가격</th></tr></thead>
-          <tbody>
-            <tr><td>24시간 + 2시간</td><td><b>12,500원</b></td></tr>
-            <tr><td>48시간 + 2시간</td><td><b>18,500원</b></td></tr>
-            <tr><td>72시간</td><td><b>32,500원</b></td></tr>
-            <tr><td>120시간</td><td><b>50,500원</b></td></tr>
-          </tbody>
-        </table>
-        <ul>
-          <li>한 시설 이용 후 <b>1시간 간격</b>을 두고 다음 시설 인증, 같은 곳 재이용 불가.</li>
-          <li>구매 후 사용 기한이 투어패스보다 짧으니(30일 안내) 미리 사둘 때 확인하세요.</li>
-          <li>자가운전·렌터카 직접 운전 조건이 안내돼 있어요 — 택시·단체 이동이면 구매 전에 확인하세요.</li>
-          <li>성인·청소년·소인 가격 동일, 일행 수만큼 구매하세요.</li>
-        </ul>
-        <div class="pass-use">
-          <h4>동쪽·시내 인기 사용처 — 정가와 패스 가격</h4>
-          <table class="pass-table">
-            <thead><tr><th>사용처</th><th>성인 정가</th><th>패스로는</th></tr></thead>
-            <tbody>
-              <tr><td>아이바가든<small>애월 고성리 · 첫날 장소 추가 가능</small></td><td>15,000원</td><td class="free">무료 입장</td></tr>
-              <tr><td>에코랜드 테마파크<small>조천 · 마지막 날 코스</small></td><td>21,000원</td><td class="deal">현장 8,000원</td></tr>
-              <tr><td>제주라프 짚라인<small>조천 선흘리 · 전화 예약 먼저</small></td><td>35,000원</td><td class="deal">현장 15,000원</td></tr>
-              <tr><td>산굼부리<small>조천 · 장소 추가에 있어요</small></td><td>7,000원</td><td class="deal">현장 5,000원</td></tr>
-              <tr><td>스카이워터쇼<small>구좌 · 장소 추가에 있어요</small></td><td>27,000원</td><td class="deal">현장 5,000원</td></tr>
-              <tr><td>김녕깡통열차<small>구좌 김녕리 · 전화 예약 먼저</small></td><td>7,000원</td><td class="deal">현장 추가금 (금액은 티켓에서 확인)</td></tr>
-              <tr><td>메이즈랜드<small>구좌 평대 · 장소 추가에 있어요</small></td><td>16,000원</td><td class="deal">현장 12,000원</td></tr>
-              <tr><td>빛의벙커<small>성산 · 장소 추가에 있어요</small></td><td>19,000원</td><td class="deal">현장 9,900원</td></tr>
-              <tr><td>일출랜드<small>성산 미천굴·정원 · 장소 추가에 있어요</small></td><td>12,000원</td><td class="free">무료 입장</td></tr>
-              <tr><td>성산포유람선<small>성산항 · 영업 중 확인(2026-12-16) · 연중 운항, 기상 악화 시 휴항 · 전화 예약 먼저(064-782-0012)</small></td><td>24,000원</td><td class="deal">현장 7,500원</td></tr>
-              <tr><td>아쿠아플라넷 제주<small>성산 · 2일차 코스</small></td><td>45,500원</td><td class="deal">현장 추가금 (금액은 티켓에서 확인)</td></tr>
-              <tr><td>목장카페 밭디<small>표선 · 아메리카노/아이스티 택1</small></td><td>6,000원</td><td class="free">음료 1잔 무료</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="aff-box" data-aff-box="8"><a class="aff-btn" href="https://myrealt.rip/1I3wmc5" rel="noopener noreferrer" data-aff-link="8" aria-label="🎫 제주올패스 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a><p class="aff-note">(제휴 링크를 통한 구매 확정 시 수수료를 지급받습니다.)</p></div>
-        <p class="pass-how"><b>구매 방법</b> — 시간권과 인원을 골라 결제하면 하나의 바코드로 구매한 인원수만큼 이용할 수 있어요(인원 나눠 이용 불가). 제휴처와 현장 추가금은 바뀔 수 있어, 사기 전에 위 표와 바코드 안내를 한 번 더 확인하세요.</p>
-      </article>
-    </div>
-    <p class="pass-verdict"><b>이 일정 기준으로는</b> 투어패스는 무료 입장이 되는 동쪽·시내 인기 곳(노형수퍼마켙·선녀와나무꾼·서프라이즈테마파크·고흐의 정원·제주민속촌 등)을 2곳 이상 넣을 때, 올패스는 에코랜드(21,000원→8,000원)·스카이워터쇼(27,000원→5,000원)처럼 할인 폭이 큰 곳에 일출랜드·아이바가든 무료 입장을 묶을 때 본전이 나와요. 아르떼뮤지엄·아쿠아플라넷처럼 현장 추가금이 큰 곳만으로는 할인 폭이 작으니, 위 표로 먼저 계산해 보고 특가가 열렸을 때 사면 더 싸요. 위 사용처는 각 날짜의 ‘장소 추가’에도 넣어 뒀어요.</p>
-    <p class="sec-note">정가는 성인 기준, 패스 가격은 2026년 12월 각 판매처·운영사 공개 자료(투어패스몰, 브이패스 공식몰 등) 기준이에요. 제휴처와 현장 추가금은 수시로 바뀌고, 일부 추가금 금액은 구매 후 모바일 티켓에서만 보여요. 할인·특가에 따라 결제 금액은 달라집니다.</p>
-  </section>
+  
 
   <section class="sec plan-view" id="emergency" aria-label="비상시 근처 병원과 약국">
     <details class="emergency">
@@ -1426,7 +1443,7 @@
     <div class="fh-types" id="fh-types" role="group" aria-label="음식 종류"></div>
     <p class="fh-count" id="fh-count"></p>
     <div class="fh-list" id="fh-list"></div>
-    <p class="fh-note">· 🍊 <b>애드리랑 추천</b>은 애드리랑이 손님께 소개해 온 맛집이고, 나머지 맛집은 공개 영업정보(지도·매장 안내·지역 맛집 안내)에서 확인한 곳이에요. 영업시간·휴무일·가격은 조사 시점(2026-12) 공개 정보 기준이라 방문 전 한 번 더 확인해 주세요. 2차 술집·호프집은 가족 여행 목록에서 뺐어요(주소·전화만 확인된 곳은 영업시간·메뉴를 비워 두었어요).</p>
+    <p class="fh-note">· 🍊 <b>애드리랑 추천</b>은 숙소 추천 맛집, 나머지는 2026-12 공개 영업정보 기준입니다. 방문 전 영업 여부를 확인해 주세요.</p>
   </section>
 
   <section class="copy-hub" id="copy-hub" aria-label="일정 요약 복사">
@@ -1472,7 +1489,7 @@
     <div class="fh-list" id="pass-list"></div>
     <h3 class="pass-buy-title">패스 가격과 구매</h3>
     <div class="fh-list" id="pass-summary"></div>
-    <p class="fh-note">· 제휴 여부와 현장 추가금은 2026년 12월 공개 자료(투어패스몰·브이패스 공식 안내, 운영사 혜택 목록)로 확인한 값이에요. 제휴처는 수시로 바뀌니 <b>구매 후 모바일 티켓의 ‘이용 가능 여행지’</b>에서 최종 확인하세요. · 정가는 성인 기준이고, 어린이·청소년 요금과 36개월 미만 무료 기준은 시설마다 달라요.</p>
+    <p class="fh-note">· 2026-12 성인 기준 공개 자료이며, 실제 제휴처·추가금은 모바일 티켓에서 최종 확인하세요.</p>
   </section>
 </main>
 
@@ -1604,7 +1621,7 @@
     area:"애월 → 제주시내 → 하도리 숙소",
     title:"도착 첫날, 먼 애월 먼저 보고 동쪽 숙소로",
     route:"한담해변 · 애월 카페거리 → 아르떼뮤지엄 제주 → 이호테우해변 → 동문재래시장 → 국립제주박물관 → 애드리랑 체크인",
-    note:"첫날 동선은 서쪽에서 동쪽으로 한 방향이에요. 공항에서 가장 먼 애월을 먼저 보고, 제주시내를 거쳐 하도리 숙소로 이동해 왔던 길을 되돌아가지 않아요. 장소와 첫날 식당 거리는 공항 출발 기준 차로 걸리는 시간이에요(입실 뒤 저녁 식당은 애드리랑 거리도 함께 적었어요). 16:00 입실에 맞추려면 도착이 늦을 때 애월이나 박물관 중 한쪽을 빼 주세요.",
+    note:"애월 → 제주시내 → 하도리 숙소 한 방향 동선이에요. 도착이 늦으면 애월·박물관 중 한 곳을 빼 주세요.",
     stops:[
       {time:"09:30", name:"한담해변 · 애월 카페거리", area:"애월", desc:"해안 산책로를 따라 걷고 카페에서 쉬는 애월 대표 코스예요.", tip:"아침이라 한적해요. 여기서 쉬었다가 동쪽으로 이동하기 시작해요.", drive:"아르떼뮤지엄까지 차로 약 15분"},
       {time:"11:00", name:"아르떼뮤지엄 제주", area:"애월", desc:"빛과 소리로 만든 몰입형 미디어아트 전시. 실내라 날씨와 상관없이 아이가 좋아해요.", tip:"내부가 어두우니 아이 손을 꼭 잡고, 밝은 옷을 입히면 사진이 잘 나와요.", drive:"이호테우해변까지 차로 약 25분"},
@@ -1619,7 +1636,7 @@
     area:"성산",
     title:"성산의 바다와 수족관, 하루를 꽉 채우는 날",
     route:"광치기해변 → 성산일출봉 무료 산책로 → 아쿠아플라넷 제주 → 섭지코지 → 종달리 해안도로",
-    note:"숙소에서 남쪽 성산으로 내려가 광치기·일출봉·섭지코지와 수족관을 한 바퀴 돌고, 숙소 방향으로 북쪽으로 돌아오는 한 방향 동선이에요. 오전 야외, 오후 실내 수족관으로 짜서 아이 체력이 오래가요. 마지막 장소는 계절에 맞춰 바뀌어요.",
+    note:"숙소 → 성산(바다·수족관) → 숙소로 돌아오는 한 방향 코스예요. 오전 야외·오후 실내로 체력 부담을 줄였어요.",
     stops:[
       {time:"09:30", name:"광치기해변", area:"성산", desc:"성산일출봉을 배경으로 사진 찍기 좋은 해변. 썰물 때 이끼 낀 바위가 드러나요.", tip:"성산으로 가는 길목이라 먼저 들러 가볍게 산책하고 사진 남기기 좋아요.", drive:"성산일출봉까지 차로 약 5분"},
       {time:"10:30", name:"성산일출봉 무료 산책로", area:"성산", desc:"제주 동쪽의 상징. 정상까지 안 올라가도 무료 산책로에서 바다 절경을 볼 수 있어요.", tip:"어린아이는 산책로만, 큰 아이는 정상까지 도전해 보세요. 점심은 성산에서 먹어요.", drive:"점심 후 아쿠아플라넷까지 차로 약 10분"},
@@ -1695,7 +1712,7 @@
     area:"애월 → 제주시내 → 하도리 숙소",
     title:"도착 첫날, 계단 없이 천천히 보고 동쪽 숙소로",
     route:"한담해변 · 애월 카페거리 → 아르떼뮤지엄 제주 → 한라수목원 → 동문재래시장 → 국립제주박물관 → 애드리랑 체크인",
-    note:"3대 가족 첫날은 평평한 해안 산책·실내 전시·벤치 많은 수목원으로 짰어요. 첫날 동선은 서쪽에서 동쪽으로 한 방향이에요. 공항에서 가장 먼 애월을 먼저 보고, 제주시내를 거쳐 하도리 숙소로 이동해요. 16:00 입실에 맞추려면 도착이 늦을 때 애월(한담·아르떼)을 빼고 제주시내만 보세요.",
+    note:"3대 가족 맞춤 평지·실내 위주 코스예요. 애월 → 제주시내 → 하도리 숙소 한 방향 동선이에요.",
     stops:[
       {name:"한담해변 · 애월 카페거리", area:"애월", desc:"해안 산책로가 평평하고 카페에 앉아 쉴 곳이 많아 어르신과 아이가 천천히 걷기 좋아요.", tip:"아침이라 한적해요. 카페에 앉아 쉬었다가 동쪽으로 이동해요.", drive:"아르떼뮤지엄까지 차로 약 15분"},
       {name:"아르떼뮤지엄 제주", area:"애월", desc:"빛과 소리로 만든 실내 미디어아트 전시. 걷는 거리가 짧고 중간에 앉아 쉴 수 있어요.", tip:"어두운 전시실이 있으니 어르신과 아이 손을 잡고 천천히 보세요.", drive:"한라수목원까지 차로 약 25분"},
@@ -1709,7 +1726,7 @@
     area:"성산",
     title:"성산 바다와 수족관, 계단 없이 천천히",
     route:"광치기해변 → 성산일출봉 무료 산책로 → 아쿠아플라넷 제주 → 섭지코지 → 해녀박물관",
-    note:"숙소에서 성산으로 내려가 바다·수족관을 보고 숙소 방향으로 돌아오는 한 방향 동선이에요. 성산일출봉은 정상 등반을 빼고 평평한 무료 산책로만, 섭지코지는 평지 구간만 짧게 걸어요. 마지막은 숙소에서 차로 5분인 해녀박물관에서 천천히 쉬어 가요.",
+    note:"숙소 → 성산(평지 산책·수족관) → 해녀박물관 순 한 방향 코스예요. 가파른 구간 없이 편하게 둘러봐요.",
     stops:[
       {name:"광치기해변", area:"성산", desc:"성산일출봉을 배경으로 사진 찍기 좋은 평평한 해변. 모래 위 짧은 산책으로 충분해요.", tip:"성산 가는 길목이라 먼저 들러 15~20분만 가볍게 보고 이동해요.", drive:"성산일출봉까지 차로 약 5분"},
       {name:"성산일출봉 무료 산책로", area:"성산", desc:"정상에 오르지 않아도 평평한 무료 산책로에서 바다와 일출봉 절경을 볼 수 있어요.", tip:"계단이 있는 정상 등반은 건너뛰고 산책로만 천천히 둘러보세요. 점심은 성산에서 먹어요.", drive:"점심 후 아쿠아플라넷까지 차로 약 10분"},
@@ -1765,7 +1782,7 @@
     area:"표선 · 성산 삼달리",
     title:"성읍민속마을과 정원, 우도 대신 천천히",
     route:"제주민속촌 → 표선해수욕장 → 보롬왓 → 고흐의 정원 → 김영갑갤러리 두모악",
-    note:"4박 5일 3일차는 배 타고 우도로 가지 않고, 표선 성읍의 민속촌과 정원을 천천히 도는 3대 가족 코스예요. 넓고 평평한 민속촌·정원 위주로 짜서 어르신과 아이 모두 무리 없어요. 저녁은 숙소로 돌아오는 길인 성산·종달리에서 먹어요.",
+    note:"3대 가족 맞춤 평지·정원 위주 표선 코스예요. 배 타는 우도 대신 편하게 걷고 성산·종달리에서 저녁을 먹어요.",
     stops:[
       {name:"제주민속촌", area:"표선", desc:"옛 제주 마을을 재현한 평지 민속촌. 길이 넓고 곳곳에 벤치와 그늘이 있어요.", tip:"넓어서 걷기 편한 신발이 좋아요. 곳곳에 쉴 곳이 있어요.", drive:"표선해수욕장까지 차로 약 5분"},
       {name:"표선해수욕장", area:"표선", desc:"백사장이 넓고 물이 얕은 해변. 모래 위 산책으로 충분해요.", tip:"여름이 아니면 짧게 산책만 하고 이동하세요.", drive:"보롬왓까지 차로 약 20분"},
@@ -1926,11 +1943,11 @@
 
   var PLANS = {
     4:{label:"4박 5일", days:[DAY1, DAY2, DAY3_UDO, DAY3_FULL, DAY4_FULL],
-       strip:"<b>4박 5일 동선</b> · 1일차 제주시내·애월 → 2일차 성산 → 3일차 우도·표선 → 4일차 송당·구좌 → 5일차 조천·공항. 모든 날짜가 한 방향 동선이라 되돌아가지 않아요. 맛집도 골라 뒀고, 장소는 종류별로 넣고 뺄 수 있어요."},
+       strip:"<b>4박 5일 동선</b> · 제주시내·애월 → 성산 → 우도·표선 → 송당·구좌 → 조천·공항 (한 방향 코스)"},
     3:{label:"3박 4일", days:[DAY1, DAY2, DAY3_FULL, DAY4_FULL],
-       strip:"<b>3박 4일 동선</b> · 1일차 제주시내·애월 → 2일차 성산 → 3일차 송당·구좌 → 4일차 조천·공항. 모든 날짜가 한 방향 동선이라 되돌아가지 않아요. 맛집도 골라 뒀고, 장소는 종류별로 넣고 뺄 수 있어요."},
+       strip:"<b>3박 4일 동선</b> · 제주시내·애월 → 성산 → 송당·구좌 → 조천·공항 (한 방향 코스)"},
     2:{label:"2박 3일", days:[DAY1, DAY2, DAY3_SHORT],
-       strip:"<b>2박 3일 동선</b> · 1일차 제주시내·애월 → 2일차 성산 → 3일차 송당·공항 방향. 모든 날짜가 한 방향 동선이라 되돌아가지 않아요. 맛집도 골라 뒀고, 장소는 종류별로 넣고 뺄 수 있어요."}
+       strip:"<b>2박 3일 동선</b> · 제주시내·애월 → 성산 → 송당·공항 방향 (한 방향 코스)"}
   };
 
   /* 장소 종류와 공항 거리(차 기준, 약 분) */
@@ -3013,19 +3030,16 @@
     return st;
   }
   function firstDayWhy(){
-    var ageLine = isFamily()
-      ? "부모님과 아이(3대 가족)라 계단·급경사 없는 평지와 앉아 쉴 자리가 많은 곳 위주로 골랐어요."
-      : ({ baby:"0~2세와 함께라 유모차가 편한 평지·짧은 이동·조용한 실내 위주로 골랐어요.",
-           toddler:"3~5세가 보고 만지며 놀기 좋은 미디어아트·실내 체험과 짧은 해변 위주로 골랐어요.",
-           low:"6~8세가 탐험하며 배우기 좋은 컴퓨터박물관·자연·역사 체험 위주로 골랐어요.",
-           high:"9~12세가 즐기기 좋은 오름·해안도로 액티비티와 역사·과학 체험 위주로 골랐어요." })[state.age];
+    var ageTag = isFamily()
+      ? "3대 가족 맞춤"
+      : ({ baby:"0~2세 맞춤", toddler:"3~5세 맞춤", low:"6~8세 맞춤", high:"9~12세 맞춤" })[state.age];
     var weatherLine = state.weather === "rain"
-      ? "☔ 비·바람 날씨라 해변·산책은 빼고 실내 전시·체험과 지붕 있는 동문재래시장으로만 짰어요."
-      : ({ 봄:"맑은 봄 날씨에 맞춰 꽃·산책로를 넣고 한낮에는 실내로 들어가요.",
-           여름:"여름 물놀이와 시원한 실내·그늘 숲을 섞어 한낮 더위를 피해요.",
-           가을:"가을 바다·억새 산책과 정원·실내를 섞었어요.",
-           겨울:"한파·강풍을 피해 따뜻한 실내·온실 위주로 짰어요." })[state.season];
-    return ageLine + " " + weatherLine;
+      ? "☔ 비·바람 피해 실내 체험 위주 코스예요."
+      : ({ 봄:"봄꽃·산책과 실내를 섞은 코스예요.",
+           여름:"물놀이와 시원한 실내를 섞은 코스예요.",
+           가을:"가을 바다·정원과 실내를 섞은 코스예요.",
+           겨울:"따뜻한 실내 체험 위주 코스예요." })[state.season];
+    return ageTag + " " + weatherLine;
   }
   function firstDayTitle(passMode){
     if(passMode){
@@ -3041,13 +3055,10 @@
     return "가을 첫날, 가을 바다·억새 보고 동쪽 숙소로";
   }
   function firstDayNote(passMode){
-    var tail = passMode
-      ? " 🎫 제주투어패스·제주올패스로 할인되는 사용처만으로 짰고, 점심·시장은 동문시장 안 시소카이막에서 들러요."
-      : " 점심·시장 구경은 동문재래시장에서 하고, 마지막 실내 코스를 거쳐 15~16시 체크인에 맞춰 애드리랑으로 이동해요.";
-    var rainTail = state.weather === "rain"
-      ? " 비가 그치지 않으면 마지막 일정을 줄이고 숙소 실내 온수풀(2·3호점, 항상 무료)에서 쉬어도 좋아요."
-      : "";
-    return firstDayWhy() + " 첫날 동선은 서쪽 애월에서 동쪽 하도리 숙소로 한 방향이라 왔던 길을 되돌아가지 않아요." + tail + rainTail;
+    var routeLine = passMode
+      ? "애월·제주시내 패스 사용처 → 동문시장 → 하도리 애드리랑 순으로 이동해 되돌아가는 길을 줄였어요."
+      : "애월 → 동문시장 → 하도리 애드리랑 순으로 이동해 되돌아가는 길을 줄였어요.";
+    return firstDayWhy() + " " + routeLine;
   }
   function buildFirstDay(){
     var partyKey = isFamily() ? "family" : state.age;
@@ -3252,7 +3263,7 @@
     }
     var tail = state.customNights >= 5
       ? ". 늘어난 가운데 날은 제주 동쪽 추천 코스로 채워 두었고, 장소·맛집은 넣고 뺄 수 있어요."
-      : ". 모든 날짜가 한 방향 동선이라 되돌아가지 않아요. 장소·맛집은 넣고 뺄 수 있어요.";
+      : ". 한 방향 동선이라 되돌아가지 않고, 장소·맛집은 자유롭게 넣고 뺄 수 있어요.";
     return "<b>" + esc(currentPlanLabel()) + " 동선</b> · " + esc(seq) + tail;
   }
   function buildExtraDay(idx){
@@ -3277,7 +3288,7 @@
   var PASS_DAY_DEFS = [
     { key:"pd1", first:true, area:"애월 · 제주시내 → 하도리 숙소",
       title:"제주패스 첫날, 애월 미디어아트부터 제주시내까지",
-      note:"공항에서 서쪽 애월(아르떼뮤지엄·아이바가든)을 먼저 보고 제주시내 패스 사용처(노형수퍼마켙·하리보 해피월드·시소카이막)를 거쳐 하도리 숙소로 한 방향으로 이동해요. 다섯 곳 모두 제주투어패스·제주올패스로 할인받는 곳이에요.",
+      note:"애월 → 제주시내 패스 사용처 → 하도리 애드리랑 한 방향 코스예요. 5곳 모두 패스 할인 적용돼요.",
       stops:["아르떼뮤지엄 제주","아이바가든","노형수퍼마켙","하리보 해피월드","시소카이막 동문시장점"],
       lunchKey:"cityLunch", dinnerKey:"arrivalDinner", times:["09:30","11:00","13:00","14:30","16:00"] },
     { key:"pd2", area:"성산",
@@ -4530,15 +4541,16 @@
           r.why + "\n대표 메뉴 · " + r.menu +
           (r.time ? "\n영업 · " + r.time : "") + (r.closed ? "\n" + r.closed : "")) +
         (r.cat ? '<span class="cat">'+esc(r.cat)+'</span>' : '') + '</div>' +
+        '<div class="rest-why" style="margin-top:5px">'+esc(r.why)+'</div>' +
+        '<details class="rest-more"><summary>자세히 보기</summary><div class="rest-more-body">' +
         (r.loc ? '<div class="rest-loc">'+esc(r.loc)+'</div>' : '') +
         '<div class="rest-boxes">' +
         (r.time ? '<div class="rest-box">'+CLOCK_ICON+'<span><b>'+esc(r.time)+'</b></span></div>' : '') +
         (r.closed ? '<div class="rest-box">'+CAL_ICON+'<span>'+esc(r.closed)+'</span></div>' : '') +
         '<div class="rest-box menu-box">'+FORK_ICON+menuHTML(r.menu)+'</div>' +
         '</div>' +
-        '<div class="rest-why" style="margin-top:8px">'+esc(r.why)+'</div>' +
         (r.kid ? '<div class="rest-kid">'+KID_ICON+'<span>'+esc(r.kid)+'</span></div>' : '') +
-        restMapHTML(r) + '</div>' +
+        restMapHTML(r) + '</div></details></div>' +
         '<button type="button" class="mini-btn" data-action="del-meal" data-day="'+dayIdx+'" data-meal="'+kind+'" data-idx="'+i+'" aria-label="'+esc(r.name)+' 빼기">빼기</button></li>';
     }).join("");
     if(!meal.list.length){
@@ -5255,7 +5267,7 @@
   var PASS_DATA = [
     {name:"제주투어패스", sub:"제휴 약 100곳(관광지·체험·카페) · 1인 1티켓 · 구매 후 60일 안에 사용",
       price:"24시간 17,900원 · 48시간 25,900원 · 72시간 35,900원 · 120시간 54,900원",
-      note:"일반권은 시설 이용 후 1시간 간격을 두고 다음 시설 이용(타임제로는 간격 없음). 성인·청소년·소인 가격이 같아 일행 수만큼 구매해요. 동쪽·시내 무료 입장: 선녀와나무꾼·제주민속촌·제주돌문화공원·고흐의 정원, 서귀피안 베이커리 드립커피 등."}, 
+      note:"일반권 1시간 간격(타임제로 없음) · 연령별 가격 동일. 동쪽 주요 무료처: 선녀와나무꾼·제주민속촌·돌문화공원·서귀피안 등."}, 
     {name:"제주올패스", sub:"약 100곳 · 첫 체크인 후 시간 계산 · 24·48시간권은 +2시간 추가 혜택",
       price:"24+2시간 12,500원 · 48+2시간 18,500원 · 72시간 32,500원 · 120시간 50,500원",
       note:"자가운전·렌터카 직접 운전 조건이 안내돼 있어요. 에코랜드 21,000원→8,000원, 스카이워터쇼 27,000원→5,000원, 일출랜드·아이바가든 무료 입장 등 할인 폭이 커요."}
@@ -6097,7 +6109,7 @@
   /* v8: 일정 짜기 탭 '투어패스 비교' 표의 '패스로는' 칸에도 할인받은 금액을 붙여요 */
   (function enhanceStaticPassTables(){
     var alias = {"빛의벙커":"빛의 벙커"};
-    document.querySelectorAll("#pass .pass-use .pass-table").forEach(function(tbl){
+    document.querySelectorAll("#pass-details .pass-use .pass-table").forEach(function(tbl){
       var th3 = tbl.querySelectorAll("thead th")[2];
       if(th3 && th3.textContent.indexOf("할인") < 0) th3.textContent = th3.textContent + " · 할인받은 금액";
       tbl.querySelectorAll("tbody tr").forEach(function(tr){
