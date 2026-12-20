@@ -795,6 +795,13 @@
   .aff-note{margin:6px 0 0; font-size:.77rem; font-weight:700; color:var(--muted); line-height:1.45; word-break:keep-all}
   .add-chip-col{display:inline-flex; flex-direction:column; align-items:flex-start; gap:6px; min-width:0; max-width:100%}
   .add-chip-col .aff-box{margin-top:0}
+  /* ---------- v14: 🎫 제주패스 바로 구매하기 박스 (일정 구성 아래·패스 설명 위) ---------- */
+  .pass-shop{margin-top:0; padding:11px 13px 12px; border:1.5px solid var(--teal); border-radius:14px; background:var(--teal-soft); display:flex; flex-direction:column; gap:8px}
+  .pass-shop-title{margin:0; font-size:.92rem; font-weight:900; color:var(--teal-dark); line-height:1.35}
+  .pass-shop-btns{display:flex; flex-wrap:wrap; gap:8px}
+  .pass-shop-btns .aff-btn{flex:1 1 140px; min-width:0; padding:10px 12px}
+  .pass-shop .aff-note{margin:0}
+  .route-save.plain{background:var(--teal-soft); border-color:var(--teal); color:var(--teal-dark)}
 </style>
 </head>
 <body>
@@ -855,6 +862,14 @@
           <button type="button" data-coursemode="normal" aria-pressed="true">🗺️ 일반 추천 코스</button>
           <button type="button" data-coursemode="pass" aria-pressed="false">🎫 제주패스 여행<small>패스되는 곳 일정</small></button>
         </div>
+      </div>
+      <div class="pass-shop" id="pass-shop" aria-label="제주패스 바로 구매하기">
+        <p class="pass-shop-title">🎫 제주패스 바로 구매하기</p>
+        <div class="pass-shop-btns">
+          <a class="aff-btn" href="https://newtip.net/click.php?m=klook&a=A100712471&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F56079-jejutourpass-48h-jeju%2F" rel="noopener noreferrer" data-aff-link="9" aria-label="🚗 제주투어패스 구매 가격 및 할인 혜택 확인">🚗 제주투어패스</a>
+          <a class="aff-btn" href="https://myrealt.rip/1I3wmc5" rel="noopener noreferrer" data-aff-link="8" aria-label="🎫 제주올패스 구매 가격 및 할인 혜택 확인">🎫 제주올패스</a>
+        </div>
+        <p class="aff-note">(제휴 링크를 통한 구매 확정 시 수수료를 지급받습니다.)</p>
       </div>
       <p class="control-hint" id="course-hint">🎫 제주패스 여행은 제주투어패스·제주올패스로 할인되는 사용처 25곳만 골라 1일차부터 마지막 날까지 채운 일정이에요. 1박 2일~14박 15일 모두 짤 수 있어요.</p>
       <div class="control">
@@ -931,7 +946,7 @@
 
   <section class="promo-strip plan-view" aria-label="애드리랑 예약 안내">
     <p>이 코스의 숙소는 하도리 <b>애드리랑</b>이에요. 독채 3채, 기준 4인·최대 6인, <b>2·3호점 실내 온수풀 항상 무료</b>예요.</p>
-    <a class="promo-cta" href="https://booking.naver.com/booking/3/bizes/637559" target="_blank" rel="noopener noreferrer">네이버에서 예약하기</a>
+    <a class="promo-cta" href="https://booking.naver.com/booking/3/bizes/637559" rel="noopener noreferrer">네이버에서 예약하기</a>
   </section>
 
   <nav class="quick-nav plan-view" aria-label="페이지 빠른 이동">
@@ -1132,7 +1147,7 @@
             </tbody>
           </table>
         </div>
-        <div class="aff-box" data-aff-box="9"><a class="aff-btn" href="https://newtip.net/click.php?m=klook&a=A100712471&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F56079-jejutourpass-48h-jeju%2F" target="_blank" rel="noopener noreferrer" data-aff-link="9" aria-label="🚗 제주투어패스 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a><p class="aff-note">(제휴 링크를 통한 구매 확정 시 수수료를 지급받습니다.)</p></div>
+        <div class="aff-box" data-aff-box="9"><a class="aff-btn" href="https://newtip.net/click.php?m=klook&a=A100712471&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F56079-jejutourpass-48h-jeju%2F" rel="noopener noreferrer" data-aff-link="9" aria-label="🚗 제주투어패스 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a><p class="aff-note">(제휴 링크를 통한 구매 확정 시 수수료를 지급받습니다.)</p></div>
         <p class="pass-how"><b>구매 방법</b> — 시간권(일반·타임제로)과 성인·청소년·소인 인원을 골라 결제하면 카카오톡·문자로 모바일 티켓이 와요. 제휴처와 현장 추가금은 바뀔 수 있어, 사기 전에 위 표와 티켓 안내를 한 번 더 확인하세요.</p>
       </article>
       <article class="pass-card">
@@ -1173,7 +1188,7 @@
             </tbody>
           </table>
         </div>
-        <div class="aff-box" data-aff-box="8"><a class="aff-btn" href="https://myrealt.rip/1I3wmc5" target="_blank" rel="noopener noreferrer" data-aff-link="8" aria-label="🎫 제주올패스 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a><p class="aff-note">(제휴 링크를 통한 구매 확정 시 수수료를 지급받습니다.)</p></div>
+        <div class="aff-box" data-aff-box="8"><a class="aff-btn" href="https://myrealt.rip/1I3wmc5" rel="noopener noreferrer" data-aff-link="8" aria-label="🎫 제주올패스 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a><p class="aff-note">(제휴 링크를 통한 구매 확정 시 수수료를 지급받습니다.)</p></div>
         <p class="pass-how"><b>구매 방법</b> — 시간권과 인원을 골라 결제하면 하나의 바코드로 구매한 인원수만큼 이용할 수 있어요(인원 나눠 이용 불가). 제휴처와 현장 추가금은 바뀔 수 있어, 사기 전에 위 표와 바코드 안내를 한 번 더 확인하세요.</p>
       </article>
     </div>
@@ -1311,9 +1326,9 @@
     <h2>여행 내내 돌아와 쉴 <span class="hl">온수풀</span>이 있으니<br />동선이 가벼워집니다</h2>
     <p class="promo-sub">2·3호점 실내 온수풀은 기간 제한 없이 항상 무료예요. 비가 와도, 바람이 세도 숙소 안에서 물놀이가 됩니다.</p>
     <div class="final-ctas">
-      <a class="promo-cta" href="https://booking.naver.com/booking/3/bizes/637559" target="_blank" rel="noopener noreferrer">네이버 예약 바로가기</a>
+      <a class="promo-cta" href="https://booking.naver.com/booking/3/bizes/637559" rel="noopener noreferrer">네이버 예약 바로가기</a>
       <a class="promo-cta call" href="tel:050714081272"><span>전화 예약 0507-1408-1272</span><small>5% 할인 · 카드 가능</small></a>
-      <a class="promo-cta home" href="https://dj06262000-cmd.github.io/edrirang-/" target="_blank" rel="noopener noreferrer"><span>공식 홈페이지</span><small>객실 사진 · 이용 안내 · 맛집</small></a>
+      <a class="promo-cta home" href="https://dj06262000-cmd.github.io/edrirang-/" rel="noopener noreferrer"><span>공식 홈페이지</span><small>객실 사진 · 이용 안내 · 맛집</small></a>
     </div>
   </section>
 
@@ -1389,7 +1404,7 @@
 <div class="sticky-cta" aria-label="애드리랑 예약">
   <div class="sticky-cta-inner">
     <a class="cta-call" href="tel:050714081272">전화 5% 할인<small>0507-1408-1272 · 카드 가능</small></a>
-    <a class="cta-naver" href="https://booking.naver.com/booking/3/bizes/637559" target="_blank" rel="noopener noreferrer">네이버 예약<small>실시간 빈 객실 확인 · 객실 선택</small></a>
+    <a class="cta-naver" href="https://booking.naver.com/booking/3/bizes/637559" rel="noopener noreferrer">네이버 예약<small>실시간 빈 객실 확인 · 객실 선택</small></a>
   </div>
 </div>
 
@@ -1399,10 +1414,11 @@
 <script>
 /* ⓒ 2026 애드리랑(Adrirang). 무단 복제·배포·수정 및 외부 AI 학습·재사용 금지.
    보기·복사 편의를 위한 최소한의 화면 보호 코드이며, 일정 텍스트 복사 영역(textarea·복사 박스) 안에서는
-   선택·드래그·우클릭 복사가 그대로 동작합니다. */
+   선택·드래그·우클릭 복사가 그대로 동작합니다. 링크(a[href])는 길게 눌러 링크 메뉴(새 탭·다른 브라우저로 열기)를
+   쓸 수 있게 막지 않습니다. */
 (function(){
   "use strict";
-  var ALLOW = "textarea, input, .copy-box, .copy-selectable";
+  var ALLOW = "textarea, input, .copy-box, .copy-selectable, a[href]";
   function allowed(e){
     var t=e && e.target;
     return !!(t && t.closest && t.closest(ALLOW));
@@ -2151,12 +2167,13 @@
     }
     return null;
   }
-  /* 카드 안에 붙는 링크 버튼 + 제휴 안내 문구 (링크 바로 아래) */
+  /* 카드 안에 붙는 링크 버튼 + 제휴 안내 문구 (링크 바로 아래)
+     v14: 인앱 웹뷰에서 새 창(target="_blank")이 차단돼 무반응이 되지 않도록 같은 창에서 바로 열어요. */
   function affBoxHTML(name){
     var d = affDealFor(name);
     if(!d) return "";
     return '<div class="aff-box" data-aff-box="' + d.no + '">' +
-      '<a class="aff-btn" href="' + d.url + '" target="_blank" rel="noopener noreferrer" data-aff-link="' + d.no + '" aria-label="' + esc(d.title) + ' 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a>' +
+      '<a class="aff-btn" href="' + d.url + '" rel="noopener noreferrer" data-aff-link="' + d.no + '" aria-label="' + esc(d.title) + ' 예약 가격 및 할인 혜택 확인">🎟️ 예약·할인 혜택 확인</a>' +
       '<p class="aff-note">' + esc(AFF_DISCLAIMER) + '</p>' +
       '</div>';
   }
@@ -2205,8 +2222,9 @@
     });
     return {count:count, total:total, approx:approx, unknown:unknown};
   }
-  function passSavingText(s){
+  function passSavingText(s, countOnly){
     if(!s || !s.count) return "";
+    if(countOnly) return "🎫 제주패스 사용처 " + s.count + "곳";   /* v14: 일반 추천 코스는 금액 없이 사용처 수만 */
     return "🎫 제주패스 사용처 " + s.count + "곳 · 성인 1인 기준 총 " + wonFmt(s.total) + "원 할인 (예상)" +
       (s.approx ? " · 약 금액 포함" : "") + (s.unknown ? " · 금액 미확인 " + s.unknown + "곳 별도" : "");
   }
@@ -3197,6 +3215,8 @@
     return h ? '<p class="stop-hours">' + CLOCK_ICON + '<span><b>관람시간</b> ' + esc(h.text) + '</span></p>' : "";
   }
   function passHTML(st){
+    /* v14: 일반 추천 코스에서는 🎫 제주패스 배지만 남기고 패스 금액 박스·패스 안내는 표시하지 않아요. */
+    if(!isPassCourse()) return "";
     if(PASS_PRICES[st.name] && PASS_BY_NAME[st.name]) return passSaveBlockHTML(st.name);
     var info = PASS_INFO[st.name];
     return info ? '<p class="stop-pass">패스 사용처 · ' + info + '</p>' : "";
@@ -3204,8 +3224,10 @@
   function mapHTML(st){
     var q = encodeURIComponent(MAP_Q[st.name] || mapQuery(st.name));
     return '<div class="map-links">' +
-      '<a href="https://map.naver.com/p/search/' + q + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(st.name) + ' 네이버지도에서 보기">네이버지도</a>' +
-      '<a href="https://map.kakao.com/?q=' + q + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(st.name) + ' 카카오맵에서 보기">카카오맵</a></div>' + affBoxHTML(st.name);
+      '<a href="https://map.naver.com/p/search/' + q + '" rel="noopener noreferrer" aria-label="' + esc(st.name) + ' 네이버지도에서 보기">네이버지도</a>' +
+      '<a href="https://map.kakao.com/?q=' + q + '" rel="noopener noreferrer" aria-label="' + esc(st.name) + ' 카카오맵에서 보기">카카오맵</a></div>' +
+      /* v14: 제휴 링크 박스는 🎫 제주패스 여행(패스 업체로 전 일정을 잡았을 때)에만 표시해요. */
+      (isPassCourse() ? affBoxHTML(st.name) : "");
   }
 
   function $(id){ return document.getElementById(id); }
@@ -4116,8 +4138,8 @@
   function restMapHTML(r){
     var q = encodeURIComponent(REST_MAP_Q[r.name] || mapQuery(r.name));
     return '<div class="map-links">' +
-      '<a href="https://map.naver.com/p/search/' + q + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(r.name) + ' 네이버지도에서 보기">네이버지도</a>' +
-      '<a href="https://map.kakao.com/?q=' + q + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(r.name) + ' 카카오맵에서 보기">카카오맵</a></div>';
+      '<a href="https://map.naver.com/p/search/' + q + '" rel="noopener noreferrer" aria-label="' + esc(r.name) + ' 네이버지도에서 보기">네이버지도</a>' +
+      '<a href="https://map.kakao.com/?q=' + q + '" rel="noopener noreferrer" aria-label="' + esc(r.name) + ' 카카오맵에서 보기">카카오맵</a></div>';
   }
   var CLOCK_ICON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
   var CAL_ICON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
@@ -4215,8 +4237,8 @@
       '<p>2·3호점은 사계절 실내 온수풀과 정글짐이 상시 무료예요. 1호점은 2층 키즈토이룸이 있어요(온수풀·정글짐 없음). 체크아웃은 11:00예요.</p>' +
       '<p>16:00 입실 후 온수풀·키즈룸에서 쉬어 가세요. 저녁은 애드리랑 근처에서 먹고 돌아와 하루를 마무리합니다(복귀 후 다시 나가지 않아요).</p>' +
       '<div class="map-links">' +
-      '<a href="https://map.naver.com/p/search/' + q + '" target="_blank" rel="noopener noreferrer" aria-label="애드리랑 네이버지도에서 보기">애드리랑 네이버지도</a>' +
-      '<a href="https://map.kakao.com/?q=' + q + '" target="_blank" rel="noopener noreferrer" aria-label="애드리랑 카카오맵에서 보기">애드리랑 카카오맵</a></div></div>';
+      '<a href="https://map.naver.com/p/search/' + q + '" rel="noopener noreferrer" aria-label="애드리랑 네이버지도에서 보기">애드리랑 네이버지도</a>' +
+      '<a href="https://map.kakao.com/?q=' + q + '" rel="noopener noreferrer" aria-label="애드리랑 카카오맵에서 보기">애드리랑 카카오맵</a></div></div>';
   }
 
   function addPanelHTML(day, dayIdx){
@@ -4287,7 +4309,7 @@
     $("route-strip").innerHTML = currentStrip() +
       "<br /><b>지금 일정 총 " + totalStops + "곳</b> · " + partyBadgeHTML() + " · " + transBadgeHTML() + " · <b>" + state.season + " · " + AGE_LABEL[state.age] + " 맞춤</b> · " +
       (isFamily() ? FAM_SEASON_SUMMARY[state.season] + " " + FAM_AGE_SUMMARY[state.age] : SEASON_SUMMARY[state.season] + " " + AGE_SUMMARY[state.age]) +
-      (saveInfo.count ? '<br /><span class="route-save">' + esc(passSavingText(saveInfo)) + '</span>' : "");
+      (saveInfo.count ? '<br /><span class="route-save' + (isPassCourse() ? "" : " plain") + '">' + esc(passSavingText(saveInfo, !isPassCourse())) + '</span>' : "");
     $("day-tabs").innerHTML = days.map(function(day, d){
       return '<a href="#day-' + (d+1) + '"><b>' + (d+1) + '일차</b><span>' + esc(day.area) + '</span></a>';
     }).join("");
@@ -4394,7 +4416,7 @@
       state.season + " · " + AGE_LABEL[state.age] + " 맞춤 · " + (isFamily() ? "3대 가족 맞춤 · 렌터카 하루 5곳 코스" : "렌터카 하루 5곳 코스") + (isPassCourse() ? " · 제주패스 사용처 일정" : ""),
       "하도리 애드리랑 기준, 모든 날짜가 한 방향 동선이에요. 시간·거리·공항 거리는 대략적인 기준이에요."
     ];
-    if(saveInfo0.count) lines.push(passSavingText(saveInfo0));
+    if(saveInfo0.count) lines.push(passSavingText(saveInfo0, !isPassCourse()));
     lines.push("");
     currentDays().forEach(function(day, d){
       lines.push(DIV);
@@ -4420,7 +4442,7 @@
           if(fit) lines.push(fit);
         }
         var pass = PASS_INFO[st.name];
-        if(pass) lines.push("패스 사용처 · " + pass.replace(/<[^>]+>/g, ""));
+        if(pass && isPassCourse()) lines.push("패스 사용처 · " + pass.replace(/<[^>]+>/g, ""));
         lines.push("지도 " + shortMapURL(MAP_Q[st.name] || mapQuery(st.name)));
         lines.push("다음 이동: " + moveText(day, i));
         lines.push("");
@@ -4503,7 +4525,7 @@
       currentPlanLabel() + " · " + state.season + " · " + AGE_LABEL[state.age] + " 맞춤" + (isFamily() ? " · 3대 가족" : "") + (isPassCourse() ? " · 🎫 제주패스 여행" : ""),
       "렌터카 하루 5곳 · 한 방향 동선" + (isPassCourse() ? " · 제주패스 사용처 일정" : "")
     ];
-    if(saveInfoP.count) lines.push(passSavingText(saveInfoP));
+    if(saveInfoP.count) lines.push(passSavingText(saveInfoP, !isPassCourse()));
     currentDays().forEach(function(day, d){
       lines.push("");
       lines.push(DIV);
@@ -4555,7 +4577,7 @@
       lines.push((d+1) + "일차: " + (names.length ? names.join(" → ") : "(장소 없음)"));
     });
     var saveInfoS = passSavingSummary(currentDays());
-    if(saveInfoS.count) lines.push(passSavingText(saveInfoS));
+    if(saveInfoS.count) lines.push(passSavingText(saveInfoS, !isPassCourse()));
     return lines.join("\n");
   }
   function updateCopyModeUI(){
@@ -4665,8 +4687,8 @@
     var div = document.createElement("div");
     div.className = "map-links";
     div.innerHTML =
-      '<a href="https://map.naver.com/p/search/' + q + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(name) + ' 네이버지도에서 보기">네이버지도</a>' +
-      '<a href="https://map.kakao.com/?q=' + q + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(name) + ' 카카오맵에서 보기">카카오맵</a>';
+      '<a href="https://map.naver.com/p/search/' + q + '" rel="noopener noreferrer" aria-label="' + esc(name) + ' 네이버지도에서 보기">네이버지도</a>' +
+      '<a href="https://map.kakao.com/?q=' + q + '" rel="noopener noreferrer" aria-label="' + esc(name) + ' 카카오맵에서 보기">카카오맵</a>';
     card.appendChild(div);
   });
 
@@ -4894,8 +4916,8 @@
     var raw = (typeof REST_MAP_Q !== "undefined" && REST_MAP_Q[name]) || (typeof MAP_Q !== "undefined" && MAP_Q[name]) || mapQuery(name);
     var q = encodeURIComponent(raw);
     return '<div class="map-links">' +
-      '<a href="https://map.naver.com/p/search/' + q + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(name) + ' 네이버지도에서 보기">네이버지도</a>' +
-      '<a href="https://map.kakao.com/?q=' + q + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(name) + ' 카카오맵에서 보기">카카오맵</a></div>';
+      '<a href="https://map.naver.com/p/search/' + q + '" rel="noopener noreferrer" aria-label="' + esc(name) + ' 네이버지도에서 보기">네이버지도</a>' +
+      '<a href="https://map.kakao.com/?q=' + q + '" rel="noopener noreferrer" aria-label="' + esc(name) + ' 카카오맵에서 보기">카카오맵</a></div>';
   }
   function foodEatCardHTML(it){
     var isY = it.src === "yangsim";
