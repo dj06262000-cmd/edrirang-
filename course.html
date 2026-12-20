@@ -866,7 +866,7 @@
 <header class="hero">
   <div class="hero-card">
     <div class="hero-text">
-      <p class="hero-eyebrow">하도리 애드리랑에서 시작하는 가족여행</p>
+      <p class="hero-eyebrow">제주도키즈펜션 애드리랑에서 시작하는 가족여행</p>
       <h1>아이와 제주 동쪽 여행<br /><span class="hl">일정 짜기</span></h1>
       <p class="hero-sub">기간·계절·날씨·아이 연령만 고르면 제주 동쪽 맞춤 코스가 바로 나와요.</p>
     </div>
@@ -1128,7 +1128,7 @@
   <nav class="day-tabs plan-view" id="day-tabs" aria-label="일차별 바로가기"></nav>
 
   <section class="promo-strip plan-view" aria-label="애드리랑 예약 안내">
-    <p>이 코스의 숙소는 하도리 <b>애드리랑</b>이에요. 독채 3채, 기준 4인·최대 6인, <b>2·3호점 실내 온수풀 항상 무료</b>예요.</p>
+    <p>이 코스의 숙소는 제주도키즈펜션 <b>애드리랑</b>이에요. 독채 3채, 기준 4인·최대 6인, <b>2·3호점 실내 온수풀 항상 무료</b>예요.</p>
     <a class="promo-cta" href="https://booking.naver.com/booking/3/bizes/637559" rel="noopener noreferrer">네이버에서 예약하기</a>
   </section>
 
@@ -2476,7 +2476,7 @@
     "우도잠수함":[33.4721,126.9332],"다이나믹메이즈":[33.399,126.785],
     "제주라프 짚라인":[33.495,126.720]
   };
-  var HOME_GEO = [33.510,126.896];   /* 하도리 애드리랑 */
+  var HOME_GEO = [33.510,126.896];   /* 제주도키즈펜션 애드리랑 */
   var AIRPORT_GEO = [33.511,126.493]; /* 제주공항 */
 
   /* ---------------- 애드리랑까지 거리·시간 ----------------
@@ -3056,8 +3056,8 @@
   }
   function firstDayNote(passMode){
     var routeLine = passMode
-      ? "애월·제주시내 패스 사용처 → 동문시장 → 하도리 애드리랑 순으로 이동해 되돌아가는 길을 줄였어요."
-      : "애월 → 동문시장 → 하도리 애드리랑 순으로 이동해 되돌아가는 길을 줄였어요.";
+      ? "애월·제주시내 패스 사용처 → 동문시장 → 제주도키즈펜션 애드리랑 순으로 이동해 되돌아가는 길을 줄였어요."
+      : "애월 → 동문시장 → 제주도키즈펜션 애드리랑 순으로 이동해 되돌아가는 길을 줄였어요.";
     return firstDayWhy() + " " + routeLine;
   }
   function buildFirstDay(){
@@ -3288,7 +3288,7 @@
   var PASS_DAY_DEFS = [
     { key:"pd1", first:true, area:"애월 · 제주시내 → 하도리 숙소",
       title:"제주패스 첫날, 애월 미디어아트부터 제주시내까지",
-      note:"애월 → 제주시내 패스 사용처 → 하도리 애드리랑 한 방향 코스예요. 5곳 모두 패스 할인 적용돼요.",
+      note:"애월 → 제주시내 패스 사용처 → 제주도키즈펜션 애드리랑 한 방향 코스예요. 5곳 모두 패스 할인 적용돼요.",
       stops:["아르떼뮤지엄 제주","아이바가든","노형수퍼마켙","하리보 해피월드","시소카이막 동문시장점"],
       lunchKey:"cityLunch", dinnerKey:"arrivalDinner", times:["09:30","11:00","13:00","14:30","16:00"] },
     { key:"pd2", area:"성산",
@@ -4811,7 +4811,7 @@
     var lines = [
       "[" + (isFamily() ? "부모님과 아이(3대 가족) 제주 동쪽 여행" : "아이와 제주 동쪽 여행") + (isPassCourse() ? " · 🎫 제주패스 여행" : " · 일정 짜기") + "] " + currentPlanLabel(),
       state.season + " · " + AGE_LABEL[state.age] + " · " + WEATHER_LABEL[state.weather] + " 맞춤 · " + (isFamily() ? "3대 가족 맞춤 · 렌터카 하루 5곳 코스" : "렌터카 하루 5곳 코스") + (isPassCourse() ? " · 제주패스 사용처 일정" : ""),
-      "하도리 애드리랑 기준, 모든 날짜가 한 방향 동선이에요. 시간·거리·공항 거리는 대략적인 기준이에요."
+      "제주도키즈펜션 애드리랑 기준, 모든 날짜가 한 방향 동선이에요. 시간·거리·공항 거리는 대략적인 기준이에요."
     ];
     if(isPassCourse() && saveInfo0.count) lines.push(passSavingText(saveInfo0, false));
     lines.push("");
@@ -4885,7 +4885,7 @@
     lines.push(DIV);
     lines.push("식당 휴무일·브레이크타임과 운영시간은 방문 전에 확인해 주세요.");
     lines.push("");
-    lines.push("[숙소] 하도리 애드리랑");
+    lines.push("[숙소] 제주도키즈펜션 애드리랑");
     lines.push("독채 3채 · 기준 4인·최대 6인 · 입실 16:00·퇴실 11:00");
     lines.push("· 1호점 230,000~260,000원 (온수풀 없음·최소 2박)");
     lines.push("· 2호점 290,000~320,000원");
@@ -4975,7 +4975,7 @@
     });
     lines.push("");
     lines.push(DIV);
-    lines.push("🏠 숙소 | 하도리 애드리랑");
+    lines.push("🏠 숙소 | 제주도키즈펜션 애드리랑");
     lines.push("독채 3채 · 기준 4인·최대 6인 · 입실 16:00·퇴실 11:00");
     lines.push("2·3호점 실내 온수풀·정글짐·다락방 프라이빗 독채, 온수풀 상시 무료 · 새 물 직접 받아 수온·수심 조절 · 락스 NO 친환경 세제 청소 (1호점은 없음)");
     lines.push("📞 전화 0507-1408-1272 (5% 할인·카드 가능)");
