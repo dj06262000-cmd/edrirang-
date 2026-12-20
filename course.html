@@ -918,6 +918,31 @@
   </div>
 </section>
 
+<section class="rentcar-top-wrap" aria-label="카시트·유모차 대여 추천" style="margin-top:10px">
+  <div class="rentcar-top-box">
+    <div class="rentcar-top-head">
+      <p class="rentcar-top-title">👶 카시트·유모차 대여 할인·예약</p>
+    </div>
+    <div class="rentcar-grid">
+      <article class="rentcar-card">
+        <div>
+          <h2 class="rentcar-name">👶 제주 엠키즈</h2>
+          <p class="rentcar-desc">카시트·유모차 대여 전문업체! 무료 배달·수거 및 렌터카 사전 장착으로 편리한 가족여행을 즐겨보세요.</p>
+        </div>
+        <a class="aff-btn" href="https://myrealt.rip/1ITGcfb" rel="noopener noreferrer">👉 실시간 가격 및 예약 확인</a>
+      </article>
+      <article class="rentcar-card">
+        <div>
+          <h2 class="rentcar-name">👶 제주 라온카시트</h2>
+          <p class="rentcar-desc">제주공항 인근 카시트·유모차 대여 전문점! 매장 방문 없이 무료 배달과 사전 장착이 가능해요.</p>
+        </div>
+        <a class="aff-btn" href="https://myrealt.rip/1ITGO4d" rel="noopener noreferrer">👉 실시간 가격 및 예약 확인</a>
+      </article>
+    </div>
+    <p class="aff-note">(제휴 링크를 통한 구매 확정 시 수수료를 지급받습니다.)</p>
+  </div>
+</section>
+
 <div class="view-tabs-wrap">
   <nav class="view-tabs" id="view-tabs" aria-label="일정구분">
     <button type="button" class="view-tab" data-view="plan" aria-pressed="true"><span class="vt-ico" aria-hidden="true">🗓️</span><b>일정 짜기</b><small>누구와 · 기간 · 계절</small></button>
@@ -3590,10 +3615,11 @@
     var q = encodeURIComponent(MAP_Q[st.name] || mapQuery(st.name));
     return '<div class="map-links">' +
       '<a href="https://map.naver.com/p/search/' + q + '" rel="noopener noreferrer" aria-label="' + esc(st.name) + ' 네이버지도에서 보기">네이버지도</a>' +
-      '<a href="https://map.kakao.com/?q=' + q + '" rel="noopener noreferrer" aria-label="' + esc(st.name) + ' 카카오맵에서 보기">카카오맵</a></div>' +
-      /* v15: 제휴 링크 박스는 🗺️ 일반 추천 코스 카드에서만 표시해요.
-         🎫 제주패스 여행은 카드에 금액 박스(pass-save)만 두고, 제휴 링크 박스는 넣지 않아요(구매는 위 #pass-shop에서). */
-      (!isPassCourse() ? affBoxHTML(st.name) : "");
+      '<a href="https://map.kakao.com/?q=' + q + '" rel="noopener noreferrer" aria-label="' + esc(st.name) + ' 카카오맵에서 보기">카카오맵</a></div>';
+  }
+  function stopAffHTML(st){
+    /* v15/v33: 제휴 링크 박스는 🗺️ 일반 추천 코스 카드에서만 표시하고, 자세히 보기 바깥에 항상 노출해요. */
+    return !isPassCourse() ? affBoxHTML(st.name) : "";
   }
 
   function $(id){ return document.getElementById(id); }
@@ -4718,7 +4744,7 @@
                 '<details class="rest-more"><summary>자세히 보기</summary><div class="rest-more-body">' +
                 hoursHTML(st) + fitHTML(st) + passHTML(st) + homeBadgeHTML(st.name) +
                 '<p class="stop-drive">다음 이동 · '+esc(moveText(day, i))+'</p>' + mapHTML(st) +
-                '</div></details></div>' +
+                '</div></details>' + stopAffHTML(st) + '</div>' +
                 '<div class="plain-side"><span class="dist-badge">'+esc(airportBadge(st))+'</span>' +
                 '<button type="button" class="mini-btn" data-action="del-stop" data-day="0" data-idx="'+idx+'" aria-label="'+esc(st.name)+' 빼기">빼기</button></div></li>';
             }).join("") + '</ol>'
@@ -4737,7 +4763,7 @@
                 stopTipHTML(st) +
                 '<details class="rest-more"><summary>자세히 보기</summary><div class="rest-more-body">' +
                 hoursHTML(st) + fitHTML(st) + passHTML(st) + homeBadgeHTML(st.name) + mapHTML(st) +
-                '</div></details></div>' +
+                '</div></details>' + stopAffHTML(st) + '</div>' +
                 (showDrive ? '<div class="drive"><span>다음 이동 · '+esc(moveText(day, i))+'</span></div>' : "") +
                 '</li>';
             }).join("") + '</ol>'
