@@ -3215,7 +3215,7 @@
     return h ? '<p class="stop-hours">' + CLOCK_ICON + '<span><b>관람시간</b> ' + esc(h.text) + '</span></p>' : "";
   }
   function passHTML(st){
-    /* v14: 일반 추천 코스에서는 🎫 제주패스 배지만 남기고 패스 금액 박스·패스 안내는 표시하지 않아요. */
+    /* v14/v15: 일반 추천 코스에서는 🎫 제주패스 배지만 남기고 패스 금액 박스·패스 안내는 표시하지 않아요. */
     if(!isPassCourse()) return "";
     if(PASS_PRICES[st.name] && PASS_BY_NAME[st.name]) return passSaveBlockHTML(st.name);
     var info = PASS_INFO[st.name];
@@ -3226,8 +3226,9 @@
     return '<div class="map-links">' +
       '<a href="https://map.naver.com/p/search/' + q + '" rel="noopener noreferrer" aria-label="' + esc(st.name) + ' 네이버지도에서 보기">네이버지도</a>' +
       '<a href="https://map.kakao.com/?q=' + q + '" rel="noopener noreferrer" aria-label="' + esc(st.name) + ' 카카오맵에서 보기">카카오맵</a></div>' +
-      /* v14: 제휴 링크 박스는 🎫 제주패스 여행(패스 업체로 전 일정을 잡았을 때)에만 표시해요. */
-      (isPassCourse() ? affBoxHTML(st.name) : "");
+      /* v15: 제휴 링크 박스는 🗺️ 일반 추천 코스 카드에서만 표시해요.
+         🎫 제주패스 여행은 카드에 금액 박스(pass-save)만 두고, 제휴 링크 박스는 넣지 않아요(구매는 위 #pass-shop에서). */
+      (!isPassCourse() ? affBoxHTML(st.name) : "");
   }
 
   function $(id){ return document.getElementById(id); }
