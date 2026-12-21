@@ -1,5 +1,5 @@
 /* 제주 여행 일정 짜기 PWA service worker */
-const CACHE = 'jeju-pwa-v3';
+const CACHE = 'jeju-pwa-v4';
 const APP_SHELL = [
   './jeju.html',
   './jeju.webmanifest',
