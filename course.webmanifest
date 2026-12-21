@@ -1,0 +1,38 @@
+{
+  "name": "아이와 제주 동쪽 여행",
+  "short_name": "제주 동쪽 여행",
+  "description": "아이와 제주 동쪽 여행 · 일정 짜기 — 기간·계절·아이 연령에 맞춘 애드리랑(하도리) 기준 가족여행 코스 가이드",
+  "id": "./course.html",
+  "start_url": "./course.html",
+  "scope": "./course.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "ko",
+  "dir": "ltr",
+  "theme_color": "#0d7a80",
+  "background_color": "#eaf4f0",
+  "icons": [
+    {
+      "src": "./icons/course-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/course-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/course-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "travel",
+    "lifestyle"
+  ]
+}

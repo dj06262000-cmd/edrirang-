@@ -1,0 +1,38 @@
+{
+  "name": "제주 여행 일정 짜기",
+  "short_name": "제주 일정 짜기",
+  "description": "제주 여행 일정 짜기 — 숙소 주소·상호만 넣으면 제주 어디든 그 숙소 기준으로 기간·계절·날씨·동행에 맞는 일정을 짜 드려요.",
+  "id": "./jeju.html",
+  "start_url": "./jeju.html",
+  "scope": "./jeju.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "ko",
+  "dir": "ltr",
+  "theme_color": "#0d7a80",
+  "background_color": "#eaf4f0",
+  "icons": [
+    {
+      "src": "./icons/jeju-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/jeju-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/jeju-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "travel",
+    "lifestyle"
+  ]
+}
