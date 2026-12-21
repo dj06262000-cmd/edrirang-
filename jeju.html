@@ -1077,6 +1077,18 @@ details.emergency{margin-top:12px}
   </div>
 </header>
 
+<!-- PWA 상단 설치 배너 (추가) -->
+<section id="pwa-top-banner" aria-label="앱 설치 안내">
+  <button id="pwa-install-btn" type="button">
+    <span class="pwa-top-txt">
+      <span class="pwa-top-main">📲 바탕화면에 앱으로 설치하기</span>
+      <span class="pwa-top-sub">설치 없이 무료 · 한 번 눌러두면 주소 찾을 필요 없이 바로 열려요</span>
+    </span>
+    <span class="pwa-top-go" aria-hidden="true">›</span>
+  </button>
+</section>
+<!-- /PWA 상단 설치 배너 -->
+
 <div class="aff-notice-wrap">
   <p class="aff-notice" id="aff-notice">ℹ️ 일부 체험·패스·렌터카 예약 링크는 제휴 링크로, 구매 확정 시 수수료를 지급받습니다.</p>
 </div>
@@ -4206,39 +4218,109 @@ window.__JTP = {DATA: DATA, state: state, buildItinerary: buildItinerary, refres
 
 <!-- PWA 설치 안내 (추가) -->
 <style>
-#pwa-install-btn{position:fixed;right:16px;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:99999;display:none;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 18px;background:#0a5c62;color:#fff;font:700 15px/1.2 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;box-shadow:0 10px 30px rgba(16,60,55,.28);cursor:pointer}
-#pwa-install-btn.show{display:flex}
-#pwa-ios-tip{position:fixed;left:16px;right:16px;bottom:calc(152px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:99999;display:none;background:#15332f;color:#fff;border-radius:16px;padding:14px 16px;font:500 14px/1.55 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;box-shadow:0 10px 30px rgba(16,60,55,.28)}
-#pwa-ios-tip.show{display:block}
-#pwa-ios-tip button{float:right;border:0;background:transparent;color:#fff;font-size:18px;cursor:pointer;padding:0 0 0 12px}
-@media (display-mode: standalone){#pwa-install-btn,#pwa-ios-tip{display:none!important}}
-#save-modal:not([hidden]) ~ #pwa-install-btn,#save-modal:not([hidden]) ~ #pwa-ios-tip{display:none!important}
+#pwa-top-banner{max-width:1020px;margin:12px auto 0;padding:0 16px}
+#pwa-install-btn{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:18px;padding:15px 18px;background:linear-gradient(135deg,#FF6B2C 0%,#E8551E 100%);color:#fff;box-shadow:0 12px 26px rgba(232,85,30,.38);cursor:pointer;text-align:left;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;animation:pwaGlow 2.2s ease-in-out 3}
+#pwa-install-btn:active{transform:scale(.99)}
+#pwa-install-btn .pwa-top-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+#pwa-install-btn .pwa-top-main{font-size:17px;font-weight:800;line-height:1.25;letter-spacing:-.01em}
+#pwa-install-btn .pwa-top-sub{font-size:12.5px;font-weight:600;line-height:1.4;color:#fff4ea}
+#pwa-install-btn .pwa-top-go{font-size:28px;font-weight:800;line-height:1;opacity:.95}
+@keyframes pwaGlow{0%,100%{box-shadow:0 12px 26px rgba(232,85,30,.38)}50%{box-shadow:0 14px 34px rgba(232,85,30,.62),0 0 0 4px rgba(255,170,100,.35)}}
+@media (max-width:380px){#pwa-install-btn{padding:14px 15px}#pwa-install-btn .pwa-top-main{font-size:16px}}
+@media (prefers-reduced-motion:reduce){#pwa-install-btn{animation:none}}
+#pwa-install-pill{position:fixed;right:16px;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:99999;display:none;align-items:center;gap:6px;border:0;border-radius:999px;padding:12px 16px;background:linear-gradient(135deg,#FF6B2C 0%,#E8551E 100%);color:#fff;font:800 14px/1.2 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;box-shadow:0 10px 24px rgba(232,85,30,.42);cursor:pointer}
+#pwa-install-pill.show{display:flex}
+#pwa-guide{position:fixed;left:16px;right:16px;bottom:calc(152px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:100000;display:none;background:#15332f;color:#fff;border-radius:16px;padding:14px 16px;font:500 14px/1.55 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;box-shadow:0 10px 30px rgba(16,60,55,.28)}
+#pwa-guide.show{display:block}
+#pwa-guide button{float:right;border:0;background:transparent;color:#fff;font-size:18px;cursor:pointer;padding:0 0 0 12px}
+@media (display-mode: standalone){#pwa-top-banner,#pwa-install-pill,#pwa-guide{display:none!important}}
+#save-modal:not([hidden]) ~ #pwa-install-pill,#save-modal:not([hidden]) ~ #pwa-guide{display:none!important}
 </style>
-<button id="pwa-install-btn" type="button">📲 앱으로 설치하기</button>
-<div id="pwa-ios-tip" role="status"><button type="button" aria-label="닫기" onclick="this.parentNode.classList.remove('show');try{sessionStorage.setItem('pwa-tip-closed','1')}catch(e){}">×</button>아이폰·아이패드에서는 Safari 아래 <b>공유 버튼</b>을 누른 뒤 <b>‘홈 화면에 추가’</b>를 선택하면 앱처럼 설치돼요.</div>
+<button id="pwa-install-pill" type="button">📲 앱 설치</button>
+<div id="pwa-guide" role="status" aria-live="polite"><button type="button" id="pwa-guide-close" aria-label="닫기">×</button><span id="pwa-guide-text"></span></div>
 <script>
 (function(){
+  var banner=document.getElementById('pwa-top-banner');
   var btn=document.getElementById('pwa-install-btn');
-  var tip=document.getElementById('pwa-ios-tip');
-  var deferred=null;
+  var pill=document.getElementById('pwa-install-pill');
+  var guide=document.getElementById('pwa-guide');
+  var guideText=document.getElementById('pwa-guide-text');
+  var guideClose=document.getElementById('pwa-guide-close');
+  if(!btn||!guide) return;
+  var deferred=null, installed=false;
   var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
   if(standalone) return;
-  window.addEventListener('beforeinstallprompt',function(e){
-    e.preventDefault(); deferred=e; btn.classList.add('show');
-  });
-  btn.addEventListener('click',function(){
-    if(deferred){
-      deferred.prompt();
-      deferred.userChoice.then(function(){deferred=null;btn.classList.remove('show');});
-    }else{
-      tip.classList.toggle('show');
-    }
-  });
-  window.addEventListener('appinstalled',function(){btn.classList.remove('show');tip.classList.remove('show');});
+
   var ua=navigator.userAgent||'';
+  var isInApp=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Threads|Line/i.test(ua);
   var isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  var closed=false; try{closed=sessionStorage.getItem('pwa-tip-closed')==='1';}catch(e){}
-  if(isIOS&&!closed){ btn.textContent='📲 홈 화면에 추가하기'; btn.classList.add('show'); }
+  var MSG={
+    inapp:'<b>카카오톡·네이버·인스타 안에서는 바로 설치가 안 돼요.</b><br>우측 메뉴(⋮) → <b>[다른 브라우저(Chrome/Safari)로 열기]</b> 후 눌러 주세요!',
+    ios:'Safari 아래 <b>공유(□↑)</b> → <b>‘홈 화면에 추가’</b>를 선택하면 앱처럼 설치돼요.',
+    generic:'브라우저 우측 상단 메뉴(⋮) → <b>‘홈 화면에 추가’</b> 또는 <b>‘앱 설치’</b>를 눌러 주세요.'
+  };
+  function hideGuide(){ guide.classList.remove('show'); }
+  function showGuide(key){
+    guideText.innerHTML=MSG[key]||MSG.generic;
+    guide.setAttribute('data-kind', key);
+    guide.classList.add('show');
+  }
+  function hideInstallUI(){
+    if(banner) banner.style.display='none';
+    if(pill) pill.classList.remove('show');
+    hideGuide();
+  }
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault(); deferred=e;
+  });
+  function onInstallClick(){
+    if(deferred){
+      hideGuide();
+      var p=deferred; deferred=null;
+      try{ p.prompt(); }catch(err){}
+      if(p.userChoice && p.userChoice.then){
+        p.userChoice.then(function(choice){
+          if(choice && choice.outcome==='accepted'){ hideInstallUI(); }
+        }).catch(function(){});
+      }
+      return;
+    }
+    if(isInApp) showGuide('inapp');
+    else if(isIOS) showGuide('ios');
+    else showGuide('generic');
+  }
+  btn.addEventListener('click',onInstallClick);
+  if(pill){
+    pill.addEventListener('click',function(){
+      if(deferred){ onInstallClick(); return; }
+      if(isInApp) showGuide('inapp');
+      else if(isIOS) showGuide('ios');
+      else showGuide('generic');
+    });
+  }
+  guideClose.addEventListener('click',hideGuide);
+  window.addEventListener('appinstalled',function(){ installed=true; hideInstallUI(); });
+  // 상단 배너가 화면 밖으로 스크롤되면 우측 하단 보조 버튼만 표시
+  if(pill && banner){
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(entries){
+        for(var i=0;i<entries.length;i++){
+          var e=entries[i];
+          if(installed){ pill.classList.remove('show'); }
+          else if(e.isIntersecting){ pill.classList.remove('show'); }
+          else if(e.boundingClientRect.bottom < 0 || e.boundingClientRect.top < 0){ pill.classList.add('show'); }
+          else { pill.classList.remove('show'); }
+        }
+      }, {threshold:0});
+      io.observe(banner);
+    } else {
+      window.addEventListener('scroll',function(){
+        if(installed){ pill.classList.remove('show'); return; }
+        var r=banner.getBoundingClientRect();
+        if(r.bottom < 0) pill.classList.add('show'); else pill.classList.remove('show');
+      }, {passive:true});
+    }
+  }
   if('serviceWorker' in navigator){
     window.addEventListener('load',function(){
       navigator.serviceWorker.register('./jeju-sw.js', {scope:'./jeju.html'}).catch(function(){
