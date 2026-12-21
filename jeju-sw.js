@@ -1,5 +1,5 @@
 /* 제주 여행 일정 짜기 PWA service worker */
-const CACHE = 'jeju-pwa-v2';
+const CACHE = 'jeju-pwa-v3';
 const APP_SHELL = [
   './jeju.html',
   './jeju.webmanifest',
@@ -7,7 +7,8 @@ const APP_SHELL = [
   './icons/jeju-512.png',
   './icons/jeju-maskable-512.png',
   './icons/jeju-apple-touch-icon.png',
-  './jeju-carrot-poster.jpg'
+  './jeju-carrot-poster.jpg',
+  './jeju-lodgings.json'
 ];
 
 self.addEventListener('install', (event) => {
