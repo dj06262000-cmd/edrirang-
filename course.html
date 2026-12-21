@@ -809,6 +809,9 @@
   .aff-btn:focus-visible{outline:3px solid var(--sun); outline-offset:2px}
   .aff-box{margin-top:9px; padding:9px 11px 10px; border:1.5px dashed var(--teal); border-radius:12px; background:var(--teal-soft); max-width:680px}
   .aff-note{margin:6px 0 0; font-size:.77rem; font-weight:700; color:var(--muted); line-height:1.45; word-break:keep-all}
+  .book-box{margin-top:9px; padding:9px 11px 10px; border:1.5px solid var(--teal); border-radius:12px; background:var(--surface); max-width:680px}
+  .book-note{margin:6px 0 0; font-size:.77rem; font-weight:700; color:var(--muted); line-height:1.45; word-break:keep-all}
+  .add-chip-col .book-box{margin-top:0}
   .add-chip-col{display:inline-flex; flex-direction:column; align-items:flex-start; gap:6px; min-width:0; max-width:100%}
   .add-chip-col .aff-box{margin-top:0}
   /* ---------- v14: 🎫 제주패스 바로 구매하기 박스 (일정 구성 아래·패스 설명 위) ---------- */
@@ -2049,7 +2052,17 @@
     /* v13: 제휴 링크 29선 중 앱 여행지 목록에 없던 체험 3곳 (+ 장소 추가 풀에만 넣음) */
     {name:"감귤 따기 체험", area:"제주 (농장별 위치 확인)", type:"체험", airport:0, desc:"농장에서 직접 감귤을 따는 계절 체험. 예약 상품마다 농장이 달라요.", tip:"예약한 상품의 농장 위치와 운영 기간을 먼저 확인하세요."},
     {name:"우도잠수함", area:"성산항", type:"체험", airport:70, desc:"성산포항에서 배로 나가 우도 앞바다 잠수함으로 보는 바닷속 풍경이에요.", tip:"우도 여객선과는 별개예요. 성산포항 여객터미널 잠수함 매표소에서 발권하고 출항 20분 전까지 도착하세요. 신분증을 챙기세요."},
-    {name:"다이나믹메이즈", area:"표선 성읍", type:"실내", airport:60, desc:"미로를 빠져나오며 여러 미션을 푸는 실내 체험이에요.", tip:"실내라 비 오는 날에도 좋아요. 09:00~18:00 운영, 입장 마감은 17:00이에요."}
+    {name:"다이나믹메이즈", area:"표선 성읍", type:"실내", airport:60, desc:"미로를 빠져나오며 여러 미션을 푸는 실내 체험이에요.", tip:"실내라 비 오는 날에도 좋아요. 09:00~18:00 운영, 입장 마감은 17:00이에요."},
+    /* 2026-12-21 v34: CPA 추가 후보 40곳 중 동부·제주시 동쪽 9곳 (동쪽 일정짜기) */
+    {"name": "김녕 요트투어", "area": "구좌 김녕항", "type": "체험", "airport": 35, "indoor": false, "rain": false, "ages": ["toddler", "low", "high"], "who": ["kids", "family", "parents", "couple", "friends"], "best": ["봄", "여름", "가을"], "off": ["겨울"], "desc": "김녕항에서 요트를 타고 에메랄드빛 바다를 도는 약 1시간 해상 투어. 운이 좋으면 야생 돌고래를 만나요.", "tip": "기상에 따라 운항 시간이 바뀌고 취소될 수 있어요. 1일 전 전화(064-782-5271)로 예약·운항 확인, 출항 20분 전까지 신분증을 챙겨 승선신고서를 쓰세요. 37개월 미만은 무료예요."},
+    {"name": "김녕 어촌체험휴양마을", "area": "구좌 김녕항", "type": "체험", "airport": 35, "indoor": false, "rain": false, "ages": ["toddler", "low", "high"], "who": ["kids", "family", "parents", "couple", "friends"], "best": ["봄", "여름", "가을"], "off": ["겨울"], "desc": "김녕항 수산복합문화센터에서 하는 어촌 체험. 1시간 낚시 체험과 바다 유리로 만드는 씨글래스 석고방향제 만들기가 있어요.", "tip": "체험은 예약제이고 물때·날씨에 따라 운영이 달라져요(064-784-2880). 낚시 1인 1시간 15,000원, 씨글래스 6,000원. 김녕해수욕장·김녕왕발통과 가까워요."},
+    {"name": "김녕 왕발통", "area": "구좌 김녕리", "type": "체험", "airport": 35, "indoor": false, "rain": false, "ages": ["high"], "who": ["couple", "friends", "solo"], "best": ["봄", "여름", "가을"], "off": ["겨울"], "desc": "김녕 해안도로를 전동바이크·전기자전거로 달리는 레저 대여. 깡통열차(10:00~18:00, 30분 간격)도 함께 타요.", "tip": "전동바이크는 고등학생 이상, 체중 25~100kg만 이용할 수 있고 음주자·임산부·노약자는 탈 수 없어요. 사전 전화예약(010-6833-3696) 권장, 19시 이후는 예약 필수예요."},
+    {"name": "제주 오름승마랜드", "area": "조천 선흘리", "type": "체험", "airport": 35, "indoor": false, "rain": false, "ages": ["low", "high"], "who": ["kids", "family", "couple", "friends"], "best": ["봄", "여름", "가을"], "off": ["겨울"], "desc": "숲과 초원 오름길을 말을 타고 걷는 승마 체험장. 초보자는 관리사가 고삐를 잡고 동행해요.", "tip": "09:00~17:00(입장 마감 16:00, 점심 12:00~13:00) · 2인 이상 탑승, 100kg 이상 이용 불가. 비·강풍 시 탑승 제한, 방문 전 전화(064-782-1224) 확인. 대기 중 말 먹이 주기(2,000원) 가능."},
+    {"name": "알프스승마장", "area": "표선 성읍", "type": "체험", "airport": 60, "indoor": false, "rain": false, "ages": ["toddler", "low", "high"], "who": ["kids", "family", "couple", "friends"], "best": ["봄", "여름", "가을"], "off": ["겨울"], "desc": "성읍 영주산 아래 목장에서 승마와 말 먹이주기, 카페를 함께 즐기는 곳. 24개월 이상 아이도 관리사와 함께 탈 수 있어요.", "tip": "화요일 휴무, 10:30~18:00(라스트오더 17:30, 점심 12:00~13:00). 90kg 이상·임산부는 탑승 제한. 우천 시 승마 가능 여부를 먼저 문의하세요(0507-1428-3664)."},
+    {"name": "이어도관광승마장", "area": "성산 서성", "type": "체험", "airport": 60, "indoor": false, "rain": false, "ages": ["toddler", "low", "high"], "who": ["kids", "family", "couple", "friends"], "best": ["봄", "여름", "가을"], "off": ["겨울"], "desc": "모구리알오름 옆 넓은 초원의 승마장. 성산일출봉과 한라산을 바라보며 초보자도 코스를 돌 수 있어요.", "tip": "10:00~16:30, 4세 이상 단독 탑승(동승 5,000원), 100kg 이상 불가. 휴무일 안내가 갈리니 전화(064-783-0916) 확인이 안전해요. 비·강풍 시 운행 제한."},
+    {"name": "드르쿰다 승마 카트", "area": "표선 성읍", "type": "체험", "airport": 55, "indoor": false, "rain": false, "ages": ["toddler", "low", "high"], "who": ["kids", "family", "couple", "friends"], "best": ["봄", "여름", "가을"], "off": ["겨울"], "desc": "표선 성읍의 목장 카페에서 승마와 레이싱카트·동물 먹이주기를 함께 즐겨요. 초원 포토존과 카페도 있어요.", "tip": "레저 발권 마감 16:50·이용 마감 17:10, 카페 09:00~18:00. 승마는 36개월 이상(짧은 코스)·7세 이상 일부 코스, 85kg 이상 불가. 비·강풍 시 카트·승마 제한(064-787-5220)."},
+    {"name": "제주 해녀의 집 문화 체험", "area": "구좌 종달리", "type": "체험", "airport": 55, "indoor": true, "rain": true, "ages": ["low", "high"], "who": ["kids", "family", "parents", "couple", "friends"], "best": ["봄", "여름", "가을"], "off": ["겨울"], "desc": "종달리 해녀의 부엌에서 해녀 이야기를 담은 연극·토크쇼와 제주 향토 밥상을 맛보고, 실제 해녀의 집을 찾아가는 약 3시간 30분 문화 체험.", "tip": "7세 이상, 사전 예약 필수. 해녀의 부엌 종달점은 목~일 12:00·17:00 운영(월~수 휴무). 해산물 알레르기가 있으면 예약 전에 확인하세요."},
+    {"name": "제주 공룡동물농장", "area": "성산 난산리", "type": "체험", "airport": 60, "indoor": true, "rain": true, "ages": ["toddler", "low", "high"], "who": ["kids", "family", "parents", "couple", "friends"], "best": ["봄", "여름", "가을", "겨울"], "off": [], "desc": "공룡 화석·거울미로·샌드아트 전시와 파충류·양·육지거북 먹이 체험이 있는 가족 체험 박물관.", "tip": "성산읍 난산로 293. 운영시간·휴무일 안내가 자료마다 달라 방문 전 전화(064-784-8338) 확인이 필요해요. 24개월 이상 10,000원, 무료 주차."}
   ];
 
 
@@ -2294,6 +2307,21 @@
       '<p class="aff-note">' + esc(AFF_DISCLAIMER) + '</p>' +
       '</div>';
   }
+
+  /* 2026-12-21 v34: CPA 추가 후보 중 마이리얼트립 원본 상품 페이지 (정식 CPA 링크 아님 · 일반 예약 확인용)
+     정식 CPA 링크가 생성·검증되면 이 표의 URL만 교체하면 됩니다. 기존 AFF_DEALS(myrealt.rip·뉴팁)는 건드리지 않습니다. */
+  var BOOK_LINKS = {
+    "김녕 요트투어": {url:"https://experiences.myrealtrip.com/products/6117521", label:"마이리얼트립 일반 상품 페이지 (제휴 링크 아님)"}
+  };
+  function bookInfoFor(name){ return BOOK_LINKS[name] || null; }
+  function bookBoxHTML(name){
+    var b = bookInfoFor(name);
+    if(!b) return "";
+    return '<div class="book-box" data-book-box="' + esc(name) + '">' +
+      '<a class="aff-btn" href="' + b.url + '" rel="noopener noreferrer" aria-label="' + esc(name) + ' 예약·상품 보기">🎟️ 예약·상품 보기</a>' +
+      '<p class="book-note">' + esc(b.label) + '</p>' +
+      '</div>';
+  }
   function passPriceTexts(name){
     var p = PASS_BY_NAME[name];
     var pr = PASS_PRICES[name];
@@ -2499,7 +2527,17 @@
     "산굼부리":[33.422,126.687],"성산포유람선":[33.474,126.935],"김녕깡통열차":[33.558,126.760],
     "빛의 벙커":[33.440,126.902],
     "우도잠수함":[33.4721,126.9332],"다이나믹메이즈":[33.399,126.785],
-    "제주라프 짚라인":[33.495,126.720]
+    "제주라프 짚라인":[33.495,126.720],
+    /* v34: CPA 추가 후보 동부 9곳 */
+    "김녕 요트투어":[33.558232,126.737175],
+    "김녕 어촌체험휴양마을":[33.558191,126.740409],
+    "김녕 왕발통":[33.558149,126.755223],
+    "제주 오름승마랜드":[33.44928,126.71241],
+    "알프스승마장":[33.398658,126.802692],
+    "이어도관광승마장":[33.407555,126.820964],
+    "드르쿰다 승마 카트":[33.40921,126.770654],
+    "제주 해녀의 집 문화 체험":[33.497613,126.912116],
+    "제주 공룡동물농장":[33.406012,126.847847]
   };
   var HOME_GEO = [33.510,126.896];   /* 제주도키즈펜션 애드리랑 */
   var AIRPORT_GEO = [33.511,126.493]; /* 제주공항 */
@@ -2531,7 +2569,17 @@
     "하리보 해피월드":[50,33.0],"노형수퍼마켙":[55,40.0],
     /* 애월 */
     "아르떼뮤지엄 제주":[70,56.0],"한담해변 · 애월 카페거리":[72,58.0],"곽지해수욕장":[75,60.0],
-    "아이바가든":[72,58.0],"새별오름":[68,56.0],"9.81파크":[65,54.0]
+    "아이바가든":[72,58.0],"새별오름":[68,56.0],"9.81파크":[65,54.0],
+    /* v34: CPA 추가 후보 동부 9곳 (애드리랑 기준 차로 분, km) */
+    "김녕 요트투어":[20,13.0],
+    "김녕 어촌체험휴양마을":[20,12.5],
+    "김녕 왕발통":[17,11.0],
+    "제주 오름승마랜드":[30,22.0],
+    "알프스승마장":[32,23.0],
+    "이어도관광승마장":[28,20.0],
+    "드르쿰다 승마 카트":[32,22.0],
+    "제주 해녀의 집 문화 체험":[10,4.5],
+    "제주 공룡동물농장":[28,20.0]
   };
   var HOME_FERRY_NAMES = {"우도":1,"산호해변":1,"우도봉":1,"검멀레해변":1};
   function homeDriveData(name){
@@ -2773,7 +2821,17 @@
     "산굼부리":{text:"겨울 09:00~17:40 · 입장 마감 17:00 · 연중무휴", open:540, last:1020, close:1060},
     "성산포유람선":{text:"운항 회차는 날짜별 확인 · 출항 30분 전 도착 · 기상 악화 시 휴항"},
     "김녕깡통열차":{text:"09:00~19:00", open:540, close:1140},
-    "제주라프 짚라인":{text:"09:00~18:00 · 발권 마감 17:00 · 연중무휴", open:540, last:1020, close:1080}
+    "제주라프 짚라인":{text:"09:00~18:00 · 발권 마감 17:00 · 연중무휴", open:540, last:1020, close:1080},
+    /* v34: CPA 추가 후보 동부 9곳 */
+    "김녕 요트투어":{text:"09:00~18:00 · 운항 10:00·11:10·13:00·14:10·15:20(기상에 따라 변동) · 연중무휴", open:540, close:1080},
+    "김녕 어촌체험휴양마을":{text:"프로그램별 상이 · 예약 문의(064-784-2880)"},
+    "김녕 왕발통":{text:"08:00~21:00 · 연중무휴(깡통열차 10:00~18:00 · 30분 간격)", open:480, close:1260},
+    "제주 오름승마랜드":{text:"09:00~17:00 · 입장 마감 16:00 · 점심 12:00~13:00", open:540, last:960, close:1020},
+    "알프스승마장":{text:"10:30~18:00 · 라스트오더 17:30 · 화요일 휴무", open:630, last:1050, close:1080},
+    "이어도관광승마장":{text:"10:00~16:30 · 휴무일 확인 필요", open:600, close:990},
+    "드르쿰다 승마 카트":{text:"09:00~18:00 · 레저 발권 마감 16:50 · 연중무휴", open:540, last:1010, close:1080},
+    "제주 해녀의 집 문화 체험":{text:"목~일 12:00·17:00 · 140분 내외(해녀의 집 투어 포함 약 3시간 30분) · 월~수 휴무", open:720, startBy:1020},
+    "제주 공룡동물농장":{text:"09:00~17:30(자료에 따라 10:30~17:30) · 휴무일 확인 필요", open:540, close:1050}
   };
   function startByOf(h){
     if(!h) return null;
@@ -3593,7 +3651,16 @@
     "우도봉":"우도봉 우도",
     "검멀레해변":"우도 검멀레해변",
     "보롬왓":"보롬왓 제주",
-    "김녕깡통열차":"김녕깡통열차 제주"
+    "김녕깡통열차":"김녕깡통열차 제주",
+    "김녕 요트투어":"김녕요트투어",
+    "김녕 어촌체험휴양마을":"김녕어촌체험휴양마을",
+    "김녕 왕발통":"김녕왕발통",
+    "제주 오름승마랜드":"제주오름승마랜드",
+    "알프스승마장":"알프스제주 표선",
+    "이어도관광승마장":"이어도승마장",
+    "드르쿰다 승마 카트":"목장카페 드르쿰다",
+    "제주 해녀의 집 문화 체험":"해녀의부엌 종달점",
+    "제주 공룡동물농장":"제주공룡동물농장"
   };
   /* 지도 검색어에 '제주'가 두 번 붙지 않게 해요 (예: 아르떼뮤지엄 제주 제주 → 아르떼뮤지엄 제주) */
   function mapQuery(name){
@@ -3618,8 +3685,8 @@
       '<a href="https://map.kakao.com/?q=' + q + '" rel="noopener noreferrer" aria-label="' + esc(st.name) + ' 카카오맵에서 보기">카카오맵</a></div>';
   }
   function stopAffHTML(st){
-    /* v15/v33: 제휴 링크 박스는 🗺️ 일반 추천 코스 카드에서만 표시하고, 자세히 보기 바깥에 항상 노출해요. */
-    return !isPassCourse() ? affBoxHTML(st.name) : "";
+    /* v15/v33/v34: 제휴 링크 박스와 일반 예약 확인 링크는 🗺️ 일반 추천 코스 카드에서만 표시하고, 자세히 보기 바깥에 항상 노출해요. */
+    return !isPassCourse() ? (affBoxHTML(st.name) + bookBoxHTML(st.name)) : "";
   }
 
   function $(id){ return document.getElementById(id); }
@@ -4649,6 +4716,10 @@
       var chips = CATALOG.filter(function(c){
         /* 첫날은 제주시내·애월 부근만 제시 */
         if(dayIdx === 0 && !/^(제주시|애월)/.test(c.area)) return false;
+        /* v34: 새로 넣은 장소는 비·바람 날, 아이 나이, 계절에 맞지 않으면 숨겨요 (기존 장소는 값이 없어 그대로 보여요) */
+        if(c.rain === false && state.weather === "rain") return false;
+        if(c.ages && c.ages.indexOf(state.age) < 0) return false;
+        if(c.off && c.off.indexOf(state.season) >= 0) return false;
         return c.type === t && !inDay[c.name];
       }).sort(homeByDist).map(function(c){   /* v21: 애드리랑에서 가까운 순 */
         var extra = dayIdx === 0 && c.airport
@@ -4665,15 +4736,15 @@
           ' aria-label="' + esc(c.name) + ' 요약 보기">' + esc(c.name) + extra + '</button>' +
           '<button type="button" class="add-chip-btn" data-action="add-stop" data-day="' + dayIdx +
           '" data-name="' + esc(c.name) + '" aria-label="' + esc(c.name) + ' 일정에 넣기">+ 넣기</button></span>';
-        var affChip = affBoxHTML(c.name);  /* v13: 장소가 보일 때 칩 아래에 제휴 링크 + 공정위 문구 */
-        return affChip ? '<div class="add-chip-col">' + chip + affChip + '</div>' : chip;
+        var linkChip = affBoxHTML(c.name) + bookBoxHTML(c.name);  /* v13/v34: 칩 아래에 제휴 링크 + 일반 예약 확인 링크 */
+        return linkChip ? '<div class="add-chip-col">' + chip + linkChip + '</div>' : chip;
       }).join("");
       return chips ? '<div class="add-group"><h5>'+t+'</h5><div class="add-chips">'+chips+'</div></div>' : "";
     }).join("");
     return '<div class="add-panel"><h4>장소 추가</h4>' +
       '<p class="hint">종류별로 정리했고, 각 종류 안에서 <b>📍 애드리랑에서 가까운 순</b>으로 보여 줘요. 장소 이름을 누르면 요약이 뜨고, + 넣기를 누르면 동선 순서에 맞는 자리에 자동으로 들어가요.<br />' +
       '<b>이 날 권역 · ' + esc(day.area) + '</b>' +
-      (dayIdx === 0 ? ' · 첫날은 제주시내·애월 부근만 보여줘요.' : ' · 다른 권역 장소는 이동이 길어질 수 있어요.') + '</p>' +
+      (dayIdx === 0 ? ' · 첫날은 제주시내·애월 부근만 보여줘요.' : ' · 다른 권역 장소는 이동이 길어질 수 있어요.') + '<br /><b>☔ 비·바람 날, 아이 나이, 계절</b>에 맞지 않는 새 장소는 숨겨요.' + '</p>' +
       '<div class="filter-row">'+filters+'</div>' +
       (groups || '<p class="hint">넣을 수 있는 곳이 없어요.</p>') + '</div>';
   }
@@ -4827,6 +4898,11 @@
     if(!d) return "";
     return (withIcon ? "🎟️ " : "") + "예약·할인 혜택: " + d.url;
   }
+  function bookReserveLine(name, withIcon){
+    var b = bookInfoFor(name);
+    if(!b) return "";
+    return (withIcon ? "🎟️ " : "") + "예약·상품 보기: " + b.url + " (일반 상품 페이지)";
+  }
   function affPassBuyLines(){
     var tourDeal = affDealFor("제주투어패스");
     var allDeal = affDealFor("제주올패스");
@@ -4876,6 +4952,8 @@
         if(!isPassCourse()){
           var affStopLine = affReserveLine(st.name, false);   /* v22: 일반 추천 코스만 */
           if(affStopLine){ lines.push(affStopLine); affUsed0 = true; }
+          var bookStopLine = bookReserveLine(st.name, false);   /* v34: 일반 예약 확인 링크 */
+          if(bookStopLine) lines.push(bookStopLine);
         }
         lines.push("다음 이동: " + moveText(day, i));
         lines.push("");
@@ -4987,6 +5065,8 @@
         if(!isPassCourse()){
           var affStopP = affReserveLine(st.name, true);   /* v22: 일반 추천 코스만 */
           if(affStopP){ lines.push(affStopP); affUsedP = true; }
+          var bookStopP = bookReserveLine(st.name, true);   /* v34: 일반 예약 확인 링크 */
+          if(bookStopP) lines.push(bookStopP);
         }
       });
       if(day.lunch && day.lunch.list.length){
