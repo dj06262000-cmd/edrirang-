@@ -965,7 +965,7 @@ details.emergency{margin-top:12px}
 .footer-card .copy{font-size:.9rem; font-weight:800; color:var(--teal-dark); margin:12px 0 0}
 /* v13: 산지직송 제주 햇당근 주문 안내 포스터 */
 .carrot-poster-card{margin-top:16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px}
-.carrot-poster-card h2{font-family:"Jua",sans-serif; font-weight:400; font-size:1.45rem; margin:0 0 12px}
+.carrot-poster-card h2{font-family:"Jua",sans-serif; font-weight:400; font-size:clamp(13.5px, 4vw, 18px); margin:0 0 12px; text-align:center; white-space:nowrap; letter-spacing:-0.02em}
 .carrot-poster-card img{width:100%; max-width:540px; height:auto; border-radius:16px; display:block; margin:0 auto}
 @media (max-width:520px){
   .emg-hub{padding:14px 12px 16px}
@@ -4152,6 +4152,47 @@ else boot();
 window.__JTP = {DATA: DATA, state: state, buildItinerary: buildItinerary, refreshPlan: refreshPlan, geoDist: geoDist, pickStops: pickStops, firstDayZone: firstDayZone, buildFirstDay: buildFirstDay, firstDayPick: firstDayPick, serializePlanToQuery: serializePlanToQuery, applyQueryState: applyQueryState, currentPlanUrl: currentPlanUrl, qrMake: qrMake, buildScheduleImage: buildScheduleImage, handleSaveImage: handleSaveImage, triggerImageDownload: triggerImageDownload, shareSaveImage: shareSaveImage, dataUrlToBlob: dataUrlToBlob};
 })();
 
+</script>
+<script>
+/* v41: 당근 포스터 제목 한 줄 맞춤 — 기기 글자 크기 설정·글꼴 차이로 제목이 카드 밖으로 넘치면
+   한 줄(nowrap)을 유지한 채 카드 안에 들어오도록 글자 크기만 자동으로 줄여요. */
+(function(){
+  function titleTextWidth(h){
+    try{
+      var rng = document.createRange();
+      rng.selectNodeContents(h);
+      var w = rng.getBoundingClientRect().width;
+      if(w) return w;
+    }catch(e){}
+    return h.scrollWidth;
+  }
+  function fitCarrotTitle(){
+    var hs = document.querySelectorAll('.carrot-poster-card h2');
+    for(var i=0; i<hs.length; i++){
+      var h = hs[i];
+      h.style.fontSize = '';
+      var avail = h.clientWidth;
+      if(!avail) continue;
+      var base = parseFloat(getComputedStyle(h).fontSize) || 0;
+      var tw = titleTextWidth(h);
+      if(tw <= avail + 0.5 || base <= 0) continue;
+      var size = Math.max(9, base * avail / tw * 0.99);
+      h.style.fontSize = size.toFixed(2) + 'px';
+      for(var k=0; k<3; k++){
+        var tw2 = titleTextWidth(h);
+        if(tw2 <= avail + 0.1 || size <= 9) break;
+        size = Math.max(9, size * avail / tw2 * 0.99);
+        h.style.fontSize = size.toFixed(2) + 'px';
+      }
+    }
+  }
+  window.__fitCarrotTitle = fitCarrotTitle;
+  window.addEventListener('resize', fitCarrotTitle);
+  window.addEventListener('load', fitCarrotTitle);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitCarrotTitle).catch(function(){});
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fitCarrotTitle);
+  else fitCarrotTitle();
+})();
 </script>
 </body>
 </html>

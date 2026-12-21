@@ -914,7 +914,7 @@
   .footer-card .copy{font-size:.88rem; font-weight:800; color:var(--teal-dark); margin:12px 0 0}
   /* v40: 산지직송 제주 햇당근 주문 안내 포스터 */
   .carrot-poster-card{margin-top:16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px}
-  .carrot-poster-card h2{font-weight:900; font-size:1.1rem; margin:0 0 12px; color:var(--teal-dark)}
+  .carrot-poster-card h2{font-weight:900; font-size:clamp(13.5px, 4vw, 18px); margin:0 0 12px; color:var(--teal-dark); text-align:center; white-space:nowrap; letter-spacing:-0.02em}
   .carrot-poster-card img{width:100%; max-width:540px; height:auto; border-radius:16px; display:block; margin:0 auto}
 </style>
 </head>
@@ -7203,6 +7203,47 @@ document.addEventListener("click", function(e){
   render();
   setView("plan");
   if(restoredFromQuery) toast("저장된 일정을 불러왔어요.");
+})();
+</script>
+<script>
+/* v41: 당근 포스터 제목 한 줄 맞춤 — 기기 글자 크기 설정·글꼴 차이로 제목이 카드 밖으로 넘치면
+   한 줄(nowrap)을 유지한 채 카드 안에 들어오도록 글자 크기만 자동으로 줄여요. */
+(function(){
+  function titleTextWidth(h){
+    try{
+      var rng = document.createRange();
+      rng.selectNodeContents(h);
+      var w = rng.getBoundingClientRect().width;
+      if(w) return w;
+    }catch(e){}
+    return h.scrollWidth;
+  }
+  function fitCarrotTitle(){
+    var hs = document.querySelectorAll('.carrot-poster-card h2');
+    for(var i=0; i<hs.length; i++){
+      var h = hs[i];
+      h.style.fontSize = '';
+      var avail = h.clientWidth;
+      if(!avail) continue;
+      var base = parseFloat(getComputedStyle(h).fontSize) || 0;
+      var tw = titleTextWidth(h);
+      if(tw <= avail + 0.5 || base <= 0) continue;
+      var size = Math.max(9, base * avail / tw * 0.99);
+      h.style.fontSize = size.toFixed(2) + 'px';
+      for(var k=0; k<3; k++){
+        var tw2 = titleTextWidth(h);
+        if(tw2 <= avail + 0.1 || size <= 9) break;
+        size = Math.max(9, size * avail / tw2 * 0.99);
+        h.style.fontSize = size.toFixed(2) + 'px';
+      }
+    }
+  }
+  window.__fitCarrotTitle = fitCarrotTitle;
+  window.addEventListener('resize', fitCarrotTitle);
+  window.addEventListener('load', fitCarrotTitle);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitCarrotTitle).catch(function(){});
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fitCarrotTitle);
+  else fitCarrotTitle();
 })();
 </script>
 </body>
