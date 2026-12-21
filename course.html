@@ -1584,12 +1584,12 @@
 
 <script>
 /* ⓒ 2026 애드리랑(Adrirang). 무단 복제·배포·수정 및 외부 AI 학습·재사용 금지.
-   보기·복사 편의를 위한 최소한의 화면 보호 코드이며, 일정 텍스트 복사 영역(textarea·복사 박스) 안에서는
-   선택·드래그·우클릭 복사가 그대로 동작합니다. 링크(a[href])는 길게 눌러 링크 메뉴(새 탭·다른 브라우저로 열기)를
-   쓸 수 있게 막지 않습니다. */
+   보기·복사 편의를 위한 최소한의 화면 보호 코드이며, 일정 텍스트 복사 영역(textarea·복사 박스)과
+   저장한 일정 미리보기 이미지(#save-preview-img, 길게 눌러 저장) 안에서는 선택·드래그·우클릭이 그대로 동작합니다.
+   링크(a[href])는 길게 눌러 링크 메뉴(새 탭·다른 브라우저로 열기)를 쓸 수 있게 막지 않습니다. */
 (function(){
   "use strict";
-  var ALLOW = "textarea, input, .copy-box, .copy-selectable, a[href]";
+  var ALLOW = "textarea, input, .copy-box, .copy-selectable, #save-preview-img, a[href]";
   function allowed(e){
     var t=e && e.target;
     return !!(t && t.closest && t.closest(ALLOW));
