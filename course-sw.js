@@ -1,5 +1,5 @@
 /* 아이와 제주 동쪽 여행 PWA service worker */
-const CACHE = 'course-pwa-v3';
+const CACHE = 'course-pwa-v4';
 const APP_SHELL = [
   './course.html',
   './course.webmanifest',
