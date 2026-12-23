@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dj06262000-cmd.github.io/edrirang-/sitemap.xml
