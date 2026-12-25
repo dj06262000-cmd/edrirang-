@@ -26,9 +26,13 @@
 {
   "@context": "https://schema.org",
   "@type": "LodgingBusiness",
+  "@id": "https://dj06262000-cmd.github.io/edrirang-/#lodging",
   "name": "제주도키즈펜션 애드리랑",
-  "alternateName": "Adrirang Kids Pension",
-  "description": "제주 구좌읍 하도리의 프라이빗 독채 키즈펜션. 2·3호점은 사계절 실내 온수풀, 1호점은 2층 키즈토이룸과 잔디 마당을 갖추었고, 세 호점 모두 실내 키즈 놀이 공간과 프라이빗 정원이 있는 가족 전용 펜션입니다.",
+  "alternateName": [
+    "Adrirang Kids Pension",
+    "애드리랑"
+  ],
+  "description": "제주 구좌읍 하도리의 프라이빗 독채 키즈펜션. 2·3호점은 사계절 실내 온수풀(기간 제한 없이 상시 무료), 1호점은 2층 키즈토이룸과 잔디 마당을 갖추었고, 세 호점 모두 실내 키즈 놀이 공간과 프라이빗 정원이 있는 가족 전용 펜션입니다.",
   "url": "https://dj06262000-cmd.github.io/edrirang-/",
   "image": "https://dj06262000-cmd.github.io/edrirang-/images/hero.jpg",
   "telephone": "0507-1408-1272",
@@ -37,28 +41,103 @@
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "문주란로3길 6",
-    "addressLocality": "제주시",
+    "addressLocality": "제주시 구좌읍",
     "addressRegion": "제주특별자치도",
     "postalCode": "63363",
     "addressCountry": "KR"
   },
+  "hasMap": "https://m.place.naver.com/accommodation/1804123695/map",
   "checkinTime": "16:00",
   "checkoutTime": "11:00",
   "petsAllowed": false,
   "numberOfRooms": 3,
+  "acceptsReservations": "https://booking.naver.com/booking/3/bizes/637559",
   "amenityFeature": [
-    { "@type": "LocationFeatureSpecification", "name": "실내 온수풀(2·3호점)", "value": true },
-    { "@type": "LocationFeatureSpecification", "name": "실내 키즈 놀이터", "value": true },
-    { "@type": "LocationFeatureSpecification", "name": "유아용품 무료 대여", "value": true },
-    { "@type": "LocationFeatureSpecification", "name": "무료 주차", "value": true },
-    { "@type": "LocationFeatureSpecification", "name": "바비큐 시설", "value": true }
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "실내 온수풀(2·3호점, 상시 무료)",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "실내 키즈 놀이 공간(2·3호점 정글짐·미끄럼틀)",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "유아용품 무료 구비(유아식기·아기의자·아기욕조·침대가드·젖병소독기·가습기·계단 안전문)",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "프라이빗 정원",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "웨버 바비큐(1회 30,000원)",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "전용 무료 주차",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "반려동물 동반 불가",
+      "value": false
+    }
+  ],
+  "containsPlace": [
+    {
+      "@type": "Accommodation",
+      "name": "애드리랑 1호점(복층 독채·2층 키즈토이룸)",
+      "description": "2층 키즈토이룸과 잔디 마당을 갖춘 복층 독채. 실내 온수풀은 없습니다. 최소 숙박 2박. 침실 3·침대 2·욕실 2개. 기준 4인·최대 6인. 요금 230,000원~260,000원(평일·주말 기준, 공휴일·연휴 별도).",
+      "numberOfBedrooms": 3,
+      "numberOfBathroomsTotal": 2,
+      "occupancy": {
+        "@type": "QuantitativeValue",
+        "minValue": 4,
+        "maxValue": 6
+      }
+    },
+    {
+      "@type": "Accommodation",
+      "name": "애드리랑 2호점(실내 온수풀·정글짐)",
+      "description": "실내 온수풀(250×210×깊이 90cm, 온수 무료)과 정글짐, 2층 다락 놀이방을 갖춘 독채. 최소 숙박 1박. 침실 1·침대 2·욕실 1개. 기준 4인·최대 6인. 요금 290,000원~320,000원(평일·주말 기준, 공휴일·연휴 별도).",
+      "numberOfBedrooms": 1,
+      "numberOfBathroomsTotal": 1,
+      "occupancy": {
+        "@type": "QuantitativeValue",
+        "minValue": 4,
+        "maxValue": 6
+      }
+    },
+    {
+      "@type": "Accommodation",
+      "name": "애드리랑 3호점(실내 온수풀·넓은 다락방)",
+      "description": "2호점보다 두 배 넓은 다락방과 넓은 거실, 실내 온수풀(250×190×깊이 90cm, 온수 무료), 정글짐을 갖춘 독채. 최소 숙박 1박. 침실 1·침대 2·욕실 1개. 기준 4인·최대 6인. 요금 320,000원~350,000원(평일·주말 기준, 공휴일·연휴 별도). 4인 이상 여행에 추천.",
+      "numberOfBedrooms": 1,
+      "numberOfBathroomsTotal": 1,
+      "occupancy": {
+        "@type": "QuantitativeValue",
+        "minValue": 4,
+        "maxValue": 6
+      }
+    }
   ],
   "sameAs": [
     "https://m.place.naver.com/accommodation/1804123695",
     "https://www.instagram.com/edrirang_pension/",
     "https://www.threads.com/@edrirang_pension",
+    "https://www.youtube.com/@edrirang",
     "https://adrirang.tistory.com",
-    "https://blog.naver.com/edrirang"
+    "https://blog.naver.com/edrirang",
+    "https://www.tamnao.com/web/ad/detailPrdt.do?corpId=CADO260057",
+    "https://www.airbnb.co.kr/rooms/1841295897764727668",
+    "https://www.airbnb.co.kr/rooms/1841299742365111595",
+    "https://www.airbnb.co.kr/rooms/1841305153187426086"
   ],
   "aggregateRating": {
     "@type": "AggregateRating",
@@ -66,6 +145,63 @@
     "reviewCount": 369,
     "bestRating": 5
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://dj06262000-cmd.github.io/edrirang-/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "실내 온수풀이 있는 호점은 어디이며, 1·2·3호점은 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "실내 온수풀은 2호점과 3호점에만 있으며 기간 제한 없이 상시 무료입니다(2호점 250×210×깊이 90cm, 3호점 250×190×깊이 90cm). 1호점에는 실내 온수풀이 없고 2층 키즈토이룸과 잔디 마당이 있습니다. 세 호점 모두 프라이빗 독채이며 기준 4인·최대 6인입니다. 1호점(230,000원~260,000원)은 복층 독채로 최소 2박, 2호점(290,000원~320,000원)은 실내 온수풀·정글짐·2층 다락 놀이방을 갖추고 최소 1박, 3호점(320,000원~350,000원)은 2호점보다 두 배 넓은 다락방과 넓은 거실·정글짐을 갖추고 최소 1박입니다. 요금은 평일·주말 기준이며 공휴일·연휴는 별도입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "애드리랑의 위치와 주소는 어디인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "제주특별자치도 제주시 구좌읍 문주란로3길 6(하도리 1546-1)에 있으며 전용 무료 주차가 가능합니다. 별방진과 하도 바다는 도보 15분 안팎(차량 3분), 하도해수욕장·해녀박물관은 차량 5분, 세화해수욕장·세화오일장은 차량 8분, 비자림은 차량 17분, 성산일출봉·우도는 차량 19분 거리입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "최대 몇 명까지 묵을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "세 호점 모두 기준 4인·최대 6인입니다. 기준 인원을 초과하면 1인 1박 기준 30,000원의 추가 요금이 있습니다. 체크인은 16:00, 체크아웃은 11:00이며 반려동물 동반은 불가합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "유아용품(육아 비품)은 무엇이 무료로 준비되어 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "유아식기, 아기의자, 아기욕조, 침대가드, 젖병소독기, 가습기, 계단 안전문을 무료로 준비하고 있습니다. 필요한 물품은 미리 말씀해 주세요. 2·3호점에는 실내 온수풀과 정글짐·미끄럼틀 놀이 공간이, 1호점에는 2층 키즈토이룸과 잔디 마당이 있으며, 웨버 바비큐는 1회 30,000원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "체크인·체크아웃 시간과 예약 방법은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "체크인은 16:00, 체크아웃은 11:00입니다. 네이버 예약(https://booking.naver.com/booking/3/bizes/637559)에서 날짜별 요금과 남은 객실을 확인할 수 있으며, 전화 0507-1408-1272로 문의하실 수 있습니다. 전화 예약 시 5% 할인(카드 결제 가능)이 적용됩니다. 탐나오와 에어비앤비에서도 예약할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "무료 제주 여행 일정 앱은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "애드리랑은 무료 여행 일정 웹앱 2종을 운영합니다. '제주 여행 일정 짜기'(https://dj06262000-cmd.github.io/edrirang-/jeju.html)는 제주 전역 숙박업소 8,097곳을 검색해 도착 시간에 맞춘 동선을 짜 주고, '아이와 제주 동쪽 여행 일정 짜기'(https://dj06262000-cmd.github.io/edrirang-/course.html)는 계절·날씨와 아이 연령에 맞춘 제주 동쪽 코스와 맛집·카페·제주패스 사용처를 안내합니다."
+      }
+    }
+  ]
 }
 </script>
 <style>
